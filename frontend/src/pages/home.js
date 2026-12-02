@@ -1,0 +1,544 @@
+/**
+ * Marketing home page: navbar, 3D hero, product showcase, features,
+ * how it works, pricing, FAQ, final CTA and footer.
+ */
+import {
+  ArrowRight,
+  Check,
+  CircleCheck,
+  FileSpreadsheet,
+  IndianRupee,
+  Layers,
+  Megaphone,
+  Menu,
+  Play,
+  Plus,
+  RefreshCw,
+  Search,
+  Users,
+  X,
+} from 'lucide'
+import { auth } from '../lib/auth.js'
+import { cx, h, icon, prefersReducedMotion } from '../lib/dom.js'
+import { button, instagramIcon, logo, tierBadge, tilt, ugcBadge } from '../ui/core.js'
+import { scene3d } from '../three/scene3d.js'
+
+export function sectionHeading({ eyebrow, title, subtitle }) {
+  return h('div', { class: 'section-heading' }, h('p', { class: 'eyebrow' }, eyebrow), h('h2', null, title), subtitle ? h('p', { class: 'sub' }, subtitle) : null)
+}
+
+/* ------------------------------------------------------------------ navbar */
+const LINKS = [
+  { href: '#features', label: 'Features' },
+  { href: '#how-it-works', label: 'How it works' },
+  { href: '#pricing', label: 'Pricing' },
+  { href: '#faq', label: 'FAQ' },
+]
+
+function navbar(onCleanup) {
+  const loggedIn = Boolean(auth.user)
+  const actions = (mobile) =>
+    loggedIn
+      ? [button({ href: '/app/influencers', class: mobile ? 'span-2' : '' }, 'Open dashboard')]
+      : [button({ href: '/login', variant: mobile ? 'secondary' : 'ghost' }, 'Log in'), button({ href: '/register' }, 'Get started')]
+
+  const toggle = h('button', { class: 'nav-toggle', 'aria-label': 'Open menu', 'aria-expanded': 'false' }, icon(Menu, 'icon-xl'))
+  const mobile = h(
+    'div',
+    { class: 'nav-mobile hidden' },
+    LINKS.map((l) => h('a', { class: 'nav-m-link', href: l.href, onClick: () => setOpen(false) }, l.label)),
+    h('div', { class: 'grid-2' }, actions(true)),
+  )
+  const header = h(
+    'header',
+    { class: 'nav' },
+    h(
+      'nav',
+      { class: 'container nav-inner' },
+      logo(),
+      h('div', { class: 'nav-links' }, LINKS.map((l) => h('a', { href: l.href }, l.label))),
+      h('div', { class: 'nav-actions' }, actions(false)),
+      toggle,
+    ),
+    mobile,
+  )
+
+  let open = false
+  function setOpen(next) {
+    open = next
+    mobile.classList.toggle('hidden', !open)
+    toggle.setAttribute('aria-expanded', String(open))
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu')
+    toggle.replaceChildren(icon(open ? X : Menu, 'icon-xl'))
+    onScroll()
+  }
+  toggle.addEventListener('click', () => setOpen(!open))
+
+  const onScroll = () => header.classList.toggle('is-solid', window.scrollY > 8 || open)
+  onScroll()
+  window.addEventListener('scroll', onScroll, { passive: true })
+  onCleanup(() => window.removeEventListener('scroll', onScroll))
+  return header
+}
+
+/* ------------------------------------------------------------------ hero */
+function hero(onCleanup) {
+  const scene = scene3d({ variant: 'hero', class: 'hero-scene' })
+  onCleanup(scene.destroy)
+  return h(
+    'section',
+    { class: 'hero' },
+    h('div', { class: 'grid-bg hero-grid' }),
+    h('div', { class: 'blob hero-blob' }),
+    h(
+      'div',
+      { class: 'container hero-inner' },
+      h(
+        'div',
+        { class: 'hero-copy' },
+        h('p', { class: 'hero-badge' }, h('span', { class: 'dot' }), 'Instagram metrics, refreshed every day'),
+        h('h1', null, 'Build the influencer database your agency ', h('span', { class: 'gradient-text' }, 'actually owns.')),
+        h(
+          'p',
+          { class: 'hero-lead' },
+          "Every creator you've ever worked with, in one table: follower counts that update themselves, tiers that sort themselves, rate cards, contacts and campaign history. Stop rebuilding the same spreadsheet for every brief.",
+        ),
+        h(
+          'div',
+          { class: 'hero-ctas' },
+          button({ href: '/register', size: 'lg', iconRight: ArrowRight }, 'Start free for 14 days'),
+          button({ href: '#product', size: 'lg', variant: 'secondary', icon: Play }, 'See it in action'),
+        ),
+        h(
+          'div',
+          { class: 'hero-facts' },
+          [
+            ['Daily', 'Instagram sync'],
+            ['4 tiers', 'auto-calculated'],
+            ['1-click', 'CSV import'],
+          ].map(([big, small]) => h('div', null, h('p', { class: 'big' }, big), h('p', { class: 'text-xs subtle' }, small))),
+        ),
+      ),
+      // Live 3D scene: creator cards orbiting a glass core
+      scene.el,
+    ),
+  )
+}
+
+/* ------------------------------------------------------------------ logo strip */
+// Fictional agency names (placeholders until real customer logos are approved).
+const AGENCIES = ['Northstar Media', 'Kinetic Collective', 'Bluefin Social', 'Monsoon & Co.', 'Pixel Bazaar', 'Halo Talent']
+
+function logoStrip() {
+  return h(
+    'section',
+    { class: 'band' },
+    h(
+      'div',
+      { class: 'container logo-strip' },
+      h('p', { class: 'center text-xs subtle uppercase', style: { letterSpacing: '0.05em' } }, 'Built for creator teams at agencies like'),
+      h('div', { class: 'logo-grid' }, AGENCIES.map((name) => h('p', null, name))),
+    ),
+  )
+}
+
+/* ------------------------------------------------------------------ dashboard preview */
+const ROWS = [
+  { name: 'Kiara Mehta', handle: 'kiara.style', followers: '84.2K', er: '5.81%', tier: 'micro', ugc: true, city: 'Mumbai', price: '₹15K', ago: '2h' },
+  { name: 'Rohan Iyer', handle: 'rohan.travels', followers: '412K', er: '3.12%', tier: 'macro', city: 'Goa', price: '₹70K', ago: '2h' },
+  { name: 'Ananya Kapoor', handle: 'theananyakapoor', followers: '2.4M', er: '1.74%', tier: 'mega', city: 'Delhi', price: '₹4.2L', ago: '3h' },
+  { name: 'Dev Nair', handle: 'dev.fit', followers: '56.9K', er: '6.40%', tier: 'micro', city: 'Bengaluru', price: '₹9K', ago: '5h' },
+  { name: 'Meher Sethi', handle: 'meher.glow', followers: '188K', er: '4.02%', tier: 'macro', ugc: true, city: 'Pune', price: '₹48K', ago: '6h' },
+]
+
+/** Static mock of the dashboard. Decorative only. */
+function dashboardPreview() {
+  return h(
+    'div',
+    { class: 'mock', 'aria-hidden': 'true' },
+    h('div', { class: 'mock-blob-a' }),
+    h('div', { class: 'mock-blob-b' }),
+    h(
+      'div',
+      { class: 'mock-window' },
+      h(
+        'div',
+        { class: 'mock-chrome' },
+        h('span', { class: 'mock-dot' }),
+        h('span', { class: 'mock-dot' }),
+        h('span', { class: 'mock-dot' }),
+        h('div', { class: 'mock-search' }, icon(Search, 'icon-xs'), 'Search creators…'),
+      ),
+      h(
+        'div',
+        { class: 'mock-body' },
+        h(
+          'div',
+          { class: 'mock-stats' },
+          [
+            ['Total', '1,284'],
+            ['Synced', '1,262'],
+            ['Attention', '22'],
+            ['With prices', '948'],
+          ].map(([k, v], i) => h('div', { class: 'mock-stat' }, h('p', null, k), h('p', { class: i === 2 ? 'warning' : '' }, v))),
+        ),
+        h(
+          'div',
+          { class: 'mock-sync' },
+          instagramIcon('icon-sm lime'),
+          h('p', { class: 'grow' }, 'Connected as ', h('span', { class: 'lime' }, '@northstar.media'), ' · refreshes daily'),
+          h('span', { class: 'mock-sync-btn' }, icon(RefreshCw, 'icon-xs'), 'Sync latest'),
+        ),
+        h(
+          'div',
+          { class: 'mock-table' },
+          ROWS.map((r) =>
+            h(
+              'div',
+              { class: 'mock-row' },
+              h('div', { class: 'mock-avatar' }),
+              h('div', { class: 'mock-name' }, h('p', { class: 'truncate medium heading' }, r.name), h('p', { class: 'truncate subtle' }, `@${r.handle}`)),
+              h('p', { class: 'w-10 right medium heading' }, r.followers),
+              h('p', { class: 'w-10 right lime sm-only' }, r.er),
+              h('div', { class: 'mock-badges' }, tierBadge(r.tier), r.ugc ? ugcBadge() : null),
+              h('p', { class: 'grow muted lg-only' }, r.city),
+              h('p', { class: 'w-10 heading xl-only' }, r.price),
+              h('span', { class: 'mock-ok' }, icon(CircleCheck), r.ago),
+            ),
+          ),
+        ),
+      ),
+    ),
+  )
+}
+
+/**
+ * The dashboard preview as a tilted 3D screen that straightens out as it
+ * scrolls into view (CSS 3D, driven by scroll position).
+ */
+function productShowcase(onCleanup) {
+  const screen = h('div', { class: 'showcase-screen' }, dashboardPreview())
+  const stage = h('div', { class: 'showcase-stage' }, screen)
+  const apply = (progress) => {
+    const ease = 1 - Math.pow(1 - progress, 3)
+    screen.style.transform = `rotateX(${28 * (1 - ease)}deg) scale(${0.88 + 0.12 * ease})`
+  }
+  if (prefersReducedMotion()) apply(1)
+  else {
+    let raf = 0
+    const update = () => {
+      raf = 0
+      const rect = stage.getBoundingClientRect()
+      const vh = window.innerHeight
+      // flat once the top of the screen reaches ~25% from the top of the viewport
+      apply(Math.min(1, Math.max(0, (vh - rect.top) / (vh * 0.75))))
+    }
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update)
+    }
+    requestAnimationFrame(update)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    onCleanup(() => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+      cancelAnimationFrame(raf)
+    })
+  }
+  return h(
+    'section',
+    { id: 'product', class: 'section showcase' },
+    h('div', { class: 'blob showcase-blob' }),
+    h(
+      'div',
+      { class: 'container relative' },
+      sectionHeading({
+        eyebrow: 'The dashboard',
+        title: 'Your whole roster, one screen',
+        subtitle: "Stat cards, the Instagram sync bar, filters by tier, category and city, and every creator's numbers in one fast table.",
+      }),
+      stage,
+    ),
+  )
+}
+
+/* ------------------------------------------------------------------ features */
+const FEATURES = [
+  {
+    icon: RefreshCw,
+    title: 'Auto Instagram sync',
+    body: 'Followers, following, posts, engagement and recent reels refresh every day through the Instagram Graph API. Hit "Sync latest" before a pitch and the numbers are current.',
+  },
+  {
+    icon: Layers,
+    title: 'Tier categories',
+    body: 'Micro, Macro and Mega are calculated from follower count on every save and sync, so a creator who crosses 100K moves tiers on their own. Flag UGC creators separately, at any size.',
+  },
+  {
+    icon: IndianRupee,
+    title: 'Price tracking',
+    body: 'Keep reel, story and post rates next to the metrics. See who has a rate card, compare cost per follower, and stop digging through WhatsApp for last quarter’s quote.',
+  },
+  {
+    icon: Megaphone,
+    title: 'Campaign tagging',
+    body: 'Shortlist creators into campaigns and move them from contacted to confirmed to paid. Agreed fees roll up against the budget as you go.',
+  },
+  {
+    icon: FileSpreadsheet,
+    title: 'CSV import & export',
+    body: 'Bring your existing sheet: we suggest the column mapping and show a preview before anything is saved. Export any filtered view for a client deck in one click.',
+  },
+  {
+    icon: Users,
+    title: 'Team workspaces',
+    body: 'One workspace per team or client, with owner, admin and member roles. Data never leaks across workspaces, and everyone works from the same source of truth.',
+  },
+]
+
+function features() {
+  return h(
+    'section',
+    { id: 'features', class: 'container section' },
+    sectionHeading({
+      eyebrow: 'Features',
+      title: 'Everything your creator team keeps in spreadsheets, kept up to date for you',
+      subtitle: 'CREATRIX replaces the sheet, the stale screenshots and the rate cards buried in chat threads.',
+    }),
+    h(
+      'div',
+      { class: 'cards-3' },
+      FEATURES.map((f) =>
+        tilt(
+          h('div', { class: 'card feature' }, h('div', { class: 'icon-tile' }, icon(f.icon, 'icon-lg')), h('h3', null, f.title), h('p', null, f.body)),
+        ),
+      ),
+    ),
+  )
+}
+
+/* ------------------------------------------------------------------ how it works */
+const STEPS = [
+  { title: 'Import your creators', body: 'Upload the sheet you already have or add handles one by one. We map the columns, merge duplicates and keep your notes.' },
+  { title: 'Connect Instagram', body: 'Link your agency’s Business account once. CREATRIX pulls fresh metrics for every creator daily and flags anyone who needs attention.' },
+  { title: 'Filter, shortlist, launch', body: 'Filter by tier, category, city or engagement, add the right creators to a campaign, and track every deal through to payment.' },
+]
+
+function howItWorks() {
+  return h(
+    'section',
+    { id: 'how-it-works', class: 'band', style: { scrollMarginTop: '80px' } },
+    h(
+      'div',
+      { class: 'container section' },
+      sectionHeading({ eyebrow: 'How it works', title: 'From messy sheet to living database in an afternoon' }),
+      h(
+        'div',
+        { class: 'steps' },
+        STEPS.map((step, i) =>
+          h(
+            'div',
+            null,
+            h('div', { class: 'row gap-4' }, h('span', { class: 'step-num' }, String(i + 1)), i < STEPS.length - 1 ? h('div', { class: 'step-line' }) : null),
+            h('h3', null, step.title),
+            h('p', null, step.body),
+          ),
+        ),
+      ),
+    ),
+  )
+}
+
+/* ------------------------------------------------------------------ pricing */
+const PLANS = [
+  {
+    name: 'Starter',
+    monthly: 2499,
+    blurb: 'For freelancers and small teams running a few campaigns a month.',
+    features: ['Up to 500 creators', '1 workspace, 2 seats', 'Daily Instagram sync', 'Tiers, rates and tags', 'CSV import & export'],
+    cta: 'Start with Starter',
+  },
+  {
+    name: 'Growth',
+    monthly: 7999,
+    popular: true,
+    blurb: 'For agencies running campaigns across several brands.',
+    features: ['Up to 5,000 creators', '3 workspaces, 10 seats', 'On-demand "Sync latest"', 'Campaign pipeline & budgets', 'Bulk actions', 'Email support'],
+    cta: 'Start with Growth',
+  },
+  {
+    name: 'Agency',
+    monthly: 19999,
+    blurb: 'For networks managing creators for many clients at scale.',
+    features: ['Unlimited creators', 'Unlimited workspaces & seats', 'Priority sync queue', 'Roles: owner, admin, member', 'API access', 'Dedicated onboarding'],
+    cta: 'Talk to us',
+  },
+]
+
+const inr = (n) => new Intl.NumberFormat('en-IN').format(n)
+
+function pricing() {
+  let yearly = true
+  const prices = []
+  const toggles = [
+    [false, 'Monthly'],
+    [true, 'Yearly · 2 months free'],
+  ].map(([val, label]) => {
+    const b = h('button', { class: 'seg-btn', onClick: () => setYearly(val) }, label)
+    b._val = val
+    return b
+  })
+
+  const cards = PLANS.map((p) => {
+    const amount = h('b')
+    const note = h('p', { class: 'text-xs subtle', style: { marginTop: '4px', height: '16px' } })
+    prices.push({ p, amount, note })
+    return tilt(
+      h(
+        'div',
+        { class: cx('card plan', p.popular && 'is-popular') },
+        p.popular ? h('span', { class: 'plan-flag' }, 'Most popular') : null,
+        h('h3', null, p.name),
+        h('p', { class: 'blurb' }, p.blurb),
+        h('p', { class: 'price' }, amount, h('span', { class: 'text-sm subtle' }, '/ month')),
+        note,
+        h('ul', null, p.features.map((f) => h('li', null, icon(Check), f))),
+        button({ href: '/register', variant: p.popular ? 'primary' : 'secondary', size: 'lg', class: 'btn-block mt-6' }, p.cta),
+      ),
+      { max: 5 },
+    )
+  })
+
+  function setYearly(val) {
+    yearly = val
+    toggles.forEach((b) => b.classList.toggle('is-active', b._val === yearly))
+    for (const { p, amount, note } of prices) {
+      amount.textContent = `₹${inr(yearly ? Math.round((p.monthly * 10) / 12) : p.monthly)}`
+      note.textContent = yearly ? `Billed ₹${inr(p.monthly * 10)} yearly` : 'Billed monthly'
+    }
+  }
+  setYearly(true)
+
+  return h(
+    'section',
+    { id: 'pricing', class: 'container section' },
+    sectionHeading({ eyebrow: 'Pricing', title: 'Simple plans that grow with your roster', subtitle: 'Every plan includes a 14-day free trial. Prices in INR, excluding GST.' }),
+    h('div', { class: 'row justify-center mt-6' }, h('div', { class: 'segmented' }, toggles)),
+    h('div', { class: 'plans' }, cards),
+  )
+}
+
+/* ------------------------------------------------------------------ faq */
+const FAQS = [
+  {
+    q: 'Which Instagram accounts can CREATRIX sync?',
+    a: 'We use the official Instagram Graph API (Business Discovery), which reads public metrics of Business and Creator accounts. Most creators who work with brands already use one. Personal accounts are flagged as "needs attention" so you can follow up.',
+  },
+  {
+    q: 'Do creators need to log in or give us access?',
+    a: 'No. You connect your agency’s own Instagram Business account once, and CREATRIX reads public profile data for the handles in your database. Nothing is posted and creators don’t have to do anything.',
+  },
+  {
+    q: 'How are Micro, Macro and Mega tiers decided?',
+    a: 'Automatically, from follower count: Micro is 10K to 100K, Macro is 100K to 1M and Mega is 1M and above. Tiers are recalculated every time a creator is saved or synced. UGC is a separate label you set yourself, because UGC creators can be any size.',
+  },
+  {
+    q: 'Can I bring my existing spreadsheet?',
+    a: 'Yes. Upload a CSV, and we suggest which column maps to which field and show a preview before importing. Existing handles are updated instead of duplicated, and blank cells never overwrite data you already have.',
+  },
+  {
+    q: 'Is our data shared with other agencies?',
+    a: 'Never. Every query is scoped to your workspace, so your creators, rates, notes and campaigns are visible only to members you invite. Your database stays yours, and you can export all of it at any time.',
+  },
+  {
+    q: 'What happens when the free trial ends?',
+    a: 'Pick a plan to keep going. If you don’t, your workspace becomes read-only and you can still export everything as CSV.',
+  },
+]
+
+function faq() {
+  const items = FAQS.map((item, i) => {
+    const q = h('button', { class: 'faq-q', 'aria-expanded': 'false' }, h('span', null, item.q), icon(Plus))
+    const el = h('div', { class: 'faq-item' }, q, h('div', { class: 'faq-a' }, h('div', null, h('p', null, item.a))))
+    q.addEventListener('click', () => setOpen(el.classList.contains('is-open') ? -1 : i))
+    return el
+  })
+  function setOpen(index) {
+    items.forEach((el, i) => {
+      el.classList.toggle('is-open', i === index)
+      el.firstChild.setAttribute('aria-expanded', String(i === index))
+    })
+  }
+  setOpen(0)
+  return h(
+    'section',
+    { id: 'faq', class: 'container container-sm section' },
+    sectionHeading({ eyebrow: 'FAQ', title: 'Questions agencies ask us' }),
+    h('div', { class: 'card faq' }, items),
+  )
+}
+
+/* ------------------------------------------------------------------ final cta + footer */
+function finalCta() {
+  return h(
+    'section',
+    { class: 'container section' },
+    h(
+      'div',
+      { class: 'cta-box' },
+      h('div', { class: 'blob cta-blob' }),
+      h(
+        'div',
+        { class: 'relative' },
+        h('h2', null, "Your next brief deserves better than last quarter's spreadsheet."),
+        h('p', null, 'Set up your workspace, import your creators and run your first sync today.'),
+        h(
+          'div',
+          { class: 'cta-actions' },
+          button({ href: '/register', size: 'lg', iconRight: ArrowRight }, 'Get started free'),
+          button({ href: '/login', size: 'lg', variant: 'secondary' }, 'See the demo workspace'),
+        ),
+      ),
+    ),
+  )
+}
+
+function footer() {
+  const cols = [
+    ['Product', ['Features', 'Pricing', 'Changelog', 'Roadmap']],
+    ['Company', ['About', 'Careers', 'Contact']],
+    ['Legal', ['Privacy', 'Terms', 'Data processing']],
+  ]
+  return h(
+    'footer',
+    { class: 'footer' },
+    h(
+      'div',
+      { class: 'container footer-grid' },
+      h('div', null, logo(), h('p', { class: 'mt-4 text-sm muted', style: { maxWidth: '320px' } }, 'The influencer database for marketing agencies. Made in India for teams everywhere.')),
+      cols.map(([title, links]) =>
+        h(
+          'div',
+          null,
+          h('p', { class: 'text-sm semibold heading' }, title),
+          h('ul', null, links.map((l) => h('li', null, h('a', { href: l === 'Features' ? '#features' : l === 'Pricing' ? '#pricing' : '#' }, l)))),
+        ),
+      ),
+    ),
+    h('div', { class: 'footer-base' }, h('p', { class: 'container' }, `© ${new Date().getFullYear()} CREATRIX. Instagram is a trademark of Meta Platforms, Inc.`)),
+  )
+}
+
+/* ------------------------------------------------------------------ page */
+export default function HomePage(root, { onCleanup }) {
+  document.title = 'CREATRIX · Own your influencer database'
+  root.replaceChildren(
+    h(
+      'div',
+      { style: { minHeight: '100vh' } },
+      navbar(onCleanup),
+      h('main', null, hero(onCleanup), logoStrip(), productShowcase(onCleanup), features(), howItWorks(), pricing(), faq(), finalCta()),
+      footer(),
+    ),
+  )
+}

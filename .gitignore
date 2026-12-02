@@ -1,0 +1,23 @@
+# Python
+backend/.venv/
+__pycache__/
+*.pyc
+backend/staticfiles/
+
+# Node
+frontend/node_modules/
+frontend/dist/
+
+# Env files (examples are committed)
+.env
+!.env.example
+
+# Real client data exports: keep out of git
+imports/
+
+# Local-only files
+*.lnk
+.claude/settings.local.json
+
+# Database backups (contain client data and password hashes)
+backups/
