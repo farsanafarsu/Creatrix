@@ -138,6 +138,7 @@ export function errorMessage(error, fallback = 'Something went wrong. Please try
     return error?.message === 'Network Error' ? 'Cannot reach the server. Is the backend running?' : error?.message || fallback
   }
   if (error.response.status === 429) return 'Too many attempts. Please wait a minute and try again.'
+  if (error.response.status >= 500 && !error.response.data?.detail) return 'Server error. Check that the backend and its database are running.'
   return error.response.data?.detail || fallback
 }
 

@@ -117,7 +117,7 @@ export function LoginPage(root, { onCleanup }) {
       await auth.login(values.email, values.password)
       navigate(history.state?.from || '/app/influencers', { replace: true })
     } catch (err) {
-      formError.set(errorMessage(err, 'Invalid email or password.'))
+      formError.set(errorMessage(err, 'Could not log in. Please try again.'))
       setLoading(submit, false)
     }
   })
