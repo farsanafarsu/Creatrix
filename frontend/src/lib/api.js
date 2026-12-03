@@ -9,7 +9,8 @@
  */
 
 export const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:8000/api').replace(/\/$/, '')
-const TIMEOUT_MS = 30000
+// Free Render instances sleep; waking one can take a minute or more.
+const TIMEOUT_MS = 90000
 
 const TOKENS_KEY = 'creatrix.tokens'
 const WORKSPACE_KEY = 'creatrix.workspace'
@@ -66,7 +67,7 @@ async function send(method, path, { params, body, responseType = 'json' } = {}) 
   try {
     res = await fetch(buildUrl(path, params), { method, headers, body: payload, signal: controller.signal })
   } catch (err) {
-    throw new ApiError(err.name === 'AbortError' ? 'Request timed out' : 'Network Error')
+    throw new ApiError(err.name === 'AbortError' ? 'The server took too long to respond. Please try again.' : 'Network Error')
   } finally {
     clearTimeout(timer)
   }
