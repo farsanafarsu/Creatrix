@@ -525,7 +525,21 @@ function footer() {
         ),
       ),
     ),
-    h('div', { class: 'footer-base' }, h('p', { class: 'container' }, `© ${new Date().getFullYear()} CREATRIX. Instagram is a trademark of Meta Platforms, Inc.`)),
+    h(
+      'div',
+      { class: 'footer-base' },
+      h(
+        'div',
+        { class: 'container footer-base-inner' },
+        h('p', null, `© ${new Date().getFullYear()} CREATRIX. Instagram is a trademark of Meta Platforms, Inc.`),
+        h(
+          'p',
+          null,
+          'Designed by ',
+          h('a', { href: 'https://farsanaa.in', target: '_blank', rel: 'noopener noreferrer', class: 'footer-credit' }, 'Farsana'),
+        ),
+      ),
+    ),
   )
 }
 

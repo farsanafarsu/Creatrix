@@ -219,7 +219,10 @@
 .footer-grid a { font-size: 14px; color: var(--muted); }
 .footer-grid a:hover { color: var(--lime); }
 .footer-base { border-top: 1px solid var(--border); }
-.footer-base p { padding-top: 24px; padding-bottom: 24px; font-size: 12px; color: var(--subtle); }
+.footer-base-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-top: 24px; padding-bottom: 24px; }
+.footer-base p { font-size: 12px; color: var(--subtle); }
+.footer-credit { color: var(--muted); font-weight: 500; }
+.footer-credit:hover { color: var(--lime); }
 
 /* ---------- auth split layout ---------- */
 .auth { display: grid; min-height: 100vh; background: var(--bg); }
