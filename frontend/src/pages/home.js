@@ -1,9 +1,10 @@
 /**
- * Marketing home page: navbar, 3D hero, product showcase, features,
- * how it works, pricing, FAQ, final CTA and footer.
+ * Marketing home page: navbar, 3D hero, logo marquee, product showcase,
+ * bento features, how it works, pricing, FAQ, final CTA and footer.
  */
 import {
   ArrowRight,
+  ArrowUpRight,
   Check,
   CircleCheck,
   FileSpreadsheet,
@@ -23,8 +24,35 @@ import { cx, h, icon, prefersReducedMotion } from '../lib/dom.js'
 import { button, instagramIcon, logo, tierBadge, tilt, ugcBadge } from '../ui/core.js'
 import { scene3d } from '../three/scene3d.js'
 
-export function sectionHeading({ eyebrow, title, subtitle }) {
-  return h('div', { class: 'section-heading' }, h('p', { class: 'eyebrow' }, eyebrow), h('h2', null, title), subtitle ? h('p', { class: 'sub' }, subtitle) : null)
+export function sectionHeading({ eyebrow, title, subtitle, align = 'center' }) {
+  return h(
+    'div',
+    { class: cx('section-heading reveal', align === 'left' && 'is-left') },
+    h('p', { class: 'eyebrow' }, eyebrow),
+    h('h2', null, title),
+    subtitle ? h('p', { class: 'sub' }, subtitle) : null,
+  )
+}
+
+/** Fade sections up as they scroll into view (instant for reduced motion). */
+function revealOnScroll(root, onCleanup) {
+  const els = root.querySelectorAll('.reveal')
+  if (prefersReducedMotion() || !('IntersectionObserver' in window)) {
+    els.forEach((el) => el.classList.add('is-in'))
+    return
+  }
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue
+        entry.target.classList.add('is-in')
+        io.unobserve(entry.target)
+      }
+    },
+    { rootMargin: '0px 0px -8% 0px' },
+  )
+  els.forEach((el) => io.observe(el))
+  onCleanup(() => io.disconnect())
 }
 
 /* ------------------------------------------------------------------ navbar */
@@ -53,14 +81,18 @@ function navbar(onCleanup) {
     'header',
     { class: 'nav' },
     h(
-      'nav',
-      { class: 'container nav-inner' },
-      logo(),
-      h('div', { class: 'nav-links' }, LINKS.map((l) => h('a', { href: l.href }, l.label))),
-      h('div', { class: 'nav-actions' }, actions(false)),
-      toggle,
+      'div',
+      { class: 'container' },
+      h(
+        'nav',
+        { class: 'nav-inner' },
+        logo(),
+        h('div', { class: 'nav-links' }, LINKS.map((l) => h('a', { href: l.href }, l.label))),
+        h('div', { class: 'nav-actions' }, actions(false)),
+        toggle,
+      ),
+      mobile,
     ),
-    mobile,
   )
 
   let open = false
@@ -82,21 +114,60 @@ function navbar(onCleanup) {
 }
 
 /* ------------------------------------------------------------------ hero */
+const HERO_FACTS = [
+  ['Daily', 'Instagram sync'],
+  ['4 tiers', 'auto-calculated'],
+  ['1-click', 'CSV import'],
+  ['100%', 'your data, always exportable'],
+]
+
+/** Glass cards that float around the 3D scene. Decorative only. */
+function heroFloats() {
+  return [
+    h(
+      'div',
+      { class: 'float-card fc-a', 'aria-hidden': 'true' },
+      h('p', { class: 'fc-label' }, 'Creators in roster'),
+      h('p', { class: 'fc-big' }, '1,284'),
+      h('p', { class: 'fc-delta' }, icon(ArrowUpRight, 'icon-xs'), '38 added this week'),
+    ),
+    h(
+      'div',
+      { class: 'float-card fc-b', 'aria-hidden': 'true' },
+      h('span', { class: 'fc-icon' }, instagramIcon('icon-sm')),
+      h('div', null, h('p', { class: 'fc-title' }, 'Metrics synced'), h('p', { class: 'fc-label' }, '1,262 profiles · 2h ago')),
+      icon(CircleCheck, 'icon-sm success'),
+    ),
+    h(
+      'div',
+      { class: 'float-card fc-c', 'aria-hidden': 'true' },
+      h('p', { class: 'fc-label' }, 'Auto-tiered'),
+      h('div', { class: 'pill-group' }, tierBadge('micro'), tierBadge('macro'), tierBadge('mega'), ugcBadge()),
+    ),
+  ]
+}
+
 function hero(onCleanup) {
   const scene = scene3d({ variant: 'hero', class: 'hero-scene' })
   onCleanup(scene.destroy)
   return h(
     'section',
     { class: 'hero' },
+    h('div', { class: 'hero-glow' }),
     h('div', { class: 'grid-bg hero-grid' }),
-    h('div', { class: 'blob hero-blob' }),
     h(
       'div',
       { class: 'container hero-inner' },
       h(
         'div',
         { class: 'hero-copy' },
-        h('p', { class: 'hero-badge' }, h('span', { class: 'dot' }), 'Instagram metrics, refreshed every day'),
+        h(
+          'a',
+          { class: 'hero-badge', href: '#product' },
+          h('span', { class: 'hero-badge-tag' }, 'Live'),
+          'Instagram metrics, refreshed every day',
+          icon(ArrowRight, 'icon-xs'),
+        ),
         h('h1', null, 'Build the influencer database your agency ', h('span', { class: 'gradient-text' }, 'actually owns.')),
         h(
           'p',
@@ -109,36 +180,34 @@ function hero(onCleanup) {
           button({ href: '/register', size: 'lg', iconRight: ArrowRight }, 'Start free for 14 days'),
           button({ href: '#product', size: 'lg', variant: 'secondary', icon: Play }, 'See it in action'),
         ),
-        h(
-          'div',
-          { class: 'hero-facts' },
-          [
-            ['Daily', 'Instagram sync'],
-            ['4 tiers', 'auto-calculated'],
-            ['1-click', 'CSV import'],
-          ].map(([big, small]) => h('div', null, h('p', { class: 'big' }, big), h('p', { class: 'text-xs subtle' }, small))),
-        ),
+        h('p', { class: 'hero-note' }, icon(Check, 'icon-xs lime'), '14-day free trial', h('span', { class: 'sep' }), icon(Check, 'icon-xs lime'), 'Export everything, any time'),
       ),
-      // Live 3D scene: creator cards orbiting a glass core
-      scene.el,
+      // Live 3D scene: creator cards orbiting a glass core, with floating stat cards
+      h('div', { class: 'hero-visual' }, scene.el, heroFloats()),
+    ),
+    h(
+      'div',
+      { class: 'container' },
+      h(
+        'div',
+        { class: 'hero-stats reveal' },
+        HERO_FACTS.map(([big, small]) => h('div', { class: 'hero-stat' }, h('p', { class: 'big' }, big), h('p', { class: 'small' }, small))),
+      ),
     ),
   )
 }
 
-/* ------------------------------------------------------------------ logo strip */
+/* ------------------------------------------------------------------ logo marquee */
 // Fictional agency names (placeholders until real customer logos are approved).
 const AGENCIES = ['Northstar Media', 'Kinetic Collective', 'Bluefin Social', 'Monsoon & Co.', 'Pixel Bazaar', 'Halo Talent']
 
 function logoStrip() {
+  const row = (hidden) => h('div', { class: 'marquee-row', 'aria-hidden': hidden ? 'true' : null }, AGENCIES.map((name) => h('p', null, name)))
   return h(
     'section',
-    { class: 'band' },
-    h(
-      'div',
-      { class: 'container logo-strip' },
-      h('p', { class: 'center text-xs subtle uppercase', style: { letterSpacing: '0.05em' } }, 'Built for creator teams at agencies like'),
-      h('div', { class: 'logo-grid' }, AGENCIES.map((name) => h('p', null, name))),
-    ),
+    { class: 'logo-strip' },
+    h('p', { class: 'logo-strip-title' }, 'Built for creator teams at agencies like'),
+    h('div', { class: 'marquee' }, h('div', { class: 'marquee-track' }, row(false), row(true))),
   )
 }
 
@@ -262,37 +331,131 @@ function productShowcase(onCleanup) {
   )
 }
 
-/* ------------------------------------------------------------------ features */
+/* ------------------------------------------------------------------ features (bento) */
+/* Each feature carries a small decorative visual of the product behind it. */
+const vizSync = () =>
+  h(
+    'div',
+    { class: 'viz viz-sync', 'aria-hidden': 'true' },
+    [
+      ['kiara.style', '84.2K', '+1.2K'],
+      ['rohan.travels', '412K', '+3.8K'],
+      ['dev.fit', '56.9K', '+640'],
+    ].map(([handle, count, delta]) =>
+      h(
+        'div',
+        { class: 'viz-sync-row' },
+        h('span', { class: 'mock-avatar' }),
+        h('p', { class: 'grow truncate heading' }, `@${handle}`),
+        h('p', { class: 'heading medium' }, count),
+        h('p', { class: 'lime' }, delta),
+        h('span', { class: 'mock-ok' }, icon(CircleCheck), 'Synced'),
+      ),
+    ),
+  )
+
+const vizTiers = () =>
+  h(
+    'div',
+    { class: 'viz viz-tiers', 'aria-hidden': 'true' },
+    [
+      ['micro', '10K–100K', 38],
+      ['macro', '100K–1M', 68],
+      ['mega', '1M+', 100],
+    ].map(([tier, range, w]) =>
+      h('div', { class: 'viz-tier' }, tierBadge(tier), h('div', { class: 'viz-bar' }, h('span', { class: `viz-fill fill-${tier}`, style: { width: `${w}%` } })), h('p', null, range)),
+    ),
+  )
+
+const vizRates = () =>
+  h(
+    'div',
+    { class: 'viz viz-rates', 'aria-hidden': 'true' },
+    [
+      ['Reel', '₹15,000'],
+      ['Story', '₹6,000'],
+      ['Post', '₹10,000'],
+    ].map(([k, v]) => h('div', { class: 'viz-rate' }, h('p', { class: 'muted' }, k), h('p', { class: 'heading medium' }, v))),
+  )
+
+const vizPipeline = () =>
+  h(
+    'div',
+    { class: 'viz viz-pipe', 'aria-hidden': 'true' },
+    h(
+      'div',
+      { class: 'viz-pipe-cols' },
+      [
+        ['Contacted', 12],
+        ['Confirmed', 8],
+        ['Paid', 5],
+      ].map(([k, n]) => h('div', null, h('p', { class: 'muted' }, k), h('p', { class: 'heading' }, String(n)))),
+    ),
+    h('div', { class: 'viz-bar' }, h('span', { class: 'viz-fill', style: { width: '64%' } })),
+    h('p', { class: 'muted' }, '₹3.2L of ₹5L budget committed'),
+  )
+
+const vizCsv = () =>
+  h(
+    'div',
+    { class: 'viz viz-map', 'aria-hidden': 'true' },
+    [
+      ['Insta Handle', 'handle'],
+      ['Followers', 'followers'],
+      ['Reel Rate', 'price_reel'],
+    ].map(([from, to]) => h('div', { class: 'viz-map-row' }, h('span', null, from), icon(ArrowRight, 'icon-xs lime'), h('span', { class: 'mono lime' }, to))),
+  )
+
+const vizTeam = () =>
+  h(
+    'div',
+    { class: 'viz viz-team', 'aria-hidden': 'true' },
+    h('div', { class: 'avatar-stack' }, ['A', 'R', 'M', 'D', 'K'].map((c) => h('span', null, c))),
+    h('div', { class: 'pill-group' }, ['Owner', 'Admin', 'Member'].map((r) => h('span', { class: 'chip' }, r))),
+  )
+
 const FEATURES = [
   {
     icon: RefreshCw,
     title: 'Auto Instagram sync',
     body: 'Followers, following, posts, engagement and recent reels refresh every day through the Instagram Graph API. Hit "Sync latest" before a pitch and the numbers are current.',
+    viz: vizSync,
+    span: 'span-4',
   },
   {
     icon: Layers,
     title: 'Tier categories',
-    body: 'Micro, Macro and Mega are calculated from follower count on every save and sync, so a creator who crosses 100K moves tiers on their own. Flag UGC creators separately, at any size.',
+    body: 'Micro, Macro and Mega are calculated from follower count on every save and sync. Flag UGC creators separately, at any size.',
+    viz: vizTiers,
+    span: 'span-2',
   },
   {
     icon: IndianRupee,
     title: 'Price tracking',
-    body: 'Keep reel, story and post rates next to the metrics. See who has a rate card, compare cost per follower, and stop digging through WhatsApp for last quarter’s quote.',
+    body: 'Keep reel, story and post rates next to the metrics, and stop digging through WhatsApp for last quarter’s quote.',
+    viz: vizRates,
+    span: 'span-2',
   },
   {
     icon: Megaphone,
     title: 'Campaign tagging',
-    body: 'Shortlist creators into campaigns and move them from contacted to confirmed to paid. Agreed fees roll up against the budget as you go.',
+    body: 'Shortlist creators into campaigns and move them from contacted to confirmed to paid. Fees roll up against the budget.',
+    viz: vizPipeline,
+    span: 'span-2',
   },
   {
     icon: FileSpreadsheet,
     title: 'CSV import & export',
-    body: 'Bring your existing sheet: we suggest the column mapping and show a preview before anything is saved. Export any filtered view for a client deck in one click.',
+    body: 'Bring your existing sheet: we suggest the column mapping and preview it before anything is saved.',
+    viz: vizCsv,
+    span: 'span-2',
   },
   {
     icon: Users,
     title: 'Team workspaces',
     body: 'One workspace per team or client, with owner, admin and member roles. Data never leaks across workspaces, and everyone works from the same source of truth.',
+    viz: vizTeam,
+    span: 'span-6 is-wide',
   },
 ]
 
@@ -307,10 +470,13 @@ function features() {
     }),
     h(
       'div',
-      { class: 'cards-3' },
-      FEATURES.map((f) =>
-        tilt(
-          h('div', { class: 'card feature' }, h('div', { class: 'icon-tile' }, icon(f.icon, 'icon-lg')), h('h3', null, f.title), h('p', null, f.body)),
+      { class: 'bento' },
+      FEATURES.map((f, i) =>
+        h(
+          'article',
+          { class: cx('bento-card reveal', f.span), style: { '--d': `${(i % 3) * 80}ms` } },
+          h('div', { class: 'bento-copy' }, h('div', { class: 'icon-tile' }, icon(f.icon, 'icon-lg')), h('h3', null, f.title), h('p', null, f.body)),
+          f.viz(),
         ),
       ),
     ),
@@ -330,18 +496,27 @@ function howItWorks() {
     { id: 'how-it-works', class: 'band', style: { scrollMarginTop: '80px' } },
     h(
       'div',
-      { class: 'container section' },
-      sectionHeading({ eyebrow: 'How it works', title: 'From messy sheet to living database in an afternoon' }),
+      { class: 'container section how' },
       h(
         'div',
-        { class: 'steps' },
+        { class: 'how-head' },
+        sectionHeading({
+          eyebrow: 'How it works',
+          title: 'From messy sheet to living database in an afternoon',
+          subtitle: 'Three steps, no migration project. Your team keeps working while the numbers fill in.',
+          align: 'left',
+        }),
+        h('div', { class: 'reveal mt-6' }, button({ href: '/register', iconRight: ArrowRight }, 'Start your workspace')),
+      ),
+      h(
+        'ol',
+        { class: 'how-steps' },
         STEPS.map((step, i) =>
           h(
-            'div',
-            null,
-            h('div', { class: 'row gap-4' }, h('span', { class: 'step-num' }, String(i + 1)), i < STEPS.length - 1 ? h('div', { class: 'step-line' }) : null),
-            h('h3', null, step.title),
-            h('p', null, step.body),
+            'li',
+            { class: 'how-step reveal', style: { '--d': `${i * 90}ms` } },
+            h('span', { class: 'how-num' }, String(i + 1).padStart(2, '0')),
+            h('div', null, h('h3', null, step.title), h('p', null, step.body)),
           ),
         ),
       ),
@@ -424,7 +599,7 @@ function pricing() {
     { id: 'pricing', class: 'container section' },
     sectionHeading({ eyebrow: 'Pricing', title: 'Simple plans that grow with your roster', subtitle: 'Every plan includes a 14-day free trial. Prices in INR, excluding GST.' }),
     h('div', { class: 'row justify-center mt-6' }, h('div', { class: 'segmented' }, toggles)),
-    h('div', { class: 'plans' }, cards),
+    h('div', { class: 'plans reveal' }, cards),
   )
 }
 
@@ -458,7 +633,7 @@ const FAQS = [
 
 function faq() {
   const items = FAQS.map((item, i) => {
-    const q = h('button', { class: 'faq-q', 'aria-expanded': 'false' }, h('span', null, item.q), icon(Plus))
+    const q = h('button', { class: 'faq-q', 'aria-expanded': 'false' }, h('span', null, item.q), h('span', { class: 'faq-icon' }, icon(Plus)))
     const el = h('div', { class: 'faq-item' }, q, h('div', { class: 'faq-a' }, h('div', null, h('p', null, item.a))))
     q.addEventListener('click', () => setOpen(el.classList.contains('is-open') ? -1 : i))
     return el
@@ -472,9 +647,13 @@ function faq() {
   setOpen(0)
   return h(
     'section',
-    { id: 'faq', class: 'container container-sm section' },
-    sectionHeading({ eyebrow: 'FAQ', title: 'Questions agencies ask us' }),
-    h('div', { class: 'card faq' }, items),
+    { id: 'faq', class: 'container section faq-wrap' },
+    h(
+      'div',
+      { class: 'faq-head' },
+      sectionHeading({ eyebrow: 'FAQ', title: 'Questions agencies ask us', subtitle: 'Syncing, tiers, imports and who can see your data.', align: 'left' }),
+    ),
+    h('div', { class: 'faq reveal' }, items),
   )
 }
 
@@ -485,18 +664,19 @@ function finalCta() {
     { class: 'container section' },
     h(
       'div',
-      { class: 'cta-box' },
-      h('div', { class: 'blob cta-blob' }),
+      { class: 'cta-box reveal' },
+      h('div', { class: 'cta-rings', 'aria-hidden': 'true' }),
       h(
         'div',
         { class: 'relative' },
+        h('p', { class: 'cta-eyebrow' }, 'Ready when your next brief is'),
         h('h2', null, "Your next brief deserves better than last quarter's spreadsheet."),
-        h('p', null, 'Set up your workspace, import your creators and run your first sync today.'),
+        h('p', { class: 'cta-sub' }, 'Set up your workspace, import your creators and run your first sync today.'),
         h(
           'div',
           { class: 'cta-actions' },
-          button({ href: '/register', size: 'lg', iconRight: ArrowRight }, 'Get started free'),
-          button({ href: '/login', size: 'lg', variant: 'secondary' }, 'See the demo workspace'),
+          button({ href: '/register', size: 'lg', variant: 'dark', iconRight: ArrowRight }, 'Get started free'),
+          button({ href: '/login', size: 'lg', variant: 'outline-dark' }, 'See the demo workspace'),
         ),
       ),
     ),
@@ -525,6 +705,7 @@ function footer() {
         ),
       ),
     ),
+    h('div', { class: 'container' }, h('p', { class: 'footer-word', 'aria-hidden': 'true' }, 'CREATRIX')),
     h(
       'div',
       { class: 'footer-base' },
@@ -546,13 +727,13 @@ function footer() {
 /* ------------------------------------------------------------------ page */
 export default function HomePage(root, { onCleanup }) {
   document.title = 'CREATRIX · Own your influencer database'
-  root.replaceChildren(
-    h(
-      'div',
-      { style: { minHeight: '100vh' } },
-      navbar(onCleanup),
-      h('main', null, hero(onCleanup), logoStrip(), productShowcase(onCleanup), features(), howItWorks(), pricing(), faq(), finalCta()),
-      footer(),
-    ),
+  const page = h(
+    'div',
+    { class: 'home', style: { minHeight: '100vh' } },
+    navbar(onCleanup),
+    h('main', null, hero(onCleanup), logoStrip(), productShowcase(onCleanup), features(), howItWorks(), pricing(), faq(), finalCta()),
+    footer(),
   )
+  root.replaceChildren(page)
+  revealOnScroll(page, onCleanup)
 }
