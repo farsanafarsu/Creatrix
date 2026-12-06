@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Everywhere reel</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0b0b14;font-family:"Segoe UI",Inter,Roboto,Arial,sans-serif;color:#202124;-webkit-font-smoothing:antialiased}
+:root{
+  --g1:linear-gradient(135deg,#f6d365,#fda085);
+  --g2:linear-gradient(135deg,#b07a3c,#3b2412);
+  --g3:linear-gradient(135deg,#f5e6c8,#c98b4b);
+  --g4:linear-gradient(135deg,#9be7c4,#6cb7e8);
+  --g5:linear-gradient(135deg,#ff9a9e,#fbc2eb);
+  --g6:linear-gradient(135deg,#6b3e26,#d9a066);
+  --g7:linear-gradient(135deg,#ffd194,#d1913c);
+  --g8:linear-gradient(135deg,#c2e9fb,#a1c4fd);
+  --latte:radial-gradient(circle at 50% 50%,#c58b55 0 13%,#f3e3cf 14% 24%,#9a6a40 25% 31%,#fff8ef 32% 35%,transparent 36%);
+}
+.scene{position:absolute;inset:0;overflow:hidden}
+.bg{position:absolute;inset:0;background:var(--bg)}
+.bg::before,.bg::after{content:"";position:absolute;border-radius:50%;filter:blur(10px);opacity:.25;background:#fff}
+.bg::before{width:700px;height:700px;left:-260px;top:-200px;opacity:.12}
+.bg::after{width:520px;height:520px;right:-200px;bottom:120px;opacity:.10}
+.tag{position:absolute;top:120px;left:0;right:0;text-align:center;color:#fff}
+.tag .num{display:inline-block;font-size:28px;letter-spacing:5px;font-weight:700;padding:8px 22px;border-radius:40px;background:rgba(255,255,255,.18);margin-bottom:18px}
+.tag .name{display:block;font-size:72px;font-weight:800;letter-spacing:-1.5px;line-height:1.05;text-shadow:0 6px 30px rgba(0,0,0,.25)}
+.device{position:absolute;left:90px;top:390px;width:900px;height:1180px;border-radius:46px;background:#fff;box-shadow:0 50px 120px rgba(0,0,0,.40),0 0 0 10px rgba(255,255,255,.18);overflow:hidden}
+.screen{position:absolute;left:0;right:0;top:0}
+.caption{position:absolute;top:1640px;left:60px;right:60px;text-align:center;color:#fff;font-size:50px;font-weight:700;line-height:1.15;letter-spacing:-.5px;text-shadow:0 6px 30px rgba(0,0,0,.3)}
+.urlbar{height:90px;background:#f1f3f4;display:flex;align-items:center;padding:0 30px;gap:22px;border-bottom:1px solid #e3e3e3}
+.urlbar .dots{display:flex;gap:10px}.urlbar .dots i{width:16px;height:16px;border-radius:50%;background:#ff5f57}.urlbar .dots i:nth-child(2){background:#febc2e}.urlbar .dots i:nth-child(3){background:#28c840}
+.urlbar .pill{flex:1;height:54px;border-radius:27px;background:#fff;font-size:24px;color:#5f6368;display:flex;align-items:center;padding:0 26px;gap:12px}
+.lock{width:16px;height:20px;border:3px solid #5f6368;border-radius:4px;position:relative;top:2px}
+.row{display:flex;align-items:center}
+.muted{color:#70757a}
+.pad{padding:0 40px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:64px;padding:0 30px;border-radius:32px;font-size:26px;font-weight:600;position:relative;overflow:hidden;white-space:nowrap}
+.tap{position:absolute;left:50%;top:50%;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;background:rgba(255,255,255,.7);pointer-events:none;opacity:0}
+.tap.dark{background:rgba(0,0,0,.25)}
+.img{background-size:cover;border-radius:18px}
+.latte{background-image:var(--latte),var(--g2)}
+.av{border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;flex:none}
+.stars,.sq,.bub{display:inline-flex;gap:4px;vertical-align:middle}
+.stars .s,.sq .s,.bub .s{position:relative;display:inline-block}
+.stars svg{display:block}
+.stars .s .on{position:absolute;left:0;top:0;overflow:hidden}
+.sq .s{display:flex;align-items:center;justify-content:center}
+.bub .s{border-radius:50%}
+.bar{height:18px;border-radius:9px;background:#e8eaed;flex:1;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:9px;background:#fbbc04;transform-origin:left center}
+.pop{display:inline-block}
+.chip{display:flex;align-items:center;justify-content:center;border-radius:28%;color:#fff;font-weight:800}
+
+/* ---------- intro / outro ---------- */
+#intro .bg{background:radial-gradient(circle at 25% 20%,#3a1c71 0,transparent 55%),radial-gradient(circle at 80% 75%,#d76d77 0,transparent 50%),radial-gradient(circle at 70% 25%,#1a73e8 0,transparent 45%),#0b0b14}
+.fchip{position:absolute;display:flex;align-items:center;gap:14px;padding:14px 26px 14px 14px;border-radius:50px;background:rgba(255,255,255,.12);backdrop-filter:blur(6px);color:#fff;font-size:28px;font-weight:600;border:1px solid rgba(255,255,255,.2);white-space:nowrap}
+.fchip .chip{width:52px;height:52px;font-size:26px}
+.ititle{position:absolute;left:0;right:0;top:720px;text-align:center;color:#fff}
+.ititle .il{display:block;font-size:104px;font-weight:800;letter-spacing:-3px;line-height:1.05}
+.ititle .il.grad{background:linear-gradient(90deg,#ffd86f,#fc6262,#c86dd7,#3d8bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ititle .sub{display:block;margin-top:40px;font-size:40px;font-weight:500;opacity:.85}
+#outro .bg{background:radial-gradient(circle at 20% 80%,#3a1c71 0,transparent 55%),radial-gradient(circle at 85% 20%,#1a73e8 0,transparent 45%),radial-gradient(circle at 70% 90%,#d76d77 0,transparent 40%),#0b0b14}
+.otitle{position:absolute;top:210px;left:0;right:0;text-align:center;color:#fff}
+.otitle .ol{display:block;font-size:92px;font-weight:800;letter-spacing:-2.5px;line-height:1.05}
+.ogrid{position:absolute;top:560px;left:80px;right:80px;display:grid;grid-template-columns:repeat(3,1fr);gap:34px 30px}
+.ochip{display:flex;flex-direction:column;align-items:center;gap:16px;color:#fff;font-size:26px;font-weight:600;text-align:center;line-height:1.15}
+.ochip .chip{width:150px;height:150px;font-size:66px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.otag{position:absolute;top:1560px;left:0;right:0;text-align:center;color:#fff;font-size:38px;font-weight:500;opacity:.9}
+.octa{position:absolute;top:1650px;left:50%;width:760px;margin-left:-380px;height:120px;border-radius:60px;background:linear-gradient(90deg,#ffd86f,#fc6262,#c86dd7,#3d8bff);display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:800;color:#fff;box-shadow:0 20px 60px rgba(252,98,98,.45)}
+</style>
+</head>
+<body>
+
+<!-- ================= INTRO ================= -->
+<section class="scene" id="intro">
+  <div class="bg"></div>
+  <div class="ititle">
+    <span class="il">Your customers</span>
+    <span class="il">search</span>
+    <span class="il grad">everywhere.</span>
+    <span class="sub">Is your brand showing up?</span>
+  </div>
+</section>
+
+<!-- ================= 1 GOOGLE BUSINESS PROFILE ================= -->
+<section class="scene p" style="--bg:linear-gradient(165deg,#4285f4,#0b3d91)">
+  <div class="bg"></div>
+  <div class="tag"><span class="num">01 / 12</span><span class="name">Google Business Profile</span></div>
+  <div class="device"><div class="screen">
+    <div class="urlbar"><div class="dots"><i></i><i></i><i></i></div><div class="pill"><span class="lock"></span>google.com/search</div></div>
+    <div class="pad st" style="padding-top:34px;padding-bottom:20px">
+      <div class="row" style="gap:22px;height:96px;border-radius:48px;box-shadow:0 2px 12px rgba(0,0,0,.18);padding:0 34px;font-size:32px">
+        <span style="font-weight:800;font-size:40px;color:#4285f4">G</span>
+        <span class="type" data-text="bloom café near me" data-at="350" data-dur="700"></span><i class="caret" style="width:3px;height:38px;background:#1a73e8;display:inline-block;margin-left:-16px"></i>
+      </div>
+    </div>
+    <div class="pad">
+      <div class="st row" style="gap:12px;height:300px;margin-top:10px">
+        <div class="img latte" style="flex:2;height:100%;border-radius:22px 0 0 22px"></div>
+        <div style="flex:1;height:100%;display:flex;flex-direction:column;gap:12px">
+          <div class="img" style="flex:1;background:var(--g7);border-radius:0 22px 0 0"></div>
+          <div class="img" style="flex:1;background:var(--g5);border-radius:0 0 22px 0"></div>
+        </div>
+      </div>
+      <h2 class="st" style="font-size:48px;font-weight:500;margin-top:28px">Bloom Café &amp; Bakery</h2>
+      <div class="st row" style="gap:12px;font-size:28px;margin-top:10px"><b style="font-weight:600">4.8</b><span class="stars" data-n="5" data-c="#fbbc04" data-s="32" data-at="650"></span><span style="color:#1a0dab">(<span class="count" data-to="1248" data-at="650" data-dur="1100">0</span> Google reviews)</span></div>
+      <div class="st muted" style="font-size:27px;margin-top:10px">Café · $$ · 0.8 mi · Dine-in · Takeaway</div>
+      <div class="st" style="font-size:27px;margin-top:10px"><span style="color:#188038;font-weight:600">Open</span> · Closes 10 PM</div>
+      <div class="st row" style="gap:18px;margin-top:34px">
+        <div class="btn" style="background:#1a73e8;color:#fff">➤ Directions<i class="tap" data-at="1650"></i></div>
+        <div class="btn" style="border:2px solid #dadce0;color:#1a73e8">Call</div>
+        <div class="btn" style="border:2px solid #dadce0;color:#1a73e8">Website</div>
+        <div class="btn" style="border:2px solid #dadce0;color:#1a73e8">Save</div>
+      </div>
+      <div class="st" style="margin-top:34px;height:300px;border-radius:22px;overflow:hidden;position:relative"><div class="map" data-v="g"></div></div>
+    </div>
+  </div></div>
+  <div class="caption">Get found on Google Search &amp; Maps</div>
+</section>
+
+<!-- ================= 2 GOOGLE REVIEWS ================= -->
+<section class="scene p" style="--bg:linear-gradient(165deg,#f4b400,#c26401)">
+  <div class="bg"></div>
+  <div class="tag"><span class="num">02 / 12</span><span class="name">Google Reviews</span></div>
+  <div class="device"><div class="screen" data-scroll="110">
+    <div class="urlbar"><div class="dots"><i></i><i></i><i></i></div><div class="pill"><span class="lock"></span>google.com/maps · Reviews</div></div>
+    <div class="pad" style="padding-top:34px">
+      <div class="st row" style="gap:40px;border-bottom:3px solid #e8eaed;font-size:28px;font-weight:600;color:#5f6368">
+        <span style="padding-bottom:18px">Overview</span><span style="padding-bottom:18px;color:#1a73e8;border-bottom:5px solid #1a73e8;margin-bottom:-3px">Reviews</span><span style="padding-bottom:18px">Photos</span><span style="padding-bottom:18px">About</span>
+      </div>
+      <div class="row" style="gap:40px;margin-top:34px;align-items:center">
+        <div style="flex:1.3;display:flex;flex-direction:column;gap:12px">
+          <div class="st row" style="gap:16px;font-size:24px"><span>5</span><div class="bar"><i data-w=".86"></i></div></div>
+          <div class="st row" style="gap:16px;font-size:24px"><span>4</span><div class="bar"><i data-w=".10"></i></div></div>
+          <div class="st row" style="gap:16px;font-size:24px"><span>3</span><div class="bar"><i data-w=".03"></i></div></div>
+          <div class="st row" style="gap:16px;font-size:24px"><span>2</span><div class="bar"><i data-w=".01"></i></div></div>
+          <div class="st row" style="gap:16px;font-size:24px"><span>1</span><div class="bar"><i data-w=".01"></i></div></div>
+        </div>
+        <div class="st" style="flex:1;text-align:center">
+          <div style="font-size:110px;font-weight:400;line-height:1"><span class="count" data-to="4.8" data-dec="1" data-at="500" data-dur="900">0</span></div>
+          <span class="stars" data-n="5" data-c="#fbbc04" data-s="34" data-at="700"></span>
+          <div class="muted" style="font-size:24px;margin-top:6px"><span class="count" data-to="1248" data-at="500" data-dur="1100">0</span> reviews</div>
+        </div>
+      </div>
+      <div class="st" style="margin-top:30px"><div class="btn" style="background:#e8f0fe;color:#1a73e8;width:100%">✎ Write a review<i class="tap dark" data-at="1500"></i></div></div>
+      <div class="st" style="margin-top:36px;border-top:2px solid #e8eaed;padding-top:30px">
+        <div class="row" style="gap:20px"><div class="av" style="width:72px;height:72px;background:#7e57c2;font-size:32px">P</div><div><div style="font-size:28px;font-weight:600">Priya S.</div><div class="muted" style="font-size:22px">Local Guide · 24 reviews</div></div></div>
+        <div class="row" style="gap:14px;margin-top:16px"><span class="stars" data-n="5" data-c="#fbbc04" data-s="26" data-at="1000"></span><span class="muted" style="font-size:22px">2 days ago</span></div>
+        <p style="font-size:27px;line-height:1.45;margin-top:12px">Best filter coffee in town and the croissants are unreal. The staff even remembered my order!</p>
+        <div style="margin-top:18px;background:#f1f3f4;border-radius:18px;padding:22px 26px;font-size:24px;line-height:1.4"><b>Response from the owner</b><br>Thank you Priya! See you this weekend.</div>
+      </div>
+      <div class="st" style="margin-top:34px;border-top:2px solid #e8eaed;padding-top:30px">
+        <div class="row" style="gap:20px"><div class="av" style="width:72px;height:72px;background:#00897b;font-size:32px">A</div><div><div style="font-size:28px;font-weight:600">Arjun M.</div><div class="muted" style="font-size:22px">8 reviews · 6 photos</div></div></div>
+        <div class="row" style="gap:14px;margin-top:16px"><span class="stars" data-n="5" data-c="#fbbc04" data-s="26" data-at="1200"></span><span class="muted" style="font-size:22px">1 week ago</span></div>
+        <p style="font-size:27px;line-height:1.45;margin-top:12px">Cozy spot to work from. Fast Wi-Fi, great music and the cold brew is perfect.</p>
+      </div>
+    </div>
+  </div></div>
+  <div class="caption">Turn happy customers into 5-star reviews</div>
+</section>
+
+<!-- ================= 3 INSTAGRAM ================= -->
+<section class="scene p" style="--bg:linear-gradient(165deg,#feda75 0%,#fa7e1e 25%,#d62976 55%,#962fbf 80%,#4f5bd5 100%)">
+  <div class="bg"></div>
+  <div class="tag"><span class="num">03 / 12</span><span class="name">Instagram</span></div>
+  <div class="device"><div class="screen" data-scroll="180">
+    <div class="st row pad" style="height:110px;justify-content:space-between;font-size:36px;font-weight:700;border-bottom:1px solid #efefef">
+      <span>bloomcafe ⌄</span><span style="font-size:34px;letter-spacing:10px">＋ ☰</span>
+    </div>
+    <div class="pad" style="padding-top:30px">
+      <div class="row" style="gap:44px">
+        <div class="st" style="width:190px;height:190px;border-radius:50%;padding:7px;background:conic-gradient(from 200deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5,#feda75);flex:none">
+          <div style="width:100%;height:100%;border-radius:50%;border:6px solid #fff;background-image:var(--latte),var(--g6);background-size:cover"></div>
+        </div>
+        <div class="st row" style="flex:1;justify-content:space-around;text-align:center">
+          <div><div style="font-size:40px;font-weight:700"><span class="count" data-to="342" data-at="500" data-dur="900">0</span></div><div style="font-size:24px">posts</div></div>
+          <div><div style="font-size:40px;font-weight:700"><span class="count" data-to="18600" data-fmt="k" data-at="500" data-dur="1300">0</span></div><div style="font-size:24px">followers</div></div>
+          <div><div style="font-size:40px;font-weight:700">210</div><div style="font-size:24px">following</div></div>
+        </div>
+      </div>
+      <div class="st" style="margin-top:24px;font-size:27px;line-height:1.45"><b>Bloom Café &amp; Bakery</b><br><span class="muted">Coffee shop</span><br>Specialty coffee · Fresh bakes daily<br>Open 7 AM – 10 PM · Order online ↓<br><span style="color:#00376b;font-weight:600">bloomcafe.com</span></div>
+      <div class="st row" style="gap:14px;margin-top:26px">
+        <div class="btn" data-swap="Following" data-swapstyle="background:#efefef;color:#000" data-at="1500" style="flex:1;border-radius:16px;background:#0095f6;color:#fff">Follow<i class="tap" data-at="1450"></i></div>
+        <div class="btn" style="flex:1;border-radius:16px;background:#efefef">Message</div>
+        <div class="btn" style="flex:1;border-radius:16px;background:#efefef">Contact</div>
+      </div>
+      <div class="st row" style="gap:34px;margin-top:30px;font-size:22px;text-align:center">
+        <div><div style="width:112px;height:112px;border-radius:50%;border:3px solid #dbdbdb;padding:6px"><div style="width:100%;height:100%;border-radius:50%;background:var(--g7)"></div></div><div style="margin-top:8px">Menu</div></div>
+        <div><div style="width:112px;height:112px;border-radius:50%;border:3px solid #dbdbdb;padding:6px"><div style="width:100%;height:100%;border-radius:50%;background:var(--g5)"></div></div><div style="margin-top:8px">Events</div></div>
+        <div><div style="width:112px;height:112px;border-radius:50%;border:3px solid #dbdbdb;padding:6px"><div style="width:100%;height:100%;border-radius:50%;background:var(--g4)"></div></div><div style="margin-top:8px">Reviews</div></div>
+        <div><div style="width:112px;height:112px;border-radius:50%;border:3px solid #dbdbdb;padding:6px"><div style="width:100%;height:100%;border-radius:50%;background:var(--g3)"></div></div><div style="margin-top:8px">Team</div></div>
+      </div>
+    </div>
+    <div class="st" style="margin-top:30px;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;position:relative">
+      <div class="img latte" style="height:298px;border-radius:0"></div>
+      <div class="img" style="height:298px;border-radius:0;background:var(--g1)"></div>
+      <div class="img" style="height:298px;border-radius:0;background:var(--g5)"></div>
+      <div class="img" style="height:298px;border-radius:0;background:var(--g7)"></div>
+      <div class="img latte" style="height:298px;border-radius:0;background-image:var(--latte),var(--g6)"></div>
+      <div class="img" style="height:298px;border-radius:0;background:var(--g4)"></div>
+      <div class="pop" data-at="1900" style="position:absolute;left:150px;top:70px;width:160px;height:160px">
+        <svg viewBox="0 0 24 24" width="160" height="160"><path fill="#fff" stroke="none" d="M12 21s-7.5-4.6-10-9.3C.5 8.4 2.3 4.5 6 4.5c2.3 0 3.6 1.4 4.4 2.6.4.6 1.2.6 1.6 0 .8-1.2 2.1-2.6 4.4-2.6 3.7 0 5.5 3.9 4 7.2C19.5 16.4 12 21 12 21z"/></svg>
+      </div>
+    </div>
+  </div></div>
+  <div class="caption">Grow a feed people want to follow</div>
+</section>
+
+<!-- ================= 4 FACEBOOK ================= -->
+<section class="scene p" style="--bg:linear-gradient(165deg,#1877f2,#0a3d8f)">
+  <div class="bg"></div>
+  <div class="tag"><span class="num">04 / 12</span><span class="name">Facebook Business Page</span></div>
+  <div class="device"><div class="screen" data-scroll="300">
+    <div class="st row pad" style="height:110px;justify-content:space-between;border-bottom:1px solid #e4e6eb">
+      <div class="row" style="gap:16px"><div class="chip" style="width:64px;height:64px;border-radius:50%;background:#1877f2;font-size:46px;font-family:Arial">f</div><div style="height:58px;width:420px;border-radius:29px;background:#f0f2f5;font-size:24px;color:#65676b;display:flex;align-items:center;padding:0 24px">Search</div></div>
+      <div class="row" style="gap:14px"><i style="width:58px;height:58px;border-radius:50%;background:#e4e6eb;display:block"></i><i style="width:58px;height:58px;border-radius:50%;background:#e4e6eb;display:block"></i></div>
+    </div>
+    <div class="st" style="height:300px;background-image:radial-gradient(circle at 75% 60%,rgba(255,255,255,.35) 0 18%,transparent 19%),var(--g1);position:relative"></div>
+    <div class="pad" style="margin-top:-100px;position:relative">
+      <div class="st" style="width:200px;height:200px;border-radius:50%;border:8px solid #fff;background-image:var(--latte),var(--g6);background-size:cover"></div>
+      <div class="st" style="font-size:46px;font-weight:700;margin-top:14px">Bloom Café &amp; Bakery</div>
+      <div class="st muted" style="font-size:26px;margin-top:6px"><b style="color:#050505"><span class="count" data-to="12400" data-fmt="k" data-at="500" data-dur="1200">0</span></b> likes · <b style="color:#050505">13K</b> followers</div>
+      <div class="st muted" style="font-size:25px;margin-top:6px">Coffee shop · ★ 4.9 (532 reviews)</div>
+      <div class="st row" style="gap:14px;margin-top:24px">
+        <div class="btn" data-swap="✓ Liked" data-swapstyle="background:#e7f3ff;color:#1877f2" data-at="1350" style="flex:1;border-radius:14px;background:#1877f2;color:#fff">👍 Like<i class="tap" data-at="1300"></i></div>
+        <div class="btn" style="flex:1;border-radius:14px;background:#e4e6eb">Message</div>
+        <div class="btn" style="flex:1;border-radius:14px;background:#e4e6eb">Follow</div>
+      </div>
+      <div class="st" style="margin-top:30px;border:1px solid #e4e6eb;border-radius:20px;padding:26px">
+        <div class="row" style="gap:16px"><div class="av" style="width:64px;height:64px;background-image:var(--latte),var(--g6)"></div><div><div style="font-size:26px;font-weight:600">Bloom Café &amp; Bakery</div><div class="muted" style="font-size:21px">2h · 🌐</div></div></div>
+        <p style="font-size:26px;line-height:1.45;margin-top:16px">Weekend special! Buy any latte and get a fresh croissant on us. Tag a friend you'd bring along.</p>
+        <div class="img" style="height:340px;margin-top:16px;background:var(--g7)"></div>
+        <div class="row muted" style="justify-content:space-between;font-size:23px;margin-top:16px"><span class="row" style="gap:10px"><span class="chip pop" data-at="1700" style="width:36px;height:36px;border-radius:50%;background:#1877f2;font-size:18px">👍</span><span class="chip pop" data-at="1780" style="width:36px;height:36px;border-radius:50%;background:#f33e58;font-size:18px">♥</span><span class="count" data-to="1384" data-at="1500" data-dur="900">0</span></span><span>96 comments · 41 shares</span></div>
+      </div>
+    </div>
+  </div></div>
+  <div class="caption">Build a page your community trusts</div>
+</section>
+
+<!-- ================= 5 LINKEDIN ================= -->
+<section class="scene p" style="--bg:linear-gradient(165deg,#0a66c2,#05284d)">
+  <div class="bg"></div>
+  <div class="tag"><span class="num">05 / 12</span><span class="name">LinkedIn</span></div>
+  <div class="device"><div class="screen" data-scroll="90">
+    <div class="st row pad" style="height:110px;gap:18px;border-bottom:1px solid #e0dfdc">
+      <div class="chip" style="width:64px;height:64px;border-radius:12px;background:#0a66c2;font-size:36px;font-family:Arial">in</div>
+      <div style="height:58px;flex:1;border-radius:10px;background:#edf3f8;font-size:24px;color:#666;display:flex;align-items:center;padding:0 24px">Search</div>
+    </div>
+    <div class="st" style="height:240px;background:linear-gradient(120deg,#d9a066,#6b3e26)"></div>
+    <div class="pad" style="margin-top:-90px">
+      <div class="st" style="width:170px;height:170px;border-radius:16px;border:6px solid #fff;background-image:var(--latte),var(--g6);background-size:cover;box-shadow:0 4px 14px rgba(0,0,0,.15)"></div>
+      <div class="st" style="font-size:46px;font-weight:700;margin-top:18px">Bloom Café &amp; Bakery</div>
+      <div class="st" style="font-size:27px;margin-top:6px">Specialty coffee, baked fresh every morning.</div>
+      <div class="st muted" style="font-size:24px;margin-top:8px">Food &amp; Beverage Services · Downtown · <span class="count" data-to="2340" data-at="500" data-dur="1100">0</span> followers</div>
+      <div class="st muted" style="font-size:24px;margin-top:4px">11-50 employees</div>
+      <div class="st row" style="gap:14px;margin-top:24px">
+        <div class="btn" data-swap="✓ Following" data-swapstyle="background:#fff;color:#0a66c2;box-shadow:inset 0 0 0 3px #0a66c2" data-at="1350" style="background:#0a66c2;color:#fff">＋ Follow<i class="tap" data-at="1300"></i></div>
+        <div class="btn" style="box-shadow:inset 0 0 0 3px #0a66c2;color:#0a66c2">Visit website</div>
+      </div>
+      <div class="st row" style="gap:36px;margin-top:30px;font-size:26px;font-weight:600;color:#666;border-bottom:2px solid #e0dfdc">
+        <span style="padding-bottom:16px;color:#01754f;border-bottom:5px solid #01754f;margin-bottom:-2px">Home</span><span style="padding-bottom:16px">About</span><span style="padding-bottom:16px">Posts</span><span style="padding-bottom:16px">Jobs</span><span style="padding-bottom:16px">People</span>
+      </div>
+      <div class="st" style="margin-top:26px;border:1px solid #e0dfdc;border-radius:18px;padding:26px">
+        <div class="row" style="gap:16px"><div class="av" style="width:60px;height:60px;border-radius:10px;background-image:var(--latte),var(--g6)"></div><div><div style="font-size:25px;font-weight:600">Bloom Café &amp; Bakery</div><div class="muted" style="font-size:21px">2,340 followers · 1d</div></div></div>
+        <p style="font-size:26px;line-height:1.45;margin-top:14px">We're hiring! Join our barista team and help us brew the best cup downtown. <span style="color:#0a66c2;font-weight:600">#hiring #coffee</span></p>
+        <div class="img" style="height:250px;margin-top:14px;background:linear-gradient(135deg,#0a66c2,#70b5f9);display:flex;align-items:center;justify-content:center;color:#fff;font-size:52px;font-weight:800">WE'RE HIRING</div>
+        <div class="row muted" style="gap:10px;font-size:22px;margin-top:14px"><span class="chip pop" data-at="1650" style="width:34px;height:34px;border-radius:50%;background:#378fe9;font-size:16px">👍</span><span class="chip pop" data-at="1720" style="width:34px;height:34px;border-radius:50%;background:#44712e;font-size:16px">👏</span><span class="count" data-to="287" data-at="1500" data-dur="800">0</span> · 34 comments</div>
+      </div>
+    </div>
+  </div></div>
+  <div class="caption">Look credible to partners &amp; talent</div>
+</section>
+
+<!-- ================= 6 YOUTUBE ================= -->
+<section class="scene p" style="--bg:linear-gradient(165deg,#ff1a1a,#6e0000)">
+  <div class="bg"></div>
+  <div class="tag"><span class="num">06 / 12</span><span class="name">YouTube</span></div>
+  <div class="device" style="background:#fff"><div class="screen">
+    <div class="st row pad" style="height:110px;justify-content:space-between">
+      <div class="row" style="gap:12px;font-size:36px;font-weight:700;letter-spacing:-1px"><div style="width:62px;height:44px;border-radius:12px;background:#f00;position:relative"><i style="position:absolute;left:24px;top:12px;border-left:18px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent"></i></div>YouTube</div>
+      <div class="row" style="gap:18px"><i style="width:52px;height:52px;border-radius:50%;background:#f2f2f2;display:block"></i><div class="av" style="width:52px;height:52px;background:#7e57c2;font-size:24px">B</div></div>
+    </div>
+    <div class="st" style="height:506px;position:relative;background-image:var(--latte),linear-gradient(135deg,#4a2c1a,#a8763e);background-size:cover">
+      <div style="position:absolute;left:50%;top:50%;width:140px;height:100px;margin:-50px 0 0 -70px;border-radius:28px;background:rgba(255,0,0,.92)"><i style="position:absolute;left:56px;top:28px;border-left:38px solid #fff;border-top:22px solid transparent;border-bottom:22px solid transparent"></i></div>
+      <div style="position:absolute;left:0;right:0;bottom:0;height:8px;background:rgba(255,255,255,.35)"><i class="progress" data-w=".62" data-at="500" data-dur="1900" style="display:block;height:100%;background:#f00;transform-origin:left"></i></div>
+      <div style="position:absolute;left:24px;bottom:24px;color:#fff;font-size:22px;font-weight:600;background:rgba(0,0,0,.6);padding:4px 12px;border-radius:8px">1:24 / 3:58</div>
+    </div>
+    <div class="pad" style="padding-top:26px">
+      <div class="st" style="font-size:36px;font-weight:700;line-height:1.25">How we make our signature cold brew | Bloom Café</div>
+      <div class="st muted" style="font-size:24px;margin-top:10px"><span class="count" data-to="24300" data-fmt="k" data-at="500" data-dur="1300">0</span> views · 3 days ago · #coffee</div>
+      <div class="st row" style="gap:18px;margin-top:26px">
+        <div class="av" style="width:76px;height:76px;background-image:var(--latte),var(--g6)"></div>
+        <div style="flex:1"><div style="font-size:28px;font-weight:600">Bloom Café</div><div class="muted" style="font-size:22px"><span class="count" data-to="12400" data-fmt="k" data-at="600" data-dur="1200">0</span> subscribers</div></div>
+        <div class="btn" data-swap="🔔 Subscribed" data-swapstyle="background:#f2f2f2;color:#0f0f0f" data-at="1450" style="background:#0f0f0f;color:#fff">Subscribe<i class="tap" data-at="1400"></i></div>
+      </div>
+      <div class="st row" style="gap:14px;margin-top:24px">
+        <div class="btn" style="background:#f2f2f2">👍 <span class="count" data-to="1900" data-fmt="k" data-at="900" data-dur="1000">0</span> | 👎</div>
+        <div class="btn" style="background:#f2f2f2">↗ Share</div>
+        <div class="btn" style="background:#f2f2f2">⤓ Save</div>
+      </div>
+      <div class="st row" style="gap:20px;margin-top:30px">
+        <div class="img" style="width:300px;height:170px;background:var(--g1);flex:none"></div>
+        <div><div style="font-size:26px;font-weight:600;line-height:1.3">Morning routine at a busy café</div><div class="muted" style="font-size:22px;margin-top:6px">Bloom Café · 41K views</div></div>
+      </div>
+      <div class="st row" style="gap:20px;margin-top:20px">
+        <div class="img" style="width:300px;height:170px;background:var(--g5);flex:none"></div>
+        <div><div style="font-size:26px;font-weight:600;line-height:1.3">Baking 300 croissants before 7 AM</div><div class="muted" style="font-size:22px;margin-top:6px">Bloom Café · 88K views</div></div>
+      </div>
+    </div>
+  </div></div>
+  <div class="caption">Tell your story in video</div>
+</section>
+
+<!-- ================= 7 REDDIT ================= -->
+<section class="scene p" style="--bg:linear-gradient(165deg,#ff5700,#8a2000)">
+  <div class="bg"></div>
+  <div class="tag"><span class="num">07 / 12</span><span class="name">Reddit</span></div>
+  <div class="device"><div class="screen" data-scroll="200">
+    <div class="st row pad" style="height:110px;gap:16px;border-bottom:1px solid #edeff1">
+      <div class="chip" style="width:62px;height:62px;border-radius:50%;background:#ff4500;font-size:34px">r</div>
+      <span style="font-size:36px;font-weight:800;color:#ff4500;letter-spacing:-1px">reddit</span>
+      <div style="height:58px;flex:1;border-radius:29px;background:#f6f7f8;font-size:24px;color:#7c7c7c;display:flex;align-items:center;padding:0 24px;margin-left:10px">Search r/DowntownFoodies</div>
+    </div>
+    <div class="pad" style="padding-top:28px">
+      <div class="st row" style="gap:14px;font-size:23px"><div class="av" style="width:50px;height:50px;background:#46d160;font-size:22px">r/</div><b>r/DowntownFoodies</b><span class="muted">· 5h</span></div>
+      <div class="st muted" style="font-size:22px;margin-top:6px;margin-left:64px">u/coffeewanderer</div>
+      <div class="st" style="font-size:40px;font-weight:700;line-height:1.25;margin-top:18px">Hidden gem: Bloom Café's cardamom bun is unreal 🤯</div>
+      <div class="st" style="margin-top:12px"><span style="background:#ffd635;padding:6px 16px;border-radius:20px;font-size:21px;font-weight:700">Recommendation</span></div>
+      <p class="st" style="font-size:27px;line-height:1.45;margin-top:18px">Walked in on a whim and now I'm a regular. Great coffee, friendly staff, and they actually reply to every review. Anyone else been?</p>
+      <div class="st img" style="height:380px;margin-top:20px;background-image:var(--latte),var(--g7)"></div>
+      <div class="st row" style="gap:16px;margin-top:22px">
+        <div class="btn" style="background:#f6f7f8;gap:14px;padding:0 22px"><span class="pop vote" data-at="1350" style="color:#ff4500;font-size:30px">⬆</span><b class="count" data-to="1240" data-fmt="k" data-at="600" data-dur="1400">0</b><span style="color:#878a8c;font-size:30px">⬇</span><i class="tap dark" data-at="1300"></i></div>
+        <div class="btn" style="background:#f6f7f8">💬 184</div>
+        <div class="btn" style="background:#f6f7f8">🏆 Award</div>
+        <div class="btn" style="background:#f6f7f8">↗ Share</div>
+      </div>
+      <div class="st" style="margin-top:28px;border-left:4px solid #edeff1;padding-left:22px">
+        <div class="row" style="gap:12px;font-size:22px"><div class="av" style="width:40px;height:40px;background:#0079d3;font-size:18px">m</div><b>u/maya_eats</b><span class="muted">· 3h</span></div>
+        <p style="font-size:25px;line-height:1.45;margin-top:10px">Can confirm. Went yesterday and the owner gave us free samples of the new pastry 👌</p>
+      </div>
+    </div>
+  </div></div>
+  <div class="caption">Get talked about in real communities</div>
+</section>
+
+<!-- ================= 8 BING ================= -->
+<section class="scene p" style="--bg:linear-gradient(165deg,#00a4b4,#0c3b6e)">
+  <div class="bg"></div>
+  <div class="tag"><span class="num">08 / 12</span><span class="name">Bing</span></div>
+  <div class="device"><div class="screen" data-scroll="20">
+    <div class="urlbar"><div class="dots"><i></i><i></i><i></i></div><div class="pill"><span class="lock"></span>bing.com/search</div></div>
+    <div class="pad st" style="padding-top:30px">
+      <div class="row" style="gap:20px;height:94px;border-radius:47px;box-shadow:0 2px 12px rgba(0,0,0,.16);padding:0 30px;font-size:31px">
+        <span class="chip" style="width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#00c8b4,#0078d4);font-size:32px">b</span>
+        <span class="type" data-text="best café downtown" data-at="350" data-dur="700"></span><i class="caret" style="width:3px;height:36px;background:#0078d4;display:inline-block;margin-left:-14px"></i>
+      </div>
+    </div>
+    <div class="st row pad" style="gap:34px;font-size:25px;margin-top:22px;color:#444;border-bottom:2px solid #ececec">
+      <span style="padding-bottom:14px;color:#0078d4;border-bottom:5px solid #0078d4;margin-bottom:-2px;font-weight:600">All</span><span style="padding-bottom:14px">Images</span><span style="padding-bottom:14px">Videos</span><span style="padding-bottom:14px">Maps</span><span style="padding-bottom:14px">News</span>
+    </div>
+    <div class="pad" style="padding-top:26px">
+      <div class="st" style="border:1px solid #e5e5e5;border-radius:22px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.06)">
+        <div style="height:260px;position:relative"><div class="map" data-v="b"></div></div>
+        <div style="padding:24px 28px">
+          <div class="row" style="gap:18px"><div class="av" style="width:48px;height:48px;background:#0078d4;font-size:24px">1</div><div style="flex:1"><div style="font-size:30px;font-weight:600;color:#1a0dab">Bloom Café &amp; Bakery</div><div class="row" style="gap:10px;font-size:23px;margin-top:4px"><span class="stars" data-n="4.8" data-c="#f7b400" data-s="24" data-at="800"></span><span class="muted">4.8 · Café · Open</span></div></div><div class="btn" style="background:#0078d4;color:#fff;height:56px">Directions<i class="tap" data-at="1600"></i></div></div>
+          <div class="row" style="gap:18px;margin-top:22px;opacity:.6"><div class="av" style="width:48px;height:48px;background:#999;font-size:24px">2</div><div><div style="font-size:28px;font-weight:600">Corner Brew House</div><div class="muted" style="font-size:22px">4.2 · Café</div></div></div>
+        </div>
+      </div>
+      <div class="st" style="margin-top:30px">
+        <div class="row" style="gap:14px;font-size:22px"><div class="av" style="width:44px;height:44px;background-image:var(--latte),var(--g6)"></div><div><div>Bloom Café</div><div style="color:#006d21">https://bloomcafe.com</div></div></div>
+        <div style="font-size:31px;color:#1a0dab;margin-top:10px;line-height:1.3">Bloom Café &amp; Bakery – Specialty Coffee &amp; Fresh Bakes</div>
+        <p class="muted" style="font-size:24px;line-height:1.45;margin-top:8px">Hand-roasted coffee, croissants baked every morning and a cozy space to work. Order online or visit us downtown.</p>
+      </div>
+    </div>
+  </div></div>
+  <div class="caption">Rank on Bing search too</div>
+</section>
+
+<!-- ================= 9 APPLE MAPS ================= -->
+<section class="scene p" style="--bg:linear-gradient(165deg,#34c7ff,#0057d9)">
+  <div class="bg"></div>
+  <div class="tag"><span class="num">09 / 12</span><span class="name">Apple Maps</span></div>
+  <div class="device"><div class="screen">
+    <div style="height:600px;position:relative" class="st"><div class="map" data-v="a"></div>
+      <div class="drop" data-at="450" style="position:absolute;left:400px;top:190px;width:100px;height:130px">
+        <div style="width:100px;height:100px;border-radius:50%;background:#ff9500;border:6px solid #fff;box-shadow:0 8px 20px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;color:#fff;font-size:44px">☕</div>
+        <div style="width:0;height:0;margin:-6px auto 0;border-left:14px solid transparent;border-right:14px solid transparent;border-top:24px solid #fff"></div>
+      </div>
+      <div style="position:absolute;left:30px;top:30px;right:30px;height:80px;border-radius:24px;background:rgba(255,255,255,.92);display:flex;align-items:center;padding:0 26px;font-size:28px;color:#8e8e93;box-shadow:0 4px 16px rgba(0,0,0,.12)">🔍&nbsp; Bloom Café</div>
+    </div>
+    <div class="st" style="position:absolute;left:0;right:0;top:540px;height:700px;background:#fff;border-radius:40px 40px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.12);padding:20px 40px">
+      <div style="width:90px;height:10px;border-radius:5px;background:#d1d1d6;margin:0 auto 24px"></div>
+      <div class="st" style="font-size:48px;font-weight:700;letter-spacing:-.5px">Bloom Café &amp; Bakery</div>
+      <div class="st muted" style="font-size:26px;margin-top:6px;color:#8e8e93">Café · 0.8 mi</div>
+      <div class="st row" style="gap:14px;margin-top:26px">
+        <div class="btn" style="flex:1.6;border-radius:20px;background:#007aff;color:#fff;flex-direction:column;height:110px;gap:2px;font-size:24px"><span style="font-size:32px">🚗</span>4 min<i class="tap" data-at="1600"></i></div>
+        <div class="btn" style="flex:1;border-radius:20px;background:#f2f2f7;color:#007aff;flex-direction:column;height:110px;gap:2px;font-size:24px"><span style="font-size:32px">📞</span>Call</div>
+        <div class="btn" style="flex:1;border-radius:20px;background:#f2f2f7;color:#007aff;flex-direction:column;height:110px;gap:2px;font-size:24px"><span style="font-size:32px">🧭</span>Website</div>
+        <div class="btn" style="flex:1;border-radius:20px;background:#f2f2f7;color:#007aff;flex-direction:column;height:110px;gap:2px;font-size:24px"><span style="font-size:32px">•••</span>More</div>
+      </div>
+      <div class="st row" style="margin-top:30px;border-top:1px solid #e5e5ea;border-bottom:1px solid #e5e5ea;padding:22px 0;text-align:left">
+        <div style="flex:1"><div style="font-size:20px;color:#8e8e93;font-weight:600">HOURS</div><div style="font-size:28px;font-weight:600;color:#34c759">Open</div></div>
+        <div style="flex:1;border-left:1px solid #e5e5ea;padding-left:22px"><div style="font-size:20px;color:#8e8e93;font-weight:600">RATINGS</div><div style="font-size:28px;font-weight:600">👍 <span class="count" data-to="92" data-at="700" data-dur="1000">0</span>%</div></div>
+        <div style="flex:1;border-left:1px solid #e5e5ea;padding-left:22px"><div style="font-size:20px;color:#8e8e93;font-weight:600">COST</div><div style="font-size:28px;font-weight:600">$$</div></div>
+      </div>
+      <div class="st row" style="gap:12px;margin-top:26px">
+        <div class="img latte" style="flex:1;height:190px"></div>
+        <div class="img" style="flex:1;height:190px;background:var(--g7)"></div>
+        <div class="img" style="flex:1;height:190px;background:var(--g5)"></div>
+      </div>
+    </div>
+  </div></div>
+  <div class="caption">Be on every iPhone map</div>
+</section>
+
+<!-- ================= 10 TRUSTPILOT ================= -->
+<section class="scene p" style="--bg:linear-gradient(165deg,#00b67a,#00452e)">
+  <div class="bg"></div>
+  <div class="tag"><span class="num">10 / 12</span><span class="name">Trustpilot</span></div>
+  <div class="device"><div class="screen" data-scroll="40">
+    <div class="st row pad" style="height:110px;gap:14px;background:#191919;color:#fff;font-size:34px;font-weight:700">
+      <span style="color:#00b67a;font-size:44px">★</span>Trustpilot
+      <span style="margin-left:auto;font-size:22px;font-weight:600;background:#fff;color:#191919;padding:10px 22px;border-radius:24px">For businesses</span>
+    </div>
+    <div class="pad" style="padding-top:34px;background:#fcfbf3;padding-bottom:30px">
+      <div class="st row" style="gap:26px">
+        <div style="width:150px;height:150px;border-radius:16px;background-image:var(--latte),var(--g6);flex:none;border:2px solid #e5e5dd"></div>
+        <div><div style="font-size:42px;font-weight:700">Bloom Café &amp; Bakery</div>
+        <div style="font-size:24px;margin-top:6px">Reviews <span class="count" data-to="1086" data-at="500" data-dur="1100">0</span> · <b>Excellent</b></div>
+        <div class="row" style="gap:12px;margin-top:10px"><span class="sq" data-n="4.5" data-c="#00b67a" data-s="44" data-at="600"></span><b style="font-size:28px">4.7</b></div></div>
+      </div>
+      <div class="st row" style="gap:14px;margin-top:28px;font-size:22px"><span style="background:#e5f8f1;color:#007f56;padding:8px 18px;border-radius:20px;font-weight:600">✓ Verified company</span><span style="background:#eee;padding:8px 18px;border-radius:20px">Coffee Shop</span></div>
+    </div>
+    <div class="pad" style="padding-top:28px">
+      <div class="st row" style="gap:20px;align-items:flex-start">
+        <div style="flex:1"><div style="font-size:30px;font-weight:700">TrustScore</div><div style="font-size:90px;font-weight:700;line-height:1"><span class="count" data-to="4.7" data-dec="1" data-at="500" data-dur="900">0</span></div></div>
+        <div style="flex:1.6;display:flex;flex-direction:column;gap:12px;padding-top:6px">
+          <div class="row" style="gap:14px;font-size:21px"><span style="width:70px">5-star</span><div class="bar"><i data-w=".82" style="background:#00b67a"></i></div></div>
+          <div class="row" style="gap:14px;font-size:21px"><span style="width:70px">4-star</span><div class="bar"><i data-w=".12" style="background:#73cf11"></i></div></div>
+          <div class="row" style="gap:14px;font-size:21px"><span style="width:70px">3-star</span><div class="bar"><i data-w=".03" style="background:#ffce00"></i></div></div>
+          <div class="row" style="gap:14px;font-size:21px"><span style="width:70px">2-star</span><div class="bar"><i data-w=".02" style="background:#ff8622"></i></div></div>
+          <div class="row" style="gap:14px;font-size:21px"><span style="width:70px">1-star</span><div class="bar"><i data-w=".01" style="background:#ff3722"></i></div></div>
+        </div>
+      </div>
+      <div class="st" style="margin-top:30px"><div class="btn" style="background:#1c59d4;color:#fff;width:100%">Write a review<i class="tap" data-at="1600"></i></div></div>
+      <div class="st" style="margin-top:30px;border:1px solid #e5e5dd;border-radius:18px;padding:26px">
+        <div class="row" style="gap:16px"><div class="av" style="width:60px;height:60px;background:#ffd635;color:#191919;font-size:26px">SK</div><div><div style="font-size:26px;font-weight:600">Sara K.</div><div class="muted" style="font-size:21px">GB · 3 reviews</div></div></div>
+        <div class="row" style="gap:14px;margin-top:16px"><span class="sq" data-n="5" data-c="#00b67a" data-s="34" data-at="1100"></span><span style="font-size:21px;color:#007f56;font-weight:600">✓ Verified</span></div>
+        <div style="font-size:28px;font-weight:700;margin-top:14px">Consistently excellent</div>
+        <p style="font-size:25px;line-height:1.45;margin-top:8px">Ordered catering for our office twice. On time, beautifully packed and everyone asked where it was from.</p>
+      </div>
+    </div>
+  </div></div>
+  <div class="caption">Earn trust with verified reviews</div>
+</section>
+
+<!-- ================= 11 YELP ================= -->
+<section class="scene p" style="--bg:linear-gradient(165deg,#e02727,#5e0b0b)">
+  <div class="bg"></div>
+  <div class="tag"><span class="num">11 / 12</span><span class="name">Yelp</span></div>
+  <div class="device"><div class="screen" data-scroll="30">
+    <div class="st row pad" style="height:110px;gap:18px;background:#d32323">
+      <span style="font-size:44px;font-weight:800;color:#fff;font-style:italic;letter-spacing:-1px">yelp</span>
+      <div style="height:58px;flex:1;border-radius:10px;background:#fff;font-size:24px;color:#757575;display:flex;align-items:center;padding:0 24px">coffee &amp; tea · Downtown</div>
+    </div>
+    <div class="st" style="height:440px;position:relative;background-image:var(--latte),var(--g6);background-size:cover">
+      <div style="position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(0,0,0,.78))"></div>
+      <div style="position:absolute;left:40px;right:40px;bottom:30px;color:#fff">
+        <div style="font-size:50px;font-weight:800">Bloom Café &amp; Bakery</div>
+        <div class="row" style="gap:14px;margin-top:10px;font-size:26px"><span class="sq" data-n="4.5" data-c="#f43939" data-s="40" data-at="600" data-r="8"></span><b><span class="count" data-to="862" data-at="600" data-dur="1000">0</span> reviews</b></div>
+        <div style="font-size:25px;margin-top:10px"><span style="color:#62c3ff;font-weight:700">✓ Claimed</span> · $$ · Coffee &amp; Tea, Bakeries</div>
+      </div>
+    </div>
+    <div class="pad" style="padding-top:26px">
+      <div class="st" style="font-size:26px"><span style="color:#008055;font-weight:700">Open</span> 7:00 AM – 10:00 PM</div>
+      <div class="st row" style="gap:14px;margin-top:24px">
+        <div class="btn" style="background:#d32323;color:#fff;border-radius:12px">☆ Write a review<i class="tap" data-at="1550"></i></div>
+        <div class="btn" style="border-radius:12px;box-shadow:inset 0 0 0 2px #c8c9ca">📷 Add photo</div>
+        <div class="btn" style="border-radius:12px;box-shadow:inset 0 0 0 2px #c8c9ca">Save</div>
+      </div>
+      <div class="st" style="margin-top:28px;font-size:30px;font-weight:700">Review highlights</div>
+      <div class="st" style="margin-top:16px;background:#f7f7f7;border-radius:16px;padding:24px;font-size:25px;line-height:1.45">“The <b>pistachio croissant</b> is the best thing I've eaten this year.” <span class="muted">· in 48 reviews</span></div>
+      <div class="st" style="margin-top:16px;background:#f7f7f7;border-radius:16px;padding:24px;font-size:25px;line-height:1.45">“Super <b>friendly staff</b> and a cozy space to read.” <span class="muted">· in 61 reviews</span></div>
+      <div class="st row" style="gap:16px;margin-top:24px"><div class="av" style="width:60px;height:60px;background:#0073bb;font-size:24px">J</div><div><div style="font-size:25px;font-weight:600">Jenna L. <span style="background:#d32323;color:#fff;font-size:18px;padding:2px 10px;border-radius:6px;margin-left:6px">Elite 26</span></div><span class="sq" data-n="5" data-c="#f43939" data-s="28" data-at="1100" data-r="5"></span></div></div>
+    </div>
+  </div></div>
+  <div class="caption">Stand out on Yelp</div>
+</section>
+
+<!-- ================= 12 TRIPADVISOR ================= -->
+<section class="scene p" style="--bg:linear-gradient(165deg,#00c27c,#00473a)">
+  <div class="bg"></div>
+  <div class="tag"><span class="num">12 / 12</span><span class="name">Tripadvisor</span></div>
+  <div class="device"><div class="screen" data-scroll="20">
+    <div class="st row pad" style="height:110px;gap:16px;border-bottom:1px solid #e0e0e0">
+      <div class="chip" style="width:64px;height:64px;border-radius:50%;background:#34e0a1;gap:4px"><i style="width:20px;height:20px;border-radius:50%;background:#000;border:4px solid #fff;display:block"></i><i style="width:20px;height:20px;border-radius:50%;background:#000;border:4px solid #fff;display:block"></i></div>
+      <span style="font-size:36px;font-weight:800;letter-spacing:-1px">Tripadvisor</span>
+      <span style="margin-left:auto;font-size:23px;font-weight:700;background:#000;color:#fff;padding:12px 24px;border-radius:30px">Sign in</span>
+    </div>
+    <div class="pad" style="padding-top:28px">
+      <div class="st muted" style="font-size:22px">Downtown › Restaurants › Cafés</div>
+      <div class="st" style="font-size:48px;font-weight:800;margin-top:10px;letter-spacing:-.5px">Bloom Café &amp; Bakery</div>
+      <div class="st row" style="gap:14px;margin-top:12px;font-size:25px"><span class="bub" data-n="4.5" data-c="#00aa6c" data-s="30" data-at="600"></span><b>4.5</b><span style="text-decoration:underline"><span class="count" data-to="1412" data-at="600" data-dur="1100">0</span> reviews</span></div>
+      <div class="st" style="font-size:25px;margin-top:10px"><b>#3 of 210</b> Coffee &amp; Tea in Downtown</div>
+      <div class="st row" style="gap:14px;margin-top:20px">
+        <div class="pop row" data-at="1300" style="gap:12px;background:#f2b203;color:#000;font-weight:800;font-size:24px;padding:12px 22px;border-radius:14px">🏅 Top Rated 2026</div>
+        <span class="muted" style="font-size:22px">Cafe · $$ · Vegetarian friendly</span>
+      </div>
+      <div class="st row" style="gap:12px;margin-top:26px;height:330px">
+        <div class="img latte" style="flex:2;height:100%"></div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:12px"><div class="img" style="flex:1;background:var(--g1)"></div><div class="img" style="flex:1;background:var(--g4)"></div></div>
+      </div>
+      <div class="st row" style="gap:14px;margin-top:24px">
+        <div class="btn" style="background:#000;color:#fff;flex:1">✎ Write a review<i class="tap" data-at="1600"></i></div>
+        <div class="btn" style="box-shadow:inset 0 0 0 2px #000;flex:1">♡ Save</div>
+      </div>
+      <div class="st" style="margin-top:28px;border-top:1px solid #e0e0e0;padding-top:24px">
+        <div class="row" style="gap:14px"><div class="av" style="width:56px;height:56px;background:#ff5d5d;font-size:24px">T</div><div><div style="font-size:25px;font-weight:700">TravelWithTom</div><div class="muted" style="font-size:21px">London, UK · 112 contributions</div></div></div>
+        <div class="row" style="gap:12px;margin-top:14px"><span class="bub" data-n="5" data-c="#00aa6c" data-s="26" data-at="1100"></span></div>
+        <div style="font-size:27px;font-weight:700;margin-top:10px">A must-visit when in town</div>
+      </div>
+    </div>
+  </div></div>
+  <div class="caption">Win over travelers &amp; tourists</div>
+</section>
+
+<!-- ================= OUTRO ================= -->
+<section class="scene" id="outro">
+  <div class="bg"></div>
+  <div class="otitle">
+    <span class="ol">One brand.</span>
+    <span class="ol">12 platforms.</span>
+    <span class="ol" style="background:linear-gradient(90deg,#ffd86f,#fc6262,#c86dd7,#3d8bff);-webkit-background-clip:text;background-clip:text;color:transparent">Zero gaps.</span>
+  </div>
+  <div class="ogrid"></div>
+  <div class="otag">Profiles · Reviews · Reputation · Content</div>
+  <div class="octa">Get your brand everywhere →</div>
+</section>
+
+<script>
+const PLATFORMS=[
+  ['Google Business','#ffffff','G','#4285f4'],
+  ['Google Reviews','#fbbc04','★','#fff'],
+  ['Instagram','linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)','IG','#fff'],
+  ['Facebook','#1877f2','f','#fff'],
+  ['LinkedIn','#0a66c2','in','#fff'],
+  ['YouTube','#ff0000','▶','#fff'],
+  ['Reddit','#ff4500','r','#fff'],
+  ['Bing','linear-gradient(135deg,#00c8b4,#0078d4)','b','#fff'],
+  ['Apple Maps','linear-gradient(135deg,#5ac8fa,#34c759)','➤','#fff'],
+  ['Trustpilot','#00b67a','★','#fff'],
+  ['Yelp','#d32323','y','#fff'],
+  ['Tripadvisor','#34e0a1','◉◉','#000'],
+];
+const chipHTML=(p,cls='')=>`<div class="chip ${cls}" style="background:${p[1]};color:${p[3]}">${p[2]}</div>`;
+
+/* intro floating chips */
+const intro=document.getElementById('intro');
+const fpos=[[60,180],[620,120],[90,420],[640,400],[40,1250],[600,1180],[110,1500],[560,1480],[300,280],[330,1700],[700,1650],[20,1720]];
+PLATFORMS.forEach((p,i)=>{const d=document.createElement('div');d.className='fchip';d.innerHTML=chipHTML(p)+p[0];d.style.left=fpos[i][0]+'px';d.style.top=fpos[i][1]+'px';intro.appendChild(d);});
+/* outro grid */
+document.querySelector('.ogrid').innerHTML=PLATFORMS.map(p=>`<div class="ochip">${chipHTML(p)}<span>${p[0]}</span></div>`).join('');
+document.querySelectorAll('.ochip .chip').forEach((c,i)=>{if(PLATFORMS[i][2].length>1)c.style.fontSize='54px';});
+
+/* star widgets */
+const STAR='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z';
+document.querySelectorAll('.stars').forEach(el=>{const n=+el.dataset.n,c=el.dataset.c,s=+el.dataset.s;let h='';
+  for(let i=0;i<5;i++){const f=Math.max(0,Math.min(1,n-i));h+=`<span class="s" style="width:${s}px;height:${s}px"><svg viewBox="0 0 24 24" width="${s}" height="${s}"><path d="${STAR}" fill="#dadce0"/></svg><span class="on" style="width:${f*s}px"><svg viewBox="0 0 24 24" width="${s}" height="${s}"><path d="${STAR}" fill="${c}"/></svg></span></span>`;}
+  el.innerHTML=h;});
+document.querySelectorAll('.sq').forEach(el=>{const n=+el.dataset.n,c=el.dataset.c,s=+el.dataset.s,r=el.dataset.r||2;let h='';
+  for(let i=0;i<5;i++){const f=Math.max(0,Math.min(1,n-i));h+=`<span class="s" style="width:${s}px;height:${s}px;border-radius:${r}px;background:linear-gradient(90deg,${c} ${f*100}%,#dcdce6 ${f*100}%)"><svg viewBox="0 0 24 24" width="${s*.78}" height="${s*.78}"><path d="${STAR}" fill="#fff"/></svg></span>`;}
+  el.innerHTML=h;});
+document.querySelectorAll('.bub').forEach(el=>{const n=+el.dataset.n,c=el.dataset.c,s=+el.dataset.s;let h='';
+  for(let i=0;i<5;i++){const f=Math.max(0,Math.min(1,n-i));h+=`<span class="s" style="width:${s}px;height:${s}px;border:3px solid ${c};background:linear-gradient(90deg,${c} ${f*100}%,transparent ${f*100}%)"></span>`;}
+  el.innerHTML=h;});
+
+/* maps */
+function mapSVG(v){
+  const P={g:{bg:'#e8eaed',park:'#c8e6c9',water:'#aadaff',road:'#fff',main:'#fde293',pin:'#ea4335'},
+           b:{bg:'#eef1f3',park:'#cfe8cf',water:'#b3d9f2',road:'#fff',main:'#f9d97c',pin:'#0078d4'},
+           a:{bg:'#f2efe9',park:'#cde8b5',water:'#9fd3f7',road:'#fff',main:'#ffd479',pin:null}}[v];
+  let s=`<svg viewBox="0 0 900 600" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" style="position:absolute;inset:0"><rect width="900" height="600" fill="${P.bg}"/>`;
+  s+=`<path d="M0 470 C200 430 300 560 520 520 S800 440 900 470 V600 H0Z" fill="${P.water}"/>`;
+  s+=`<rect x="80" y="70" width="230" height="160" rx="20" fill="${P.park}"/><rect x="640" y="250" width="190" height="130" rx="20" fill="${P.park}"/>`;
+  [[0,300,900,260],[0,120,900,170],[150,0,190,600],[520,0,470,600],[760,0,720,460]].forEach(r=>s+=`<line x1="${r[0]}" y1="${r[1]}" x2="${r[2]}" y2="${r[3]}" stroke="#d5d8dc" stroke-width="30"/><line x1="${r[0]}" y1="${r[1]}" x2="${r[2]}" y2="${r[3]}" stroke="${P.road}" stroke-width="24"/>`);
+  s+=`<path d="M0 400 C250 380 400 200 900 220" stroke="#e9c46a" stroke-width="40" fill="none"/><path d="M0 400 C250 380 400 200 900 220" stroke="${P.main}" stroke-width="32" fill="none"/>`;
+  if(P.pin){[[470,250,1],[260,200,.6],[680,170,.6]].forEach(p=>s+=`<g transform="translate(${p[0]},${p[1]}) scale(${p[2]*2.2})" opacity="${p[2]==1?1:.75}"><path d="M0 0 C-14 -18 -14 -36 0 -36 C14 -36 14 -18 0 0Z" fill="${p[2]==1?P.pin:'#9aa0a6'}"/><circle cx="0" cy="-24" r="5" fill="#fff"/></g>`);}
+  return s+'</svg>';
+}
+document.querySelectorAll('.map').forEach(m=>{m.innerHTML=mapSVG(m.dataset.v);m.style.cssText='position:absolute;inset:0';});
+
+/* ---------------- timeline engine ---------------- */
+const INTRO=2800, D=2600, OUTRO=4300;
+const scenes=[...document.querySelectorAll('.scene.p')];
+const TOTAL=INTRO+scenes.length*D+OUTRO;
+const anims=[], hooks=[];
+const EASE='cubic-bezier(.22,1,.36,1)';
+function A(el,kf,start,dur,ease=EASE,fill='both',extra={}){if(!el)return;const a=el.animate(kf,Object.assign({delay:Math.max(0,start),duration:dur,fill,easing:ease},extra));a.pause();anims.push(a);}
+const fmt=(v,el)=>{const f=el.dataset.fmt,dec=+(el.dataset.dec||0);
+  if(f==='k'){return v>=1000?(v/1000).toFixed(1).replace(/\.0$/,'')+'K':Math.round(v)+'';}
+  return dec?v.toFixed(dec):Math.round(v).toLocaleString('en-US');};
+const ease=t=>1-Math.pow(1-t,3);
+
+/* intro */
+intro.querySelectorAll('.fchip').forEach((c,i)=>{
+  const dx=(i%2?1:-1)*(40+i*6), dy=(i%3-1)*50;
+  A(c,[{opacity:0,transform:'scale(.6)'},{opacity:1,transform:'scale(1)'}],100+i*70,500);
+  A(c,[{translate:'0 0'},{translate:`${dx}px ${dy}px`}],0,INTRO,'linear');
+});
+intro.querySelectorAll('.il,.sub').forEach((l,i)=>A(l,[{opacity:0,transform:'translateY(80px)',filter:'blur(12px)'},{opacity:1,transform:'none',filter:'blur(0)'}],250+i*260,650));
+A(intro.querySelector('.ititle'),[{transform:'scale(1)'},{transform:'scale(1.06)'}],0,INTRO,'linear');
+
+/* platform scenes */
+scenes.forEach((sc,i)=>{
+  const s0=INTRO+i*D, last=i===scenes.length-1;
+  A(sc.querySelector('.bg'),[{opacity:0},{opacity:1}],s0-200,400,'linear');
+  const dev=sc.querySelector('.device');
+  A(dev,[{transform:'translateX(120%) rotate(9deg) scale(.88)'},{transform:'none'}],s0-120,700);
+  A(dev,[{transform:'none'},{transform:'translateX(-125%) rotate(-9deg) scale(.88)'}],s0+D-260,520,'cubic-bezier(.55,0,.75,.2)','forwards');
+  const tag=sc.querySelector('.tag'), cap=sc.querySelector('.caption');
+  A(tag,[{opacity:0,transform:'translateY(-50px)'},{opacity:1,transform:'none'}],s0,550);
+  A(cap,[{opacity:0,transform:'translateY(50px)'},{opacity:1,transform:'none'}],s0+250,550);
+  [tag,cap].forEach(e=>A(e,[{opacity:1},{opacity:0}],s0+D-260,260,'linear','forwards'));
+  const scr=sc.querySelector('.screen[data-scroll]');
+  if(scr)A(scr,[{transform:'none'},{transform:`translateY(-${scr.dataset.scroll}px)`}],s0+1250,1050,'cubic-bezier(.45,0,.25,1)','both');
+  sc.querySelectorAll('.st').forEach((e,k)=>A(e,[{opacity:0,transform:'translateY(36px)'},{opacity:1,transform:'none'}],s0+180+k*65,480));
+  sc.querySelectorAll('.stars,.sq,.bub').forEach(g=>{const at=s0+(+g.dataset.at||600);
+    g.querySelectorAll('.s').forEach((st,k)=>A(st,[{transform:'scale(0) rotate(-40deg)'},{transform:'scale(1.3)',offset:.6},{transform:'none'}],at+k*70,380));});
+  sc.querySelectorAll('.bar i').forEach((b,k)=>A(b,[{transform:'scaleX(0)'},{transform:`scaleX(${b.dataset.w})`}],s0+650+k*70,800));
+  sc.querySelectorAll('.progress').forEach(b=>A(b,[{transform:'scaleX(0)'},{transform:`scaleX(${b.dataset.w})`}],s0+(+b.dataset.at),+b.dataset.dur,'linear'));
+  sc.querySelectorAll('.pop').forEach(p=>{const at=s0+(+p.dataset.at);
+    A(p,[{opacity:0,transform:'scale(0)'},{opacity:1,transform:'scale(1.35)',offset:.55},{opacity:1,transform:'scale(1)'}],at,450);
+    if(p.querySelector('svg'))A(p,[{opacity:1},{opacity:0}],at+700,300,'linear','forwards');});
+  sc.querySelectorAll('.tap').forEach(t=>A(t,[{opacity:.9,transform:'scale(0)'},{opacity:0,transform:'scale(3)'}],s0+(+t.dataset.at),550,'ease-out','forwards'));
+  sc.querySelectorAll('.tap').forEach(t=>A(t.parentElement,[{transform:'scale(1)'},{transform:'scale(.92)',offset:.4},{transform:'scale(1)'}],s0+(+t.dataset.at),300,'ease-out','forwards'));
+  sc.querySelectorAll('.drop').forEach(d=>A(d,[{transform:'translateY(-260px)',opacity:0},{transform:'translateY(0)',opacity:1,offset:.6},{transform:'translateY(-30px)',offset:.8},{transform:'translateY(0)',opacity:1}],s0+(+d.dataset.at),750,'ease-out'));
+  sc.querySelectorAll('.count').forEach(c=>{const to=+c.dataset.to,at=s0+(+c.dataset.at||500),du=+c.dataset.dur||1000;
+    hooks.push(ms=>{const t=Math.max(0,Math.min(1,(ms-at)/du));c.textContent=fmt(to*ease(t),c);});});
+  sc.querySelectorAll('.type').forEach(c=>{const txt=c.dataset.text,at=s0+(+c.dataset.at),du=+c.dataset.dur;
+    hooks.push(ms=>{const t=Math.max(0,Math.min(1,(ms-at)/du));c.textContent=txt.slice(0,Math.round(txt.length*t));});});
+  sc.querySelectorAll('.caret').forEach(c=>hooks.push(ms=>{c.style.opacity=(Math.floor(ms/400)%2)?0:1;}));
+  sc.querySelectorAll('[data-swap]').forEach(b=>{const tap=b.querySelector('.tap');const orig=b.childNodes[0].textContent, os=b.getAttribute('style'), at=s0+(+b.dataset.at);
+    const label=document.createElement('span');label.textContent=orig;b.replaceChild(label,b.childNodes[0]);
+    hooks.push(ms=>{const on=ms>=at;label.textContent=on?b.dataset.swap:orig;b.setAttribute('style',on?os+';'+b.dataset.swapstyle:os);});});
+});
+
+/* outro */
+const o0=INTRO+scenes.length*D, outro=document.getElementById('outro');
+A(outro.querySelector('.bg'),[{opacity:0},{opacity:1}],o0-200,450,'linear');
+outro.querySelectorAll('.ol').forEach((l,i)=>A(l,[{opacity:0,transform:'translateY(70px)',filter:'blur(10px)'},{opacity:1,transform:'none',filter:'blur(0)'}],o0+100+i*220,600));
+outro.querySelectorAll('.ochip').forEach((c,i)=>A(c,[{opacity:0,transform:'scale(.3) rotate(-20deg)'},{opacity:1,transform:'scale(1.12)',offset:.6},{opacity:1,transform:'none'}],o0+650+i*75,520));
+A(outro.querySelector('.otag'),[{opacity:0,transform:'translateY(30px)'},{opacity:.9,transform:'none'}],o0+1750,500);
+A(outro.querySelector('.octa'),[{opacity:0,transform:'scale(.6)'},{opacity:1,transform:'scale(1.06)',offset:.7},{opacity:1,transform:'none'}],o0+2000,600);
+A(outro.querySelector('.octa'),[{scale:'1'},{scale:'1.05'},{scale:'1'}],o0+2700,800,'ease-in-out','none',{iterations:2});
+A(outro.querySelector('.ogrid'),[{translate:'0 0'},{translate:'0 -14px'}],o0,OUTRO,'linear');
+
+/* hide scenes outside their window so layers never bleed */
+const allScenes=[intro,...scenes,outro];
+const windows=[[0,INTRO+300],...scenes.map((_,i)=>[INTRO+i*D-250,INTRO+(i+1)*D+300]),[o0-250,TOTAL+1]];
+hooks.push(ms=>allScenes.forEach((s,i)=>{s.style.visibility=(ms>=windows[i][0]&&ms<windows[i][1])?'visible':'hidden';}));
+
+function seek(ms){anims.forEach(a=>a.currentTime=ms);hooks.forEach(h=>h(ms));}
+window.seek=seek;window.TOTAL=TOTAL;
+/* live preview when opened directly in a browser */
+if(!location.search.includes('render')){const t0=performance.now();(function loop(){seek((performance.now()-t0)%TOTAL);requestAnimationFrame(loop);})();}
+else seek(0);
+</script>
+</body>
+</html>
