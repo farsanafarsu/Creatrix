@@ -4,36 +4,39 @@
  * so changing --lime re-themes buttons, focus rings, badges and the 3D hero.
  */
 :root {
-  /* Surfaces */
-  --bg: #000000;
-  --card: #0a0a0a;
-  --elevated: #111111;
-  --border: #1f1f1f;
-  --border-strong: #2e2e2e;
+  /* Surfaces (light, warm off-white) */
+  --bg: #f5f4f0;
+  --card: #ffffff;
+  --elevated: #f0eee9;
+  --border: #e6e3dc;
+  --border-strong: #d4d0c6;
 
-  /* Neon */
-  --lime: #b6ff00;
-  --lime-hover: #c8ff3d;
-  --cyan: #00f0ff;
+  /* Accents. The names are historical: --lime is the primary accent
+     (violet), --cyan the secondary (pink). */
+  --lime: #9a45f2;
+  --lime-hover: #8531e3;
+  --cyan: #ec4899;
+  --green: #18a957;
+  --yellow: #ffd43b;
 
   /* Text */
-  --heading: #ffffff;
-  --body: #e4e4e7;
-  --muted: #a1a1aa;
-  --subtle: #71717a;
-  --on-lime: #000000;
+  --heading: #111014;
+  --body: #2b2a31;
+  --muted: #5f5e68;
+  --subtle: #76757f;
+  --on-lime: #ffffff;
 
   /* States */
-  --success: #4ade80;
-  --warning: #fbbf24;
-  --danger: #ff4d6d;
+  --success: #16a34a;
+  --warning: #d97706;
+  --danger: #e11d48;
 
   /* Tier badges */
-  --tier-nano: #a1a1aa;
-  --tier-micro: #00f0ff;
-  --tier-macro: #b6ff00;
-  --tier-mega: #ff4dff;
-  --tier-ugc: #fbbf24;
+  --tier-nano: #71717a;
+  --tier-micro: #0284c7;
+  --tier-macro: #16a34a;
+  --tier-mega: #c026d3;
+  --tier-ugc: #d97706;
 
   /* Two-series charts (sync runs). Validated for colorblind separation
      and contrast on the card surface; don't swap for success/danger. */
@@ -42,18 +45,20 @@
 
   /* Typography */
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
 
   /* Shape */
   --radius: 12px;
+  --radius-pill: 9999px;
 
-  /* Glows: soft, derived from the lime token */
-  --glow: 0 0 0 1px color-mix(in srgb, var(--lime) 45%, transparent),
-    0 0 22px -6px color-mix(in srgb, var(--lime) 55%, transparent);
-  --glow-sm: 0 0 14px -4px color-mix(in srgb, var(--lime) 50%, transparent);
-  --glow-lg: 0 0 80px -20px color-mix(in srgb, var(--lime) 45%, transparent);
-  --shadow-panel: 0 24px 60px -20px rgb(0 0 0 / 0.9);
+  /* Soft shadows tinted with the accent (the light theme's "glows") */
+  --glow: 0 0 0 1px color-mix(in srgb, var(--lime) 30%, transparent),
+    0 10px 24px -10px color-mix(in srgb, var(--lime) 55%, transparent);
+  --glow-sm: 0 8px 18px -10px color-mix(in srgb, var(--lime) 60%, transparent);
+  --glow-lg: 0 40px 80px -40px color-mix(in srgb, var(--lime) 45%, transparent);
+  --shadow-panel: 0 24px 50px -24px rgb(40 24 80 / 0.22), 0 2px 6px rgb(0 0 0 / 0.04);
+  --shadow-card: 0 18px 40px -18px rgb(40 24 80 / 0.28), 0 2px 6px rgb(0 0 0 / 0.05);
 
   /* Tints used everywhere */
   --lime-5: color-mix(in srgb, var(--lime) 5%, transparent);

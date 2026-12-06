@@ -10,7 +10,7 @@
 }
 
 html {
-  color-scheme: dark;
+  color-scheme: light;
   -webkit-font-smoothing: antialiased;
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
@@ -170,8 +170,8 @@ code { font-family: var(--font-mono); }
 .scroll-thin { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
 
 .grid-bg {
-  background-image: linear-gradient(to right, rgb(255 255 255 / 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(255 255 255 / 0.04) 1px, transparent 1px);
+  background-image: linear-gradient(to right, rgb(0 0 0 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(0 0 0 / 0.045) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 

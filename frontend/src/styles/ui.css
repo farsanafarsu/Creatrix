@@ -277,7 +277,7 @@ textarea.input { min-height: 96px; resize: vertical; }
 .skeleton {
   height: 16px;
   border-radius: 6px;
-  background: linear-gradient(90deg, #111 0%, #1c1c1c 50%, #111 100%);
+  background: linear-gradient(90deg, var(--elevated) 0%, var(--border) 50%, var(--elevated) 100%);
   background-size: 800px 100%;
   animation: shimmer 1.6s linear infinite;
 }
@@ -356,7 +356,7 @@ body.no-scroll { overflow: hidden; }
   justify-content: center;
 }
 @media (min-width: 640px) { .modal-root { align-items: center; padding: 24px; } }
-.backdrop { position: absolute; inset: 0; background: rgb(0 0 0 / 0.75); backdrop-filter: blur(4px); }
+.backdrop { position: absolute; inset: 0; background: rgb(24 18 40 / 0.4); backdrop-filter: blur(4px); }
 .modal {
   position: relative;
   display: flex;
@@ -383,7 +383,7 @@ body.no-scroll { overflow: hidden; }
 .form-actions { display: flex; justify-content: flex-end; gap: 8px; }
 
 .drawer-root { position: fixed; inset: 0; z-index: 40; }
-.drawer-root .backdrop { background: rgb(0 0 0 / 0.6); backdrop-filter: blur(2px); }
+.drawer-root .backdrop { background: rgb(24 18 40 / 0.32); backdrop-filter: blur(2px); }
 .drawer {
   position: absolute;
   top: 0;

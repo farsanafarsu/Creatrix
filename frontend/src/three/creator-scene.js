@@ -90,7 +90,7 @@ function drawCard(canvas, creator, colors) {
   ctx.fill()
   ctx.globalAlpha = 1
   ctx.fillStyle = '#0a0a0a'
-  ctx.font = '700 40px "Space Grotesk", Inter, sans-serif'
+  ctx.font = '700 40px "Plus Jakarta Sans", Inter, sans-serif'
   ctx.textAlign = 'center'
   ctx.textBaseline = 'middle'
   ctx.fillText(creator.initials, 104, 130)
@@ -359,7 +359,7 @@ export function createCreatorScene(container, { variant = 'hero', reducedMotion 
       y: ((i % 3) - 1) * 0.9,
     }
   })
-  // Redraw once web fonts load, so the text uses Inter / Space Grotesk.
+  // Redraw once web fonts load, so the text uses Inter / Plus Jakarta Sans.
   document.fonts?.ready.then(() => {
     if (disposed) return
     cards.forEach((c) => {

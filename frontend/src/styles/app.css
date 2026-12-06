@@ -39,7 +39,7 @@
 
 .mobile-menu { position: fixed; inset: 0; z-index: 40; }
 @media (min-width: 1024px) { .mobile-menu { display: none; } }
-.mobile-menu .backdrop { background: rgb(0 0 0 / 0.7); backdrop-filter: none; }
+.mobile-menu .backdrop { background: rgb(24 18 40 / 0.4); backdrop-filter: none; }
 .mobile-menu aside { position: absolute; top: 0; bottom: 0; left: 0; width: 288px; border-right: 1px solid var(--border); background: var(--card); animation: fade-in 160ms ease-out; }
 
 /* ---------- topbar ---------- */
@@ -165,7 +165,7 @@
   border: 1px solid var(--lime-40);
   border-radius: var(--radius);
   background: var(--elevated);
-  box-shadow: 0 20px 50px -15px rgb(0 0 0), var(--glow-sm);
+  box-shadow: var(--shadow-panel), var(--glow-sm);
   animation: fade-in 160ms ease-out;
   pointer-events: auto;
 }
