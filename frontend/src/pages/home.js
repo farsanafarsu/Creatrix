@@ -134,10 +134,10 @@ const POP_CARDS = [
   { initials: 'SR', tone: 'c', text: 'Tech reviews, moved from Micro to Macro this week.', meta: '103K followers', pos: 'c7', speed: '0.12' },
 ]
 
-function popCard(c) {
+function popCard(c, i) {
   return h(
     'div',
-    { class: cx('pop-card', c.pos), dataset: { speed: c.speed } },
+    { class: cx('pop-card', c.pos), dataset: { speed: c.speed }, style: { '--in': `${900 + i * 90}ms` } },
     h('span', { class: cx('pop-avatar', `tone-${c.tone}`) }, c.initials),
     h('p', { class: 'pop-text' }, c.text),
     h('p', { class: 'pop-meta' }, instagramIcon('icon-xs'), c.meta),
@@ -146,15 +146,20 @@ function popCard(c) {
 
 /** The looping yellow ribbon behind the hero. */
 function ribbon() {
+  // Starts at the headline on the left, curls into a loop under it, sweeps
+  // right through the cards and loops once more before leaving the page.
   return s(
     'svg',
-    { class: 'pop-ribbon', viewBox: '0 0 1440 640', preserveAspectRatio: 'xMidYMid slice', 'aria-hidden': 'true' },
+    { class: 'pop-ribbon', viewBox: '0 0 1440 900', preserveAspectRatio: 'xMidYMin slice', 'aria-hidden': 'true' },
     s('path', {
-      d: 'M-80 520 C 120 560 300 420 250 300 C 205 190 70 250 120 350 C 180 470 420 560 640 500 C 860 440 930 250 1110 260 C 1290 270 1330 470 1530 430',
+      d: 'M-60 250 C 180 200 440 210 540 340 C 620 450 560 610 420 630 C 280 650 205 545 260 470 C 320 390 520 400 700 430 C 900 465 1080 520 1140 620 C 1190 710 1100 790 1000 770 C 900 750 880 650 960 590 C 1060 515 1260 470 1520 420',
       pathLength: 1,
     }),
   )
 }
+
+/** A line of text that rises out of an invisible mask on load. */
+const maskLine = (delay, ...children) => h('span', { class: 'mask' }, h('span', { class: 'mask-in', style: { '--d': `${delay}ms` } }, children))
 
 function hero() {
   return h(
@@ -169,17 +174,13 @@ function hero() {
       h(
         'h1',
         null,
-        'Build the ',
-        h('span', { class: 'gradient-text' }, 'influencer'),
-        ' database,',
-        h('br'),
-        'the one your agency ',
-        h('span', { class: 'pop-green' }, 'actually owns.'),
+        maskLine(560, 'Build the ', h('span', { class: 'gradient-text' }, 'influencer'), ' database,'),
+        maskLine(680, 'the one your agency ', h('span', { class: 'pop-green' }, 'actually owns.')),
       ),
       h(
         'p',
         { class: 'hero-lead' },
-        "Every creator you've ever worked with, in one table: follower counts that update themselves, tiers that sort themselves, rate cards and campaign history.",
+        maskLine(820, "Every creator you've ever worked with, in one table: follower counts that update themselves, tiers that sort themselves, rate cards and campaign history."),
       ),
       h(
         'div',

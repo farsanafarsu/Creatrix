@@ -102,7 +102,7 @@
 @media (min-width: 640px) { .hero-ctas { flex-direction: row; } }
 /* Ribbon hero: centred headline, looping yellow ribbon, floating creator cards */
 .hero.is-pop .hero-grid { opacity: 0.8; }
-.pop-ribbon { position: absolute; top: 300px; left: 0; width: 100%; height: 640px; pointer-events: none; }
+.pop-ribbon { position: absolute; top: 40px; left: 0; width: 100%; height: 980px; pointer-events: none; }
 .pop-ribbon path {
   fill: none;
   stroke: var(--yellow);
@@ -110,15 +110,21 @@
   stroke-linecap: round;
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  animation: ribbon-draw 1.8s 0.3s cubic-bezier(0.6, 0, 0.2, 1) forwards;
+  animation: ribbon-draw 2.1s 0.15s cubic-bezier(0.55, 0.1, 0.25, 1) forwards;
 }
 @keyframes ribbon-draw { to { stroke-dashoffset: 0; } }
 
 .pop-copy { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; padding-top: 72px; text-align: center; }
-.pop-copy > * { animation: hero-in 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-.pop-copy > :nth-child(2) { animation-delay: 80ms; }
-.pop-copy > :nth-child(3) { animation-delay: 160ms; }
-.pop-copy > :nth-child(4) { animation-delay: 240ms; }
+/* Intro: the ribbon draws first, then each text line rises out of a mask,
+   the button and cards follow and the navbar fades in last. */
+.mask { display: block; overflow: hidden; padding-bottom: 0.1em; margin-bottom: -0.1em; }
+.mask-in { display: block; transform: translateY(110%); animation: mask-up 900ms var(--d, 0ms) cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+@keyframes mask-up { to { transform: none; } }
+.pop-copy > .pop-pill { animation: pill-in 700ms 420ms cubic-bezier(0.3, 1.4, 0.5, 1) both; }
+@keyframes pill-in { from { opacity: 0; transform: translateY(14px) scale(0.85); } }
+.pop-copy > .hero-ctas { animation: hero-in 800ms 960ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.home > .nav { animation: nav-in 700ms 1400ms ease-out both; }
+@keyframes nav-in { from { opacity: 0; transform: translateY(-12px); } }
 .pop-pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border: 1px solid var(--border); border-radius: 9999px; background: var(--card); box-shadow: var(--shadow-panel); font-size: 13px; font-weight: 500; color: var(--body); }
 .pop-pill .icon { color: #ef4444; fill: #ef4444; }
 .hero.is-pop h1 { margin-top: 24px; font-size: 38px; font-weight: 800; line-height: 1.06; letter-spacing: -0.04em; }
@@ -138,8 +144,9 @@
   background: var(--card);
   box-shadow: var(--shadow-card);
   transform: translateY(var(--py, 0px)) rotate(var(--r, 0deg));
-  animation: pop-float 7s ease-in-out infinite;
+  animation: card-rise 1100ms var(--in, 900ms) cubic-bezier(0.2, 0.8, 0.2, 1) both, pop-float 7s calc(var(--in, 900ms) + 1100ms) ease-in-out infinite;
 }
+@keyframes card-rise { from { opacity: 0; translate: 0 70vh; rotate: calc(var(--r, 0deg) * -3); } }
 .pop-avatar {
   position: absolute;
   top: -22px;
@@ -166,15 +173,15 @@
 .pop-meta { display: flex; align-items: center; gap: 6px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 12px; color: var(--subtle); }
 .pop-meta .icon { color: var(--lime); }
 .c1 { top: 40px; left: 0; --r: -6deg; }
-.c2 { top: 190px; left: 16%; --r: 4deg; animation-delay: -1s; }
-.c3 { top: 30px; left: 31%; --r: -3deg; animation-delay: -2s; }
-.c4 { top: 210px; left: 46%; --r: 5deg; animation-delay: -3s; }
-.c5 { top: 50px; left: 61%; --r: -5deg; animation-delay: -4s; }
-.c6 { top: 190px; left: 76%; --r: 3deg; animation-delay: -5s; }
-.c7 { top: 20px; right: 0; --r: 6deg; animation-delay: -6s; }
+.c2 { top: 190px; left: 16%; --r: 4deg; }
+.c3 { top: 30px; left: 31%; --r: -3deg; }
+.c4 { top: 210px; left: 46%; --r: 5deg; }
+.c5 { top: 50px; left: 61%; --r: -5deg; }
+.c6 { top: 190px; left: 76%; --r: 3deg; }
+.c7 { top: 20px; right: 0; --r: 6deg; }
 @keyframes pop-float { 50% { translate: 0 -8px; } }
 @media (max-width: 1023px) {
-  .pop-ribbon { top: 380px; }
+  .pop-ribbon { top: 120px; height: 760px; }
   .pop-stage { display: flex; flex-wrap: wrap; justify-content: center; gap: 44px 16px; height: auto; padding-top: 32px; }
   .pop-card { position: relative; inset: auto; }
   .c6, .c7 { display: none; }
@@ -186,7 +193,8 @@
 .hero-stats-wrap { position: relative; z-index: 2; }
 @media (prefers-reduced-motion: reduce) {
   .pop-ribbon path { animation: none; stroke-dashoffset: 0; }
-  .pop-card, .pop-copy > * { animation: none; }
+  .pop-card, .pop-copy > *, .mask-in, .home > .nav { animation: none; transform: none; }
+  .pop-card { transform: rotate(var(--r, 0deg)); }
 }
 
 /* Fact strip under the hero */
