@@ -101,13 +101,94 @@
 .hero-ctas { display: flex; flex-direction: column; gap: 12px; margin-top: 36px; }
 .hero-ctas .btn { border-radius: 9999px; }
 @media (min-width: 640px) { .hero-ctas { flex-direction: row; } }
-.hero-note { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 20px; font-size: 13px; color: var(--subtle); }
-.hero-note .sep { width: 1px; height: 12px; margin: 0 6px; background: var(--border-strong); }
+/* Creator story rings under the CTAs (lime, cyan and magenta from the palette) */
+.hero-creators { display: flex; align-items: center; gap: 14px; margin-top: 28px; }
+.hero-creators p { font-size: 13px; line-height: 1.45; color: var(--subtle); }
+.hero-creators b { font-weight: 600; color: var(--body); }
+.story-row { display: flex; }
+.story-row .story-ring + .story-ring { margin-left: -10px; }
+.story-ring { display: inline-flex; flex-shrink: 0; padding: 2px; border-radius: 9999px; background: conic-gradient(from 210deg, var(--lime), var(--cyan), var(--tier-mega), var(--lime)); }
+.story-ring > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 2px solid var(--bg);
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #1d2a05, #062a2e);
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--heading);
+}
+.story-ring.is-lg > span { width: 64px; height: 64px; border-width: 3px; font-size: 18px; }
 
-.hero-visual { position: relative; animation: hero-in 1100ms 150ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-.hero-scene { height: 400px; margin: 0 -20px; }
-@media (min-width: 640px) { .hero-scene { height: 520px; margin: 0; } }
-@media (min-width: 1024px) { .hero-scene { height: 620px; } }
+/* Phone with an Instagram-style creator profile */
+.hero-visual { position: relative; display: flex; align-items: center; justify-content: center; min-height: 600px; padding: 32px 0; animation: hero-in 1100ms 150ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@media (min-width: 1024px) { .hero-visual { min-height: 680px; } }
+.phone-halo { position: absolute; width: 440px; height: 440px; border-radius: 9999px; background: radial-gradient(circle, var(--lime-25), color-mix(in srgb, var(--cyan) 8%, transparent) 45%, transparent 68%); filter: blur(24px); pointer-events: none; }
+.phone {
+  position: relative;
+  z-index: 2;
+  width: 290px;
+  padding: 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 46px;
+  background: linear-gradient(160deg, #1f1f1f, #050505);
+  box-shadow: 0 0 0 1px #000, var(--shadow-panel), var(--glow-lg);
+  transform: rotate(-4deg);
+}
+.phone-screen { position: relative; overflow: hidden; height: 580px; padding: 42px 14px 0; border-radius: 37px; background: #070707; }
+.phone-notch { position: absolute; top: 10px; left: 50%; width: 88px; height: 24px; transform: translateX(-50%); border-radius: 9999px; background: #000; }
+.ig-top { display: flex; align-items: center; justify-content: space-between; color: var(--heading); }
+.ig-handle { display: flex; align-items: center; gap: 4px; font-size: 15px; font-weight: 700; color: var(--heading); }
+.ig-verified { width: 14px; height: 14px; color: var(--cyan); }
+.ig-head { display: flex; align-items: center; gap: 14px; margin-top: 16px; }
+.ig-counts { display: grid; flex: 1; grid-template-columns: repeat(3, 1fr); gap: 4px; text-align: center; }
+.ig-counts b { display: block; font-size: 14px; color: var(--heading); }
+.ig-counts span { font-size: 10px; color: var(--muted); }
+.ig-bio { margin-top: 12px; font-size: 11px; line-height: 1.45; color: var(--body); }
+.ig-name { font-weight: 600; color: var(--heading); }
+.ig-link { color: var(--cyan); }
+.ig-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 12px; }
+.ig-btn { padding: 6px 0; border-radius: 8px; background: var(--elevated); text-align: center; font-size: 11px; font-weight: 600; color: var(--heading); }
+.ig-btn.is-primary { background: var(--lime); color: var(--on-lime); }
+.ig-highlights { display: flex; gap: 12px; margin-top: 14px; }
+.ig-highlights > div { text-align: center; }
+.ig-hl { display: block; width: 42px; height: 42px; border: 1px solid var(--border-strong); border-radius: 9999px; background: radial-gradient(circle at 35% 30%, var(--lime-30), var(--card) 70%); }
+.ig-highlights p { margin-top: 4px; font-size: 9px; color: var(--body); }
+.ig-tabs { display: grid; grid-template-columns: 1fr 1fr; margin: 14px -14px 0; border-top: 1px solid var(--border); }
+.ig-tabs span { display: flex; justify-content: center; padding: 8px 0; color: var(--subtle); }
+.ig-tabs span.is-active { color: var(--heading); box-shadow: inset 0 1px 0 var(--heading); }
+.ig-tabs .icon { width: 16px; height: 16px; }
+.ig-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin: 0 -14px; }
+.ig-post { position: relative; aspect-ratio: 4 / 5; }
+.ig-post.p0 { background: linear-gradient(160deg, var(--lime) -40%, #0c2a1a 70%); }
+.ig-post.p1 { background: linear-gradient(200deg, var(--cyan) -30%, #0a1530 75%); }
+.ig-post.p2 { background: linear-gradient(140deg, var(--tier-mega) -50%, #1a0a24 70%); }
+.ig-post.p3 { background: linear-gradient(180deg, var(--warning) -60%, #2a1a05 70%); }
+.ig-post.p4 { background: linear-gradient(120deg, #0a3a3f, #2b4a00); }
+.ig-post.p5 { background: linear-gradient(220deg, var(--lime) -50%, #111 60%); }
+.ig-views { position: absolute; bottom: 4px; left: 5px; display: flex; align-items: center; gap: 2px; font-size: 9px; font-weight: 600; color: #fff; text-shadow: 0 1px 2px #000; }
+.ig-views .icon { width: 9px; height: 9px; fill: currentColor; }
+/* Lime "sync" sweep moving down the profile */
+.phone-scan {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 90px;
+  background: linear-gradient(180deg, transparent, var(--lime-10) 95%, var(--lime) 97%, var(--lime) 100%);
+  opacity: 0;
+  animation: scan 4.5s cubic-bezier(0.6, 0, 0.4, 1) infinite;
+  pointer-events: none;
+}
+@keyframes scan {
+  0% { transform: translateY(-100px); opacity: 0; }
+  12%, 82% { opacity: 1; }
+  100% { transform: translateY(600px); opacity: 0; }
+}
 
 /* Floating glass stat cards around the scene */
 .float-card {
@@ -131,15 +212,23 @@
 .fc-delta { display: flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 500; color: var(--lime); }
 .fc-title { font-size: 13px; font-weight: 600; color: var(--heading); }
 .fc-icon { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 10px; background: var(--lime-10); color: var(--lime); }
-.fc-a { top: 8%; left: 0; }
-.fc-b { bottom: 10%; left: 4%; flex-direction: row; align-items: center; gap: 12px; animation-delay: -2s; }
-.fc-c { top: 18%; right: 0; gap: 8px; animation-delay: -4s; }
-.fc-c .pill-group { max-width: 180px; }
+.fc-big { display: flex; align-items: center; gap: 8px; }
+.fc-chip { display: inline-flex; align-items: center; gap: 3px; padding: 2px 7px; border-radius: 9999px; background: var(--lime-15); font-family: var(--font-sans); font-size: 10px; font-weight: 600; color: var(--lime); }
+.spark { display: block; width: 100%; height: auto; margin: 4px 0; }
+.fc-followers { top: 8%; left: 0; width: 172px; }
+.fc-er { top: 22%; right: -3%; width: 206px; animation-delay: -1.5s; }
+.fc-er .viz-bar { margin: 6px 0 2px; }
+.fc-sync { bottom: 22%; left: -2%; flex-direction: row; align-items: center; gap: 12px; animation-delay: -3s; }
+.fc-rate { right: 2%; bottom: 7%; width: 214px; gap: 10px; animation-delay: -4.5s; }
+.fc-rates { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.fc-rates > div { padding: 6px 8px; border: 1px solid var(--border); border-radius: 8px; background: color-mix(in srgb, var(--bg) 60%, transparent); }
 @media (max-width: 639px) {
-  .fc-c { display: none; }
-  .fc-a { top: 2%; left: 4px; transform: scale(0.85); }
-  .fc-b { bottom: 4%; left: 4px; }
+  .fc-er, .fc-rate, .fc-followers { display: none; }
+  .fc-sync { right: -4px; bottom: 8%; left: auto; }
+  .phone { width: 262px; }
+  .phone-screen { height: 520px; }
 }
+@media (prefers-reduced-motion: reduce) { .phone-scan { animation: none; } }
 @keyframes float-y { 50% { translate: 0 -10px; } }
 
 /* Fact strip under the hero */

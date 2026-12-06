@@ -5,24 +5,26 @@
 import {
   ArrowRight,
   ArrowUpRight,
+  BadgeCheck,
   Check,
   CircleCheck,
   FileSpreadsheet,
   IndianRupee,
   Layers,
+  Grid3x3,
   Megaphone,
   Menu,
   Play,
   Plus,
   RefreshCw,
   Search,
+  TrendingUp,
   Users,
   X,
 } from 'lucide'
 import { auth } from '../lib/auth.js'
-import { cx, h, icon, prefersReducedMotion } from '../lib/dom.js'
+import { cx, h, icon, prefersReducedMotion, s } from '../lib/dom.js'
 import { button, instagramIcon, logo, tierBadge, tilt, ugcBadge } from '../ui/core.js'
-import { scene3d } from '../three/scene3d.js'
 
 export function sectionHeading({ eyebrow, title, subtitle, align = 'center' }) {
   return h(
@@ -121,35 +123,106 @@ const HERO_FACTS = [
   ['100%', 'your data, always exportable'],
 ]
 
-/** Glass cards that float around the 3D scene. Decorative only. */
+/*
+ * Hero visual: an Instagram-style creator profile on a phone, with the
+ * CREATRIX metrics for that creator floating around it. Decorative only;
+ * the creator and her numbers are sample data.
+ */
+const POSTS = ['128K', null, '86K', null, '214K', null, '64K', null, '98K']
+
+function sparkline() {
+  const pts = [8, 12, 10, 16, 15, 21, 19, 26, 30]
+  const w = 132
+  const ht = 40
+  const step = w / (pts.length - 1)
+  const line = pts.map((v, i) => `${i ? 'L' : 'M'}${(i * step).toFixed(1)} ${(ht - 2 - (v / 32) * (ht - 4)).toFixed(1)}`).join(' ')
+  return s(
+    'svg',
+    { viewBox: `0 0 ${w} ${ht}`, width: w, height: ht, class: 'spark', 'aria-hidden': 'true' },
+    s('defs', {}, s('linearGradient', { id: 'spark-fill', x1: 0, x2: 0, y1: 0, y2: 1 }, s('stop', { offset: '0%', 'stop-color': 'var(--lime)', 'stop-opacity': 0.35 }), s('stop', { offset: '100%', 'stop-color': 'var(--lime)', 'stop-opacity': 0 }))),
+    s('path', { d: `${line} L${w} ${ht} L0 ${ht} Z`, fill: 'url(#spark-fill)' }),
+    s('path', { d: line, fill: 'none', stroke: 'var(--lime)', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }),
+  )
+}
+
+function phoneProfile() {
+  return h(
+    'div',
+    { class: 'phone', 'aria-hidden': 'true' },
+    h(
+      'div',
+      { class: 'phone-screen' },
+      h('div', { class: 'phone-notch' }),
+      h('div', { class: 'ig-top' }, h('p', { class: 'ig-handle' }, 'kiara.style', icon(BadgeCheck, 'ig-verified')), instagramIcon('icon-sm')),
+      h(
+        'div',
+        { class: 'ig-head' },
+        h('div', { class: 'story-ring is-lg' }, h('span', null, 'KM')),
+        h(
+          'div',
+          { class: 'ig-counts' },
+          [
+            ['412', 'posts'],
+            ['84.2K', 'followers'],
+            ['918', 'following'],
+          ].map(([n, l]) => h('div', null, h('b', null, n), h('span', null, l))),
+        ),
+      ),
+      h('div', { class: 'ig-bio' }, h('p', { class: 'ig-name' }, 'Kiara Mehta'), h('p', null, 'Fashion & beauty creator · Mumbai'), h('p', { class: 'ig-link' }, 'Collabs: DM or email')),
+      h('div', { class: 'ig-btns' }, h('span', { class: 'ig-btn is-primary' }, 'Follow'), h('span', { class: 'ig-btn' }, 'Message')),
+      h('div', { class: 'ig-highlights' }, ['OOTD', 'Travel', 'Brands', 'Reels'].map((t) => h('div', null, h('span', { class: 'ig-hl' }), h('p', null, t)))),
+      h('div', { class: 'ig-tabs' }, h('span', { class: 'is-active' }, icon(Grid3x3)), h('span', null, icon(Play))),
+      h('div', { class: 'ig-grid' }, POSTS.map((views, i) => h('div', { class: `ig-post p${i % 6}` }, views ? h('span', { class: 'ig-views' }, icon(Play), views) : null))),
+      h('div', { class: 'phone-scan' }),
+    ),
+  )
+}
+
 function heroFloats() {
   return [
     h(
       'div',
-      { class: 'float-card fc-a', 'aria-hidden': 'true' },
-      h('p', { class: 'fc-label' }, 'Creators in roster'),
-      h('p', { class: 'fc-big' }, '1,284'),
-      h('p', { class: 'fc-delta' }, icon(ArrowUpRight, 'icon-xs'), '38 added this week'),
+      { class: 'float-card fc-followers', 'aria-hidden': 'true' },
+      h('p', { class: 'fc-label' }, 'Followers'),
+      h('p', { class: 'fc-big' }, '84.2K'),
+      sparkline(),
+      h('p', { class: 'fc-delta' }, icon(ArrowUpRight, 'icon-xs'), '1.2K this week'),
     ),
     h(
       'div',
-      { class: 'float-card fc-b', 'aria-hidden': 'true' },
+      { class: 'float-card fc-er', 'aria-hidden': 'true' },
+      h('p', { class: 'fc-label' }, 'Engagement rate'),
+      h('p', { class: 'fc-big' }, '5.81%', h('span', { class: 'fc-chip' }, icon(TrendingUp, 'icon-xs'), 'High')),
+      h('div', { class: 'viz-bar' }, h('span', { class: 'viz-fill', style: { width: '78%' } })),
+      h('p', { class: 'fc-label' }, 'Avg 4.1K likes · 212 comments'),
+    ),
+    h(
+      'div',
+      { class: 'float-card fc-sync', 'aria-hidden': 'true' },
       h('span', { class: 'fc-icon' }, instagramIcon('icon-sm')),
-      h('div', null, h('p', { class: 'fc-title' }, 'Metrics synced'), h('p', { class: 'fc-label' }, '1,262 profiles · 2h ago')),
+      h('div', null, h('p', { class: 'fc-title' }, 'Synced from Instagram'), h('p', { class: 'fc-label' }, '2h ago · refreshes daily')),
       icon(CircleCheck, 'icon-sm success'),
     ),
     h(
       'div',
-      { class: 'float-card fc-c', 'aria-hidden': 'true' },
-      h('p', { class: 'fc-label' }, 'Auto-tiered'),
-      h('div', { class: 'pill-group' }, tierBadge('micro'), tierBadge('macro'), tierBadge('mega'), ugcBadge()),
+      { class: 'float-card fc-rate', 'aria-hidden': 'true' },
+      h('div', { class: 'row gap-2' }, h('p', { class: 'fc-title grow' }, 'Rate card'), h('div', { class: 'pill-group' }, tierBadge('micro'), ugcBadge())),
+      h(
+        'div',
+        { class: 'fc-rates' },
+        [
+          ['Reel', '₹15K'],
+          ['Story', '₹6K'],
+          ['Post', '₹10K'],
+        ].map(([k, v]) => h('div', null, h('p', { class: 'fc-label' }, k), h('p', { class: 'fc-title' }, v))),
+      ),
     ),
   ]
 }
 
-function hero(onCleanup) {
-  const scene = scene3d({ variant: 'hero', class: 'hero-scene' })
-  onCleanup(scene.destroy)
+const STORIES = ['KM', 'RI', 'AK', 'DN', 'MS']
+
+function hero() {
   return h(
     'section',
     { class: 'hero' },
@@ -180,10 +253,14 @@ function hero(onCleanup) {
           button({ href: '/register', size: 'lg', iconRight: ArrowRight }, 'Start free for 14 days'),
           button({ href: '#product', size: 'lg', variant: 'secondary', icon: Play }, 'See it in action'),
         ),
-        h('p', { class: 'hero-note' }, icon(Check, 'icon-xs lime'), '14-day free trial', h('span', { class: 'sep' }), icon(Check, 'icon-xs lime'), 'Export everything, any time'),
+        h(
+          'div',
+          { class: 'hero-creators' },
+          h('div', { class: 'story-row', 'aria-hidden': 'true' }, STORIES.map((c) => h('span', { class: 'story-ring' }, h('span', null, c)))),
+          h('p', null, h('b', null, 'Followers, engagement and reels'), h('br'), 'pulled straight from Instagram'),
+        ),
       ),
-      // Live 3D scene: creator cards orbiting a glass core, with floating stat cards
-      h('div', { class: 'hero-visual' }, scene.el, heroFloats()),
+      h('div', { class: 'hero-visual' }, h('div', { class: 'phone-halo' }), phoneProfile(), heroFloats()),
     ),
     h(
       'div',
@@ -731,7 +808,7 @@ export default function HomePage(root, { onCleanup }) {
     'div',
     { class: 'home', style: { minHeight: '100vh' } },
     navbar(onCleanup),
-    h('main', null, hero(onCleanup), logoStrip(), productShowcase(onCleanup), features(), howItWorks(), pricing(), faq(), finalCta()),
+    h('main', null, hero(), logoStrip(), productShowcase(onCleanup), features(), howItWorks(), pricing(), faq(), finalCta()),
     footer(),
   )
   root.replaceChildren(page)
