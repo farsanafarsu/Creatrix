@@ -137,7 +137,7 @@ const POP_CARDS = [
 function popCard(c, i) {
   return h(
     'div',
-    { class: cx('pop-card', c.pos), dataset: { speed: c.speed }, style: { '--in': `${900 + i * 90}ms` } },
+    { class: cx('pop-card', c.pos), dataset: { speed: c.speed }, style: { '--in': `${1050 + i * 70}ms` } },
     h('span', { class: cx('pop-avatar', `tone-${c.tone}`) }, c.initials),
     h('p', { class: 'pop-text' }, c.text),
     h('p', { class: 'pop-meta' }, instagramIcon('icon-xs'), c.meta),
@@ -174,13 +174,13 @@ function hero() {
       h(
         'h1',
         null,
-        maskLine(560, 'Build the ', h('span', { class: 'gradient-text' }, 'influencer'), ' database,'),
-        maskLine(680, 'the one your agency ', h('span', { class: 'pop-green' }, 'actually owns.')),
+        maskLine(900, 'Build the ', h('span', { class: 'gradient-text' }, 'influencer'), ' database,'),
+        maskLine(1050, 'the one your agency ', h('span', { class: 'pop-green' }, 'actually owns.')),
       ),
       h(
         'p',
         { class: 'hero-lead' },
-        maskLine(820, "Every creator you've ever worked with, in one table: follower counts that update themselves, tiers that sort themselves, rate cards and campaign history."),
+        maskLine(1200, "Every creator you've ever worked with, in one table: follower counts that update themselves, tiers that sort themselves, rate cards and campaign history."),
       ),
       h(
         'div',
