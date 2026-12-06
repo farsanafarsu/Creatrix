@@ -1,29 +1,26 @@
 /**
- * Marketing home page: navbar, 3D hero, logo marquee, product showcase,
+ * Marketing home page: navbar, floating-creators hero, logo marquee, product showcase,
  * bento features, how it works, pricing, FAQ, final CTA and footer.
  */
 import {
   ArrowRight,
-  ArrowUpRight,
-  BadgeCheck,
   Check,
   CircleCheck,
   FileSpreadsheet,
+  Heart,
   IndianRupee,
   Layers,
-  Grid3x3,
   Megaphone,
   Menu,
   Play,
   Plus,
   RefreshCw,
   Search,
-  TrendingUp,
   Users,
   X,
 } from 'lucide'
 import { auth } from '../lib/auth.js'
-import { cx, h, icon, prefersReducedMotion, s } from '../lib/dom.js'
+import { cx, h, icon, prefersReducedMotion } from '../lib/dom.js'
 import { button, instagramIcon, logo, tierBadge, tilt, ugcBadge } from '../ui/core.js'
 
 export function sectionHeading({ eyebrow, title, subtitle, align = 'center' }) {
@@ -124,147 +121,189 @@ const HERO_FACTS = [
 ]
 
 /*
- * Hero visual: an Instagram-style creator profile on a phone, with the
- * CREATRIX metrics for that creator floating around it. Decorative only;
- * the creator and her numbers are sample data.
+ * Hero background: Instagram creator tiles flying toward the viewer.
+ * Far tiles start small and dim near the centre, drift outward and grow as
+ * they approach, then fade and respawn far away. The handles and numbers
+ * are sample data. Decorative only.
  */
-const POSTS = ['128K', null, '86K', null, '214K', null, '64K', null, '98K']
+const TILES = [
+  { kind: 'avatar', text: 'KM', label: '@kiara.style', sub: '84.2K · micro' },
+  { kind: 'text', text: '84K', label: 'followers', sub: 'synced' },
+  { kind: 'avatar', text: 'RI', label: '@rohan.travels', sub: '412K · macro' },
+  { kind: 'text', text: 'ER', label: 'engagement', sub: '5.81%', tone: 'cyan' },
+  { kind: 'ig', label: 'instagram', sub: 'connected', tone: 'accent' },
+  { kind: 'avatar', text: 'AK', label: '@theananyakapoor', sub: '2.4M · mega' },
+  { kind: 'text', text: 'UGC', label: 'creator', sub: 'any size' },
+  { kind: 'play', label: 'reels', sub: '214K views', tone: 'cyan' },
+  { kind: 'avatar', text: 'DN', label: '@dev.fit', sub: '56.9K · micro' },
+  { kind: 'text', text: '₹15K', label: 'reel rate', sub: 'rate card' },
+  { kind: 'heart', label: 'likes', sub: 'avg 4.1K' },
+  { kind: 'avatar', text: 'MS', label: '@meher.glow', sub: '188K · macro' },
+  { kind: 'text', text: 'MEGA', label: 'tier', sub: '1M+', tone: 'accent' },
+  { kind: 'text', text: 'CSV', label: 'import', sub: '1-click', tone: 'cyan' },
+]
 
-function sparkline() {
-  const pts = [8, 12, 10, 16, 15, 21, 19, 26, 30]
-  const w = 132
-  const ht = 40
-  const step = w / (pts.length - 1)
-  const line = pts.map((v, i) => `${i ? 'L' : 'M'}${(i * step).toFixed(1)} ${(ht - 2 - (v / 32) * (ht - 4)).toFixed(1)}`).join(' ')
-  return s(
-    'svg',
-    { viewBox: `0 0 ${w} ${ht}`, width: w, height: ht, class: 'spark', 'aria-hidden': 'true' },
-    s('defs', {}, s('linearGradient', { id: 'spark-fill', x1: 0, x2: 0, y1: 0, y2: 1 }, s('stop', { offset: '0%', 'stop-color': 'var(--lime)', 'stop-opacity': 0.35 }), s('stop', { offset: '100%', 'stop-color': 'var(--lime)', 'stop-opacity': 0 }))),
-    s('path', { d: `${line} L${w} ${ht} L0 ${ht} Z`, fill: 'url(#spark-fill)' }),
-    s('path', { d: line, fill: 'none', stroke: 'var(--lime)', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }),
-  )
-}
-
-function phoneProfile() {
+function flyTile(t) {
+  const face =
+    t.kind === 'avatar'
+      ? h('span', { class: 'story-ring' }, h('span', null, t.text))
+      : t.kind === 'ig'
+        ? instagramIcon()
+        : t.kind === 'play'
+          ? icon(Play)
+          : t.kind === 'heart'
+            ? icon(Heart)
+            : h('span', null, t.text)
   return h(
     'div',
-    { class: 'phone', 'aria-hidden': 'true' },
-    h(
-      'div',
-      { class: 'phone-screen' },
-      h('div', { class: 'phone-notch' }),
-      h('div', { class: 'ig-top' }, h('p', { class: 'ig-handle' }, 'kiara.style', icon(BadgeCheck, 'ig-verified')), instagramIcon('icon-sm')),
-      h(
-        'div',
-        { class: 'ig-head' },
-        h('div', { class: 'story-ring is-lg' }, h('span', null, 'KM')),
-        h(
-          'div',
-          { class: 'ig-counts' },
-          [
-            ['412', 'posts'],
-            ['84.2K', 'followers'],
-            ['918', 'following'],
-          ].map(([n, l]) => h('div', null, h('b', null, n), h('span', null, l))),
-        ),
-      ),
-      h('div', { class: 'ig-bio' }, h('p', { class: 'ig-name' }, 'Kiara Mehta'), h('p', null, 'Fashion & beauty creator · Mumbai'), h('p', { class: 'ig-link' }, 'Collabs: DM or email')),
-      h('div', { class: 'ig-btns' }, h('span', { class: 'ig-btn is-primary' }, 'Follow'), h('span', { class: 'ig-btn' }, 'Message')),
-      h('div', { class: 'ig-highlights' }, ['OOTD', 'Travel', 'Brands', 'Reels'].map((t) => h('div', null, h('span', { class: 'ig-hl' }), h('p', null, t)))),
-      h('div', { class: 'ig-tabs' }, h('span', { class: 'is-active' }, icon(Grid3x3)), h('span', null, icon(Play))),
-      h('div', { class: 'ig-grid' }, POSTS.map((views, i) => h('div', { class: `ig-post p${i % 6}` }, views ? h('span', { class: 'ig-views' }, icon(Play), views) : null))),
-      h('div', { class: 'phone-scan' }),
-    ),
+    { class: 'fly' },
+    h('div', { class: cx('fly-tile', t.kind === 'avatar' && 'is-avatar', t.tone && `is-${t.tone}`) }, face),
+    h('p', { class: 'fly-label' }, h('b', null, t.label), h('span', null, t.sub)),
   )
 }
 
-function heroFloats() {
-  return [
-    h(
-      'div',
-      { class: 'float-card fc-followers', 'aria-hidden': 'true' },
-      h('p', { class: 'fc-label' }, 'Followers'),
-      h('p', { class: 'fc-big' }, '84.2K'),
-      sparkline(),
-      h('p', { class: 'fc-delta' }, icon(ArrowUpRight, 'icon-xs'), '1.2K this week'),
-    ),
-    h(
-      'div',
-      { class: 'float-card fc-er', 'aria-hidden': 'true' },
-      h('p', { class: 'fc-label' }, 'Engagement rate'),
-      h('p', { class: 'fc-big' }, '5.81%', h('span', { class: 'fc-chip' }, icon(TrendingUp, 'icon-xs'), 'High')),
-      h('div', { class: 'viz-bar' }, h('span', { class: 'viz-fill', style: { width: '78%' } })),
-      h('p', { class: 'fc-label' }, 'Avg 4.1K likes · 212 comments'),
-    ),
-    h(
-      'div',
-      { class: 'float-card fc-sync', 'aria-hidden': 'true' },
-      h('span', { class: 'fc-icon' }, instagramIcon('icon-sm')),
-      h('div', null, h('p', { class: 'fc-title' }, 'Synced from Instagram'), h('p', { class: 'fc-label' }, '2h ago · refreshes daily')),
-      icon(CircleCheck, 'icon-sm success'),
-    ),
-    h(
-      'div',
-      { class: 'float-card fc-rate', 'aria-hidden': 'true' },
-      h('div', { class: 'row gap-2' }, h('p', { class: 'fc-title grow' }, 'Rate card'), h('div', { class: 'pill-group' }, tierBadge('micro'), ugcBadge())),
-      h(
-        'div',
-        { class: 'fc-rates' },
-        [
-          ['Reel', '₹15K'],
-          ['Story', '₹6K'],
-          ['Post', '₹10K'],
-        ].map(([k, v]) => h('div', null, h('p', { class: 'fc-label' }, k), h('p', { class: 'fc-title' }, v))),
-      ),
-    ),
-  ]
+function flyField(onCleanup) {
+  const field = h('div', { class: 'fly-field', 'aria-hidden': 'true' })
+  const NEAR = 0.45
+  const FAR = 3.2
+  const SPEED = 0.16 // depth units per second
+  const rand = (a, b) => a + Math.random() * (b - a)
+  // Keep tiles out of the middle so they never sit on top of the headline.
+  const spawn = (p, z) => {
+    do {
+      p.x = rand(-1.3, 1.3)
+      p.y = rand(-0.95, 0.95)
+    } while (Math.abs(p.x) < 0.5 && Math.abs(p.y) < 0.42)
+    p.z = z
+  }
+  const parts = Array.from({ length: 38 }, (_, i) => {
+    const p = { el: flyTile(TILES[i % TILES.length]) }
+    field.append(p.el)
+    spawn(p, NEAR + ((i * 0.618) % 1) * (FAR - NEAR))
+    return p
+  })
+
+  let w = 0
+  let ht = 0
+  let mx = 0
+  let my = 0
+  let tx = 0
+  let ty = 0
+  // The text block, relative to the field centre: tiles passing behind it fade out.
+  const text = { x: 0, y: 0, rx: 1, ry: 1 }
+  const measure = () => {
+    w = field.clientWidth
+    ht = field.clientHeight
+    const box = field.parentElement?.querySelector('.fly-copy')
+    if (!box) return
+    const f = field.getBoundingClientRect()
+    const b = box.getBoundingClientRect()
+    text.x = b.left + b.width / 2 - (f.left + w / 2)
+    text.y = b.top + b.height / 2 - (f.top + ht / 2)
+    text.rx = b.width / 2 + 40
+    text.ry = b.height / 2 + 30
+  }
+  const draw = () => {
+    mx += (tx - mx) * 0.06
+    my += (ty - my) * 0.06
+    for (const p of parts) {
+      const f = 1 / p.z
+      const x = p.x * f * w * 0.32 + mx * f * 16
+      const y = p.y * f * ht * 0.34 + my * f * 16
+      const fade = Math.max(0, Math.min(1, (FAR - p.z) / 0.6, (p.z - NEAR) / 0.35))
+      const d = ((x - text.x) / text.rx) ** 2 + ((y - text.y) / text.ry) ** 2
+      const clear = 0.1 + 0.9 * Math.max(0, Math.min(1, (d - 0.8) / 0.5))
+      p.el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${(f * 0.55).toFixed(3)})`
+      p.el.style.opacity = (fade * clear * Math.min(1, 0.2 + f * 0.5)).toFixed(3)
+      p.el.style.zIndex = String(Math.round(f * 100))
+    }
+  }
+
+  requestAnimationFrame(() => {
+    measure()
+    draw()
+  })
+  if (prefersReducedMotion()) return field
+
+  let raf = 0
+  let last = 0
+  let running = false
+  const tick = (now) => {
+    const dt = Math.min(0.05, (now - (last || now)) / 1000)
+    last = now
+    for (const p of parts) {
+      p.z -= SPEED * dt
+      if (p.z < NEAR) spawn(p, FAR)
+    }
+    draw()
+    raf = requestAnimationFrame(tick)
+  }
+  const start = () => {
+    if (running) return
+    running = true
+    last = 0
+    raf = requestAnimationFrame(tick)
+  }
+  const stop = () => {
+    running = false
+    cancelAnimationFrame(raf)
+  }
+  const onMove = (e) => {
+    tx = (e.clientX / window.innerWidth - 0.5) * 2
+    ty = (e.clientY / window.innerHeight - 0.5) * 2
+  }
+  // Only animate while the hero is on screen.
+  const io = new IntersectionObserver(([entry]) => (entry.isIntersecting ? start() : stop()))
+  io.observe(field)
+  window.addEventListener('resize', measure)
+  window.addEventListener('pointermove', onMove, { passive: true })
+  onCleanup(() => {
+    stop()
+    io.disconnect()
+    window.removeEventListener('resize', measure)
+    window.removeEventListener('pointermove', onMove)
+  })
+  return field
 }
 
 const STORIES = ['KM', 'RI', 'AK', 'DN', 'MS']
 
-function hero() {
+function hero(onCleanup) {
   return h(
     'section',
-    { class: 'hero' },
+    { class: 'hero is-fly' },
     h('div', { class: 'hero-glow' }),
-    h('div', { class: 'grid-bg hero-grid' }),
+    flyField(onCleanup),
     h(
       'div',
-      { class: 'container hero-inner' },
+      { class: 'fly-center' },
       h(
         'div',
-        { class: 'hero-copy' },
-        h(
-          'a',
-          { class: 'hero-badge', href: '#product' },
-          h('span', { class: 'hero-badge-tag' }, 'Live'),
-          'Instagram metrics, refreshed every day',
-          icon(ArrowRight, 'icon-xs'),
-        ),
-        h('h1', null, 'Build the influencer database your agency ', h('span', { class: 'gradient-text' }, 'actually owns.')),
-        h(
-          'p',
-          { class: 'hero-lead' },
-          "Every creator you've ever worked with, in one table: follower counts that update themselves, tiers that sort themselves, rate cards, contacts and campaign history. Stop rebuilding the same spreadsheet for every brief.",
-        ),
-        h(
-          'div',
-          { class: 'hero-ctas' },
-          button({ href: '/register', size: 'lg', iconRight: ArrowRight }, 'Start free for 14 days'),
-          button({ href: '#product', size: 'lg', variant: 'secondary', icon: Play }, 'See it in action'),
-        ),
-        h(
-          'div',
-          { class: 'hero-creators' },
-          h('div', { class: 'story-row', 'aria-hidden': 'true' }, STORIES.map((c) => h('span', { class: 'story-ring' }, h('span', null, c)))),
-          h('p', null, h('b', null, 'Followers, engagement and reels'), h('br'), 'pulled straight from Instagram'),
-        ),
+        { class: 'fly-copy' },
+      h('a', { class: 'fly-badge', href: '#product' }, 'Instagram metrics, refreshed daily', h('span', { class: 'fly-bars', 'aria-hidden': 'true' }, h('i'), h('i'), h('i'))),
+      h('h1', null, 'Build the influencer database', h('br'), h('span', { class: 'gradient-text' }, 'your agency actually owns.')),
+      h(
+        'p',
+        { class: 'hero-lead' },
+        "Every creator you've ever worked with, in one table: follower counts that update themselves, tiers that sort themselves, rate cards, contacts and campaign history.",
       ),
-      h('div', { class: 'hero-visual' }, h('div', { class: 'phone-halo' }), phoneProfile(), heroFloats()),
+      h(
+        'div',
+        { class: 'hero-ctas' },
+        button({ href: '/register', size: 'lg', iconRight: ArrowRight }, 'Start free for 14 days'),
+        button({ href: '#product', size: 'lg', variant: 'secondary', icon: Play }, 'See it in action'),
+      ),
+      h(
+        'div',
+        { class: 'hero-creators' },
+        h('div', { class: 'story-row', 'aria-hidden': 'true' }, STORIES.map((c) => h('span', { class: 'story-ring' }, h('span', null, c)))),
+        h('p', null, h('b', null, 'Followers, engagement and reels'), h('br'), 'pulled straight from Instagram'),
+      ),
+      ),
     ),
     h(
       'div',
-      { class: 'container' },
+      { class: 'container hero-stats-wrap' },
       h(
         'div',
         { class: 'hero-stats reveal' },
@@ -808,7 +847,7 @@ export default function HomePage(root, { onCleanup }) {
     'div',
     { class: 'home', style: { minHeight: '100vh' } },
     navbar(onCleanup),
-    h('main', null, hero(), logoStrip(), productShowcase(onCleanup), features(), howItWorks(), pricing(), faq(), finalCta()),
+    h('main', null, hero(onCleanup), logoStrip(), productShowcase(onCleanup), features(), howItWorks(), pricing(), faq(), finalCta()),
     footer(),
   )
   root.replaceChildren(page)
