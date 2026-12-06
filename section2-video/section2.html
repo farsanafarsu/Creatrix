@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Scoutly — section 2 video</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{--f:"Instrument Sans",system-ui,"Segoe UI",sans-serif;--nv:#050a1f;--nv2:#0a1a4a;--b:#2f5bff;--b2:#1f45d6;--sky:#5ac8fa;--cr:#e5484d;--wa:#f5a524;--ok:#17a673;--ink:#0a1230;--sl:#4a5675;--mu:#7d88a3;--card:#f8f9fc;--ln:rgba(10,26,74,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--nv);overflow:hidden}
+#st{position:relative;width:1920px;height:1080px;overflow:hidden;font-family:"Instrument Sans",system-ui,"Segoe UI",sans-serif;color:#fff;
+  background:radial-gradient(1300px 760px at 50% 46%,#0e1d5c 0%,#081241 42%,#050a1f 100%)}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(90,200,250,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(90,200,250,.07) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(closest-side,#000 30%,transparent);mask-image:radial-gradient(closest-side,#000 30%,transparent)}
+.a{position:absolute;opacity:0;will-change:transform,opacity}
+
+/* ---------- menu bar ---------- */
+#menu{left:0;top:0;width:1920px;height:44px;display:flex;align-items:center;gap:30px;padding:0 28px;background:rgba(5,10,31,.72);border-bottom:1px solid rgba(214,224,255,.1);font:500 19px/1 var(--f);color:rgba(214,224,255,.75);z-index:40}
+#menu b{color:#fff;font-weight:700}
+#menu .sp{flex:1}
+#menu .tabs{display:flex;align-items:center;gap:10px}
+#menu .tabs i{display:inline-block;min-width:34px;padding:5px 9px;border-radius:20px;background:var(--cr);color:#fff;font-style:normal;font-weight:700;text-align:center}
+
+/* ---------- messy windows ---------- */
+.win{width:480px;background:var(--card);color:var(--ink);border-radius:14px;overflow:hidden;box-shadow:0 40px 80px -20px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.06);transform-origin:50% 50%}
+.wt{display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;background:#e4e9f2;border-bottom:1px solid var(--ln);font:600 17px/1 var(--f)}
+.wt i{width:12px;height:12px;border-radius:50%;background:#c9d0de}.wt i:nth-child(1){background:#ff6058}.wt i:nth-child(2){background:#ffbd2e}.wt i:nth-child(3){background:#28c941;margin-right:8px}
+.wt em{margin-left:auto;font-style:normal;font-weight:600;font-size:14px;color:var(--mu);background:#fff;border:1px solid var(--ln);padding:5px 8px;border-radius:6px}
+.wb{padding:18px}
+.badge{position:absolute;right:-14px;top:-14px;min-width:40px;height:40px;padding:0 10px;border-radius:20px;background:var(--cr);color:#fff;font:700 20px/40px var(--f);text-align:center;box-shadow:0 6px 16px rgba(229,72,77,.5);opacity:0}
+.srch{display:flex;gap:10px}.srch p{flex:1;padding:12px 14px;border:1px solid var(--ln);border-radius:8px;background:#fff;font-size:17px}.srch span{padding:12px 14px;border-radius:8px;background:var(--b);color:#fff;font-weight:600;font-size:15px}
+.rows{margin-top:12px}.rows p{display:flex;align-items:center;gap:12px;padding:8px 2px;border-bottom:1px solid var(--ln);font-size:16px}.rows p b{flex:1;font-weight:500}.rows p i{height:8px;border-radius:4px;background:var(--sky)}.rows p em{font-style:normal;color:var(--mu);font-weight:600;width:44px;text-align:right}
+.files{display:flex;gap:14px}.files figure{flex:1;padding:16px 10px;border:1px solid var(--ln);border-radius:10px;background:#fff;text-align:center;font-size:14px;color:var(--sl)}
+.files figure i{display:block;margin:0 auto 10px;width:56px;height:68px;border-radius:6px;background:#17a673;color:#fff;font:700 14px/68px var(--f);font-style:normal}
+.files figure.sel{border-color:var(--b);box-shadow:0 0 0 3px rgba(47,91,255,.18)}
+.q{margin-top:14px;padding:12px 14px;border-radius:8px;background:#fff4e0;color:#8a5a00;font-weight:600;font-size:16px}
+.rk{display:flex;justify-content:space-between;margin-top:10px;font-size:16px;color:var(--sl)}.rk b{color:var(--ink)}
+.expired{position:absolute;left:18px;right:18px;top:96px;padding:16px;border-radius:10px;background:#fff;border:1px solid rgba(229,72,77,.4);box-shadow:0 14px 30px rgba(10,18,48,.25);text-align:center;opacity:0}
+.expired b{display:block;color:var(--cr);font-size:20px}.expired span{display:block;margin-top:6px;color:var(--sl);font-size:15px}.expired u{display:inline-block;margin-top:10px;padding:8px 16px;border-radius:6px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:14px}
+.pdf{display:flex;gap:18px;align-items:center}.pdf .big{font:700 84px/1 var(--f);color:var(--cr);letter-spacing:-.03em}.pdf .big small{display:block;font-size:18px;color:var(--sl);letter-spacing:0;font-weight:600;margin-top:4px}
+.lines{flex:1}.lines i{display:block;height:9px;border-radius:5px;background:#dde3ee;margin:10px 0}
+.sheet{display:grid;grid-template-columns:1.6fr 1fr 1fr;border:1px solid var(--ln);border-radius:6px;overflow:hidden;font-size:15px}
+.sheet span{padding:8px 10px;border-right:1px solid var(--ln);border-bottom:1px solid var(--ln);background:#fff}.sheet span.h{background:#e8f6ee;font-weight:700;color:#0e6b49}
+.sheet span.m{color:var(--mu)}
+
+/* ---------- toasts ---------- */
+.toast{left:1468px;width:420px;display:flex;gap:14px;align-items:center;padding:16px 18px;border-radius:14px;background:rgba(248,249,252,.97);color:var(--ink);box-shadow:0 20px 40px -12px rgba(0,0,0,.6);z-index:45}
+.toast i{flex:none;width:42px;height:42px;border-radius:10px;font:700 20px/42px var(--f);font-style:normal;text-align:center;color:#fff}
+.toast b{display:block;font-size:18px}.toast span{display:block;font-size:15px;color:var(--sl);margin-top:2px}
+
+/* ---------- captions ---------- */
+.cap{left:120px;top:880px;z-index:42}
+.cap p{font:600 64px/1.05 var(--f);letter-spacing:-.022em;text-shadow:0 4px 30px rgba(5,10,31,.9)}
+.lbl{display:inline-flex;align-items:center;gap:8px;padding:7px 10px;margin-bottom:16px;border:1px solid rgba(90,200,250,.55);color:var(--sky);font:600 17px/1 var(--f);background:rgba(5,10,31,.6)}
+#dim{inset:0;background:rgba(3,6,20,.78);z-index:43}
+#sf{left:0;width:1920px;top:400px;text-align:center;z-index:44}
+#sf h2{font:600 150px/1 var(--f);letter-spacing:-.03em}
+#sf h2 span{background:linear-gradient(90deg,var(--sky),var(--b) 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+#sf p{margin-top:28px;font:500 30px/1.3 var(--f);color:rgba(214,224,255,.75)}
+
+/* ---------- logo reveal ---------- */
+#logo{left:0;top:0;width:1920px;height:1080px;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:46}
+#logo .row{display:flex;align-items:center;gap:34px}
+#logo .mk{width:170px;height:170px;filter:drop-shadow(0 20px 60px rgba(47,91,255,.6))}
+#logo .wm{font:700 140px/1 var(--f);letter-spacing:-.035em}
+#logo .tag{margin-top:34px;font:500 38px/1.2 var(--f);color:rgba(214,224,255,.8)}
+.ring{position:absolute;left:50%;top:50%;width:260px;height:260px;margin:-130px 0 0 -130px;border-radius:50%;border:3px solid var(--sky);opacity:0;z-index:45}
+
+/* ---------- workspace ---------- */
+#app{left:180px;top:56px;width:1560px;height:800px;display:flex;background:#eef1f7;color:var(--ink);border-radius:18px;overflow:hidden;box-shadow:0 60px 120px -30px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.08);z-index:20}
+.side{width:260px;flex:none;padding:26px 18px;background:var(--nv);color:#d6e0ff}
+.brand{display:flex;align-items:center;gap:12px;font:700 28px/1 var(--f);color:#fff;margin:0 8px 30px}
+.brand svg{width:40px;height:40px}
+.nav p{position:relative;display:flex;align-items:center;gap:12px;padding:13px 12px;border-radius:8px;font:500 19px/1 var(--f);color:rgba(214,224,255,.7)}
+.nav p.on{background:rgba(47,91,255,.25);color:#fff}
+.nav p i{width:20px;height:20px;border-radius:5px;border:2px solid currentColor;opacity:.8}
+.nav p u{margin-left:auto;width:10px;height:10px;border-radius:50%;background:var(--ok);opacity:0;box-shadow:0 0 0 4px rgba(23,166,115,.25)}
+.side .note{margin:24px 8px 0;font:500 14px/1.4 var(--f);color:rgba(214,224,255,.45)}
+.main{flex:1;padding:30px 34px}
+.hd{display:flex;align-items:center;gap:16px}
+.hd h3{font:700 34px/1 var(--f);letter-spacing:-.02em}
+.hd span{color:var(--mu);font-size:18px}
+.live{margin-left:auto;display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:20px;background:#e3f6ee;color:#0e6b49;font-weight:700;font-size:16px}
+.live:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--ok)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:24px}
+.kpi{padding:20px 22px;border-radius:14px;background:#fff;border:1px solid var(--ln)}
+.kpi p{color:var(--sl);font-size:17px;font-weight:500}
+.kpi b{display:block;margin-top:10px;font:700 50px/1 var(--f);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.kpi b small{font-size:24px;color:var(--mu);font-weight:600;letter-spacing:0}
+.kpi em{display:inline-block;margin-top:10px;font-style:normal;font-weight:700;color:var(--ok);font-size:16px}
+.row2{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;margin-top:18px}
+.card{padding:20px 22px;border-radius:14px;background:#fff;border:1px solid var(--ln);height:448px}
+.ch{display:flex;align-items:baseline;gap:12px}.ch h4{font:700 21px/1 var(--f)}.ch span{color:var(--mu);font-size:15px}.ch .rt{margin-left:auto;font-weight:700;color:var(--ink);font-size:16px}
+.leg{display:flex;gap:18px;margin-top:12px;font-size:15px;color:var(--sl)}.leg i{display:inline-block;width:22px;height:4px;border-radius:2px;margin-right:8px;vertical-align:middle}
+#chart{display:block;margin-top:8px;width:100%;height:330px}
+.acts{margin-top:14px}
+.act{display:flex;align-items:center;gap:14px;padding:13px 4px;border-bottom:1px solid var(--ln);opacity:0}
+.act .ck{position:relative;flex:none;width:30px;height:30px;border-radius:50%;border:2px solid #c3cbdc;background:#fff}
+.act .ck svg{position:absolute;inset:0;width:26px;height:26px;margin:0;opacity:0}
+.act .ck .fl{position:absolute;inset:-2px;border-radius:50%;background:var(--ok);transform:scale(0)}
+.act div{flex:1}.act b{display:block;font-size:18px;font-weight:600}.act span{display:block;font-size:14px;color:var(--mu);margin-top:2px}
+.tg{font-style:normal;font-weight:700;font-size:13px;padding:5px 9px;border-radius:6px}
+.tg.h{background:#fde8e8;color:#b4262b}.tg.m{background:#fff2da;color:#8a5a00}.tg.i{background:#e5ecff;color:var(--b2)}
+.prog{height:8px;border-radius:4px;background:#e4e9f2;margin-top:14px;overflow:hidden}.prog i{display:block;height:100%;background:var(--ok);width:0}
+#pill{left:0;width:1920px;top:900px;text-align:center;z-index:30}
+.pl{display:inline-block;padding:18px 30px;border-radius:40px;background:rgba(5,10,31,.75);border:1px solid rgba(90,200,250,.35);font:600 34px/1.1 var(--f);letter-spacing:-.01em}
+.pl em{font-style:normal;color:var(--sky)}
+#cur{left:0;top:0;width:44px;height:44px;z-index:35;filter:drop-shadow(0 6px 10px rgba(0,0,0,.4))}
+.clk{left:0;top:0;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;border:3px solid var(--b);z-index:34}
+
+/* ---------- end card ---------- */
+#end{left:0;top:0;width:1920px;height:1080px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:50}
+#end .mk{width:120px;height:120px;filter:drop-shadow(0 18px 50px rgba(47,91,255,.6))}
+#end h2{margin-top:44px;font:600 104px/1.04 var(--f);letter-spacing:-.03em}
+#end h2 span{display:block}
+#end h2 .g{background:linear-gradient(90deg,var(--sky),var(--b) 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+#end p{margin-top:36px;font:500 34px/1.2 var(--f);color:rgba(214,224,255,.8)}
+#end p b{color:#fff}
+#fade{inset:0;background:var(--nv);z-index:60;opacity:0}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <linearGradient id="sm-bg" x1="3" y1="2" x2="29" y2="30" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#5ac8fa"/><stop offset=".55" stop-color="#2f5bff"/><stop offset="1" stop-color="#2a3fd6"/></linearGradient>
+  <linearGradient id="sm-sh" x1="16" y1="0" x2="16" y2="16" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <symbol id="mark" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="url(#sm-bg)"/><rect x=".3" y=".3" width="31.4" height="31.4" rx="8.7" fill="url(#sm-sh)" stroke="#fff" stroke-opacity=".22" stroke-width=".6"/><circle cx="14" cy="14" r="7.2" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M19.3 19.3 24.6 24.6" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/><path d="M14 9.7c.45 2.75 1.55 3.85 4.3 4.3-2.75.45-3.85 1.55-4.3 4.3-.45-2.75-1.55-3.85-4.3-4.3 2.75-.45 3.85-1.55 4.3-4.3Z" fill="#fff"/></symbol>
+</defs></svg>
+
+<div id="st">
+  <div class="grid"></div>
+
+  <!-- scene 1: scattered tools -->
+  <div class="a" id="menu"><b id="appName">Keyword tool</b><span>File</span><span>Edit</span><span>View</span><span>Window</span><span class="sp"></span><span class="tabs">Tabs open <i id="tabs">3</i></span><span>Mon 9:41</span></div>
+
+  <div class="a win" id="w0"><p class="wt"><i></i><i></i><i></i>Keyword tool<em>Login #1</em></p><div class="wb">
+    <div class="srch"><p>seo management</p><span>Export CSV</span></div>
+    <div class="rows"><p><b>seo management tool</b><i style="width:120px"></i><em>2.4k</em></p><p><b>backlink tracker</b><i style="width:96px"></i><em>1.9k</em></p><p><b>seo dashboard</b><i style="width:80px"></i><em>1.6k</em></p><p><b>rank tracker</b><i style="width:66px"></i><em>1.3k</em></p></div>
+  </div><span class="badge">3</span></div>
+
+  <div class="a win" id="w1"><p class="wt"><i></i><i></i><i></i>Shared drive — Backlinks<em>3 versions</em></p><div class="wb">
+    <div class="files"><figure><i>XLSX</i>backlinks_v1</figure><figure><i>XLSX</i>backlinks_v2</figure><figure class="sel"><i>XLSX</i>backlinks_FINAL_v3</figure></div>
+    <p class="q">Which file is the final one?</p>
+  </div><span class="badge">2</span></div>
+
+  <div class="a win" id="w2"><p class="wt"><i></i><i></i><i></i>Rank tracker<em>Login #2</em></p><div class="wb" style="position:relative">
+    <svg viewBox="0 0 440 130" style="display:block;width:100%;height:130px"><path d="M0 104 L55 94 L110 108 L165 74 L220 84 L275 58 L330 68 L385 44 L440 50 L440 130 L0 130Z" fill="rgba(47,91,255,.12)"/><path d="M0 104 L55 94 L110 108 L165 74 L220 84 L275 58 L330 68 L385 44 L440 50" fill="none" stroke="#2f5bff" stroke-width="4"/></svg>
+    <p class="rk"><span>Position <b>14 → 11</b></span><span>Updated 6 days ago</span></p>
+    <div class="expired" id="exp"><b>Session expired</b><span>Rank tracker · please log in again</span><u>Log in</u></div>
+  </div><span class="badge">!</span></div>
+
+  <div class="a win" id="w3"><p class="wt"><i></i><i></i><i></i>audit-report-march.pdf<em>Page 1 of 42</em></p><div class="wb">
+    <div class="pdf"><div class="big">37<small>new issues</small></div><div class="lines"><i style="width:92%"></i><i style="width:76%"></i><i style="width:88%"></i><i style="width:60%"></i><i style="width:82%"></i></div></div>
+    <p class="q" style="background:#fde8e8;color:#b4262b">Website audit · March — export from tool #3</p>
+  </div><span class="badge">37</span></div>
+
+  <div class="a win" id="w4" style="width:500px"><p class="wt"><i></i><i></i><i></i>competitors_q1.csv<em>Sheets</em></p><div class="wb">
+    <div class="sheet"><span class="h">Domain</span><span class="h">Keywords</span><span class="h">Links</span>
+      <span>rival-one.example</span><span>538</span><span>1,204</span>
+      <span>rival-two.example</span><span>301</span><span>842</span>
+      <span>yourwebsite.com</span><span>412</span><span class="m">#REF!</span>
+      <span class="m">…copy from tool #4</span><span class="m">—</span><span class="m">—</span></div>
+  </div><span class="badge">5</span></div>
+
+  <div class="a toast" id="t0" style="top:84px"><i style="background:var(--wa)">?</i><div><b>Which file is final?</b><span>3 versions of backlinks.xlsx</span></div></div>
+  <div class="a toast" id="t1" style="top:180px"><i style="background:var(--cr)">!</i><div><b>Session expired</b><span>Rank tracker · log in again</span></div></div>
+  <div class="a toast" id="t2" style="top:276px"><i style="background:var(--cr)">37</i><div><b>37 new issues</b><span>audit-report-march.pdf</span></div></div>
+
+  <div class="a cap" id="c0"><span class="lbl">Every SEO professional knows this</span><p>Keyword research in one tool.</p></div>
+  <div class="a cap" id="c1"><span class="lbl">Every SEO professional knows this</span><p>Backlinks in spreadsheets.</p></div>
+  <div class="a cap" id="c2"><span class="lbl">Every SEO professional knows this</span><p>Rankings somewhere else.</p></div>
+  <div class="a cap" id="c3"><span class="lbl">Every SEO professional knows this</span><p>Audits in another platform.</p></div>
+
+  <!-- scene 2 -->
+  <div class="a" id="dim"></div>
+  <div class="a" id="sf"><h2>Sound <span>familiar?</span></h2><p>5 tools · 4 logins · 12 tabs · 0 clear answers</p></div>
+
+  <!-- scene 3 -->
+  <div class="ring a" id="r0"></div><div class="ring a" id="r1"></div>
+  <div class="a" id="logo"><div class="row"><svg class="mk" id="lmk"><use href="#mark"/></svg><span class="wm" id="lwm">Scoutly</span></div><p class="tag" id="ltag">Every SEO tool. One workspace.</p></div>
+
+  <!-- scene 4 -->
+  <div class="a" id="app">
+    <aside class="side">
+      <p class="brand"><svg><use href="#mark"/></svg>Scoutly</p>
+      <nav class="nav">
+        <p class="on"><i></i>Dashboard<u></u></p><p><i></i>Keywords<u></u></p><p><i></i>Backlinks<u></u></p><p><i></i>Rankings<u></u></p><p><i></i>Site audit<u></u></p><p><i></i>Competitors<u></u></p><p><i></i>AI visibility<u></u></p>
+      </nav>
+      <p class="note">One login · every tool synced</p>
+    </aside>
+    <section class="main">
+      <div class="hd"><h3>SEO overview</h3><span>yourwebsite.com · last crawl 2 min ago</span><p class="live">Live</p></div>
+      <div class="kpis">
+        <div class="kpi"><p>Search visibility</p><b><span class="n" data-to="68">0</span><small>%</small></b><em>▲ 4.2</em></div>
+        <div class="kpi"><p>Keywords tracked</p><b><span class="n" data-to="248">0</span></b><em>▲ 32</em></div>
+        <div class="kpi"><p>Backlinks</p><b><span class="n" data-to="184">0</span></b><em>▲ 12</em></div>
+        <div class="kpi"><p>Site health</p><b><span class="n" data-to="92">0</span><small>/100</small></b><em>▲ 3</em></div>
+      </div>
+      <div class="row2">
+        <div class="card"><div class="ch"><h4>Visibility trend</h4><span>Last 6 months</span><span class="rt">Avg. position #3</span></div>
+          <p class="leg"><span><i style="background:var(--b)"></i>yourwebsite.com</span><span><i style="background:#b7c0d4"></i>top competitor</span></p>
+          <svg id="chart" viewBox="0 0 700 330" preserveAspectRatio="none">
+            <g stroke="#e4e9f2" stroke-width="1.5"><line x1="0" y1="40" x2="700" y2="40"/><line x1="0" y1="120" x2="700" y2="120"/><line x1="0" y1="200" x2="700" y2="200"/><line x1="0" y1="280" x2="700" y2="280"/></g>
+            <path id="area" d="M0 262 C70 252 110 236 140 232 S220 214 280 196 S380 160 420 150 S520 104 560 92 S650 58 700 46 L700 300 L0 300Z" fill="rgba(47,91,255,.1)" opacity="0"/>
+            <path id="lc" d="M0 214 C80 210 120 204 140 200 S220 200 280 192 S380 184 420 176 S520 172 560 168 S650 160 700 158" fill="none" stroke="#b7c0d4" stroke-width="4" stroke-dasharray="1" stroke-linecap="round"/>
+            <path id="ly" d="M0 262 C70 252 110 236 140 232 S220 214 280 196 S380 160 420 150 S520 104 560 92 S650 58 700 46" fill="none" stroke="#2f5bff" stroke-width="6" stroke-linecap="round"/>
+            <circle id="dot" cx="700" cy="46" r="9" fill="#2f5bff" stroke="#fff" stroke-width="4" opacity="0"/>
+            <g fill="#7d88a3" font-size="15" font-family="Instrument Sans,sans-serif"><text x="4" y="324">Nov</text><text x="132" y="324">Dec</text><text x="272" y="324">Jan</text><text x="412" y="324">Feb</text><text x="552" y="324">Mar</text><text x="664" y="324">Apr</text></g>
+          </svg>
+        </div>
+        <div class="card"><div class="ch"><h4>Action plan</h4><span>this week</span><span class="rt" id="done">0 of 5 done</span></div>
+          <div class="prog"><i id="pg"></i></div>
+          <div class="acts">
+            <div class="act"><p class="ck"><i class="fl"></i><svg viewBox="0 0 26 26"><path d="M7 13.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></p><div><b>Fix the broken link on /journal</b><span>404 · linked from 3 pages</span></div><em class="tg h">High</em></div>
+            <div class="act"><p class="ck"><i class="fl"></i><svg viewBox="0 0 26 26"><path d="M7 13.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></p><div><b>Add alt text to 6 images</b><span>Site audit · on-page</span></div><em class="tg m">Medium</em></div>
+            <div class="act"><p class="ck"><i class="fl"></i><svg viewBox="0 0 26 26"><path d="M7 13.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></p><div><b>Compress the homepage hero</b><span>LCP 3.9s → target 2.5s</span></div><em class="tg m">Medium</em></div>
+            <div class="act"><p class="ck"><i class="fl"></i><svg viewBox="0 0 26 26"><path d="M7 13.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></p><div><b>Target “seo dashboard”</b><span>Rivals rank, you don’t yet</span></div><em class="tg i">Idea</em></div>
+            <div class="act"><p class="ck"><i class="fl"></i><svg viewBox="0 0 26 26"><path d="M7 13.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></p><div><b>Pitch two partner sites</b><span>Backlink opportunities</span></div><em class="tg i">Idea</em></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div class="a" id="pill"></div>
+  <div class="a clk" id="clk"></div>
+  <svg class="a" id="cur" viewBox="0 0 24 24"><path d="M4 2.5l15.5 9.2-6.9 1.5-3.4 6.6z" fill="#fff" stroke="#0a1230" stroke-width="1.6" stroke-linejoin="round"/></svg>
+
+  <!-- scene 5 -->
+  <div class="a" id="end"><svg class="mk" id="emk"><use href="#mark"/></svg>
+    <h2><span id="e1">SEO is complicated enough.</span><span id="e2">Managing it <span class="g">shouldn’t be.</span></span></h2>
+    <p id="e3"><b>Scoutly</b> · the all-in-one SEO workspace</p></div>
+  <div class="a" id="fade"></div>
+</div>
+
+<script>
+const TOTAL=25000;
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const p=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const ob=x=>{const c=1.70158;return x<=0?0:x>=1?1:1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const $=id=>document.getElementById(id);
+const S=(el,o,tf)=>{el.style.opacity=o;if(tf!=null)el.style.transform=tf;};
+// fade in over [a,a+d], out over [b,b+d2]
+const io=(t,a,b,d=450,d2=400)=>eo(p(t,a,a+d))*(1-p(t,b,b+d2));
+
+/* ---- scene 1 data ---- */
+const W=[
+  {el:$('w0'),x:150,y:150,r:-6,in:150, name:'Keyword tool'},
+  {el:$('w1'),x:1280,y:380,r:5,in:550, name:'Shared drive'},
+  {el:$('w2'),x:300,y:500,r:4,in:950, name:'Rank tracker'},
+  {el:$('w3'),x:1220,y:560,r:-4,in:1350, name:'Preview — audit.pdf'},
+  {el:$('w4'),x:720,y:230,r:-2,in:1750, name:'Sheets'},
+];
+let ckPos=[];
+function measure(){
+W.forEach(w=>{w.h=w.el.offsetHeight;w.w=w.el.offsetWidth;w.el.style.left=w.x+'px';w.el.style.top=w.y+'px';w.b=w.el.querySelector('.badge');});
+const stR=$('st').getBoundingClientRect();const ap=$('app'),old=ap.style.transform;ap.style.transform='none';
+ckPos=[...document.querySelectorAll('.act .ck')].map(c=>{const r=c.getBoundingClientRect();return[r.left-stR.left+r.width/2,r.top-stR.top+r.height/2]});
+ap.style.transform=old;}
+const TOASTS=[[$('t0'),2300],[$('t1'),3500],[$('t2'),4700]];
+const CAPS=[[$('c0'),600,1900],[$('c1'),1900,3100],[$('c2'),3100,4300],[$('c3'),4300,6300]];
+
+/* ---- scene 4 data ---- */
+const nums=[...document.querySelectorAll('.n')];
+const kpis=[...document.querySelectorAll('.kpi')];
+const acts=[...document.querySelectorAll('.act')];
+const dots=[...document.querySelectorAll('.nav u')];
+const navs=[...document.querySelectorAll('.nav p')];
+const ly=$('ly'),lc=$('lc'),LY=ly.getTotalLength(),LC=lc.getTotalLength();
+ly.style.strokeDasharray=LY;lc.style.strokeDasharray=LC;
+const CHECKS=[15700,16900,18100];
+const PILLS=[
+  [12300,15300,'Keywords · backlinks · rankings · audits · competitors — <em>one login</em>'],
+  [15300,18500,'<em>One clear list</em> of what to fix next'],
+  [18500,20700,'Fix it, re-check it, <em>track the progress</em>'],
+];
+const pill=$('pill');
+function curAt(t){
+  const K=[[14700,1500,980],[15500,...ckPos[0]],[16700,...ckPos[1]],[17900,...ckPos[2]],[19300,1180,640]];
+  if(t<=K[0][0])return K[0].slice(1);
+  for(let i=1;i<K.length;i++){if(t<=K[i][0]){const a=K[i-1],b=K[i],e=eio(p(t,a[0],b[0]));return[a[1]+(b[1]-a[1])*e,a[2]+(b[2]-a[2])*e];}}
+  return K[K.length-1].slice(1);
+}
+
+function seek(t){
+  /* ---------- scene 1/2/3: windows ---------- */
+  const focus=t<1800?0:Math.floor((t-1800)/850)%5;
+  W.forEach((w,i)=>{
+    const a=p(t,w.in,w.in+650), s=.78+.22*ob(a);
+    const c=eio(p(t,8900+i*110,10100+i*110));
+    const dx=Math.sin(t/1600+i*1.7)*10, dy=Math.cos(t/1900+i*2.1)*8;
+    const shake=p(t,6400,6800)*(1-p(t,8400,8900));
+    const sx=Math.sin(t/38+i)*4*shake, sy=Math.cos(t/45+i*2)*3*shake;
+    const f=(i===focus&&t<6400)?1.04:1;
+    const tx=(960-(w.x+w.w/2))*c+dx*(1-c)+sx, ty=(540-(w.y+w.h/2))*c+dy*(1-c)+sy;
+    const bl=eo(p(t,6300,6900))*(1-p(t,8800,9300));w.el.style.filter=bl>0?`blur(${(bl*8).toFixed(2)}px)`:'none';
+    w.el.style.zIndex=(i===focus&&t<6400)?12:5+i;
+    S(w.el,cl(a*1.6)*(1-c),`translate(${tx}px,${ty}px) rotate(${w.r*(1-c)}deg) scale(${s*f*(1-.82*c)})`);
+    const ba=ob(p(t,w.in+700+i*260,w.in+1100+i*260));
+    S(w.b,cl(ba*2),`scale(${ba})`);
+  });
+  const ex=ob(p(t,3500,3900));S($('exp'),cl(ex*2),`scale(${.85+.15*ex})`);
+  $('appName').textContent=W[focus].name;
+  $('tabs').textContent=Math.min(12,3+Math.floor(Math.max(0,t-300)/420));
+  S($('menu'),io(t,0,8900,400,400));
+  TOASTS.forEach(([el,s])=>{const e=eo(p(t,s,s+500)),o=p(t,8500,8900);S(el,e*(1-o),`translateX(${(1-e)*440+o*60}px)`)});
+  CAPS.forEach(([el,s,e])=>{const a=eo(p(t,s,s+450)),o=p(t,e-280,e);S(el,a*(1-o),`translateY(${(1-a)*34-o*24}px)`)});
+
+  /* scene 2 */
+  S($('dim'),.9*eo(p(t,6300,6900))*(1-p(t,8800,9500)));
+  const sf=eo(p(t,6500,7200)),sfo=p(t,8500,8950);
+  S($('sf'),sf*(1-sfo),`translateY(${(1-sf)*30}px) scale(${.94+.06*sf+.06*sfo})`);
+
+  /* scene 3: logo */
+  const lm=ob(p(t,9700,10400));
+  S($('lmk'),cl(lm*2),`scale(${.4+.6*lm}) rotate(${(1-lm)*-20}deg)`);
+  const wm=eo(p(t,10050,10600));S($('lwm'),wm,`translateX(${(1-wm)*-40}px)`);
+  const tg=eo(p(t,10400,10950));S($('ltag'),tg,`translateY(${(1-tg)*20}px)`);
+  const lo=eio(p(t,11300,11900));S($('logo'),(t>9600?1:0)*(1-lo),`translateY(${-lo*60}px) scale(${1-.08*lo})`);
+  [['r0',9850],['r1',10150]].forEach(([id,s])=>{const r=p(t,s,s+1100);S($(id),r>0&&r<1?.7*(1-r):0,`scale(${1+2.2*eo(r)})`)});
+  // logo row centres the mark + wordmark; keep mark centred during ring burst by nothing fancy
+
+  /* ---------- scene 4: workspace ---------- */
+  const ap=eo(p(t,11500,12300)),apo=eio(p(t,20700,21300));
+  S($('app'),ap*(1-apo),`translateY(${(1-ap)*40}px) scale(${(.94+.06*ap)*(1-.05*apo)})`);
+  kpis.forEach((k,i)=>{const e=eo(p(t,11900+i*120,12400+i*120));S(k,e,`translateY(${(1-e)*24}px)`)});
+  nums.forEach((n,i)=>{n.textContent=Math.round(+n.dataset.to*eo(p(t,12000+i*130,13500+i*130)))});
+  dots.forEach((d,i)=>{const e=ob(p(t,12300+i*140,12650+i*140));S(d,cl(e*2),`scale(${e})`)});
+  const navOn=t<12300?0:Math.min(6,Math.floor((t-12300)/140));
+  navs.forEach((n,i)=>n.classList.toggle('on',t<13400?i===navOn:i===0));
+  ly.style.strokeDashoffset=LY*(1-eio(p(t,12500,14500)));
+  lc.style.strokeDashoffset=LC*(1-eio(p(t,12800,14700)));
+  $('area').setAttribute('opacity',eo(p(t,13900,14700)));
+  const dd=ob(p(t,14400,14800));$('dot').setAttribute('opacity',cl(dd*2));$('dot').setAttribute('r',9*Math.max(.01,dd));
+  acts.forEach((a,i)=>{const e=eo(p(t,13100+i*110,13600+i*110));S(a,e,`translateX(${(1-e)*30}px)`)});
+  let done=0;
+  acts.forEach((a,i)=>{const c=CHECKS[i];const k=c?ob(p(t,c,c+350)):0;if(c&&t>=c)done++;
+    a.querySelector('.fl').style.transform=`scale(${k})`;S(a.querySelector('.ck svg'),cl(k*2));
+    a.querySelector('div').style.opacity=c?1-.45*p(t,c,c+300):1;
+    a.querySelector('b').style.textDecoration=c&&t>=c+150?'line-through':'none';});
+  $('done').textContent=`${done} of 5 done`;
+  const pw=CHECKS.reduce((s,c)=>s+eo(p(t,c,c+500)),0)/5;$('pg').style.width=(pw*100)+'%';
+  // cursor
+  const [cx,cy]=curAt(t);
+  const press=CHECKS.reduce((m,c)=>Math.max(m,1-Math.abs(t-c)/160),0);
+  S($('cur'),io(t,14700,19500,300,400),`translate(${cx-6}px,${cy-4}px) scale(${1-.18*cl(press)})`);
+  const rip=CHECKS.map(c=>p(t,c,c+500)).find(r=>r>0&&r<1)||0;
+  const rc=CHECKS.find(c=>t>=c&&t<c+500);
+  if(rc){const k=CHECKS.indexOf(rc);S($('clk'),.8*(1-rip),`translate(${ckPos[k][0]}px,${ckPos[k][1]}px) scale(${.5+1.2*eo(rip)})`)}else S($('clk'),0);
+  // pills
+  let ph='',po=0,pty=0;
+  PILLS.forEach(([s,e,h])=>{const a=eo(p(t,s,s+450)),o=p(t,e-300,e);if(t>=s&&t<e){ph=h;po=a*(1-o);pty=(1-a)*24}});
+  if(pill.dataset.h!==ph){pill.innerHTML=ph?`<span class="pl">${ph}</span>`:'';pill.dataset.h=ph}
+  S(pill,po,`translateY(${pty}px)`);
+
+  /* ---------- scene 5: end card ---------- */
+  const em=ob(p(t,21300,22000));S($('end'),t>21200?1:0);
+  S($('emk'),cl(em*2),`scale(${.5+.5*em})`);
+  const e1=eo(p(t,21700,22300)),e2=eo(p(t,22100,22700)),e3=eo(p(t,22700,23200));
+  S($('e1'),e1,`translateY(${(1-e1)*30}px)`);S($('e2'),e2,`translateY(${(1-e2)*30}px)`);S($('e3'),e3,`translateY(${(1-e3)*20}px)`);
+  S($('fade'),p(t,24400,25000));
+}
+measure();document.fonts.ready.then(measure);
+window.seek=seek;window.measure=measure;window.TOTAL=TOTAL;
+seek(0);
+if(!location.search.includes('render')){const t0=performance.now();(function loop(){seek((performance.now()-t0)%TOTAL);requestAnimationFrame(loop)})()}
+</script>
+</body></html>
