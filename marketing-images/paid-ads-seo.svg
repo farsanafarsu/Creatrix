@@ -1,0 +1,192 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" font-family="'Segoe UI', Roboto, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F5F8FF"/>
+      <stop offset="1" stop-color="#E4EDFC"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#1A73E8"/>
+      <stop offset="1" stop-color="#7BB0FF"/>
+    </linearGradient>
+    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#34A853" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#34A853" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#1A3A8A" flood-opacity="0.15"/>
+    </filter>
+    <filter id="shs" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#1A3A8A" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <!-- background -->
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <circle cx="1090" cy="110" r="190" fill="#DCE7FC"/>
+  <circle cx="90" cy="830" r="170" fill="#E0EAFB"/>
+  <circle cx="575" cy="95" r="10" fill="#FBBC04"/>
+  <circle cx="1130" cy="800" r="14" fill="#34A853" opacity="0.7"/>
+  <circle cx="560" cy="840" r="8" fill="#EA4335" opacity="0.7"/>
+
+  <!-- ================= PHONE ================= -->
+  <g filter="url(#sh)">
+    <rect x="120" y="60" width="380" height="780" rx="52" fill="#FFFFFF" stroke="#D3DAE5" stroke-width="7"/>
+  </g>
+  <rect x="136" y="76" width="348" height="748" rx="40" fill="#FBFCFE" stroke="#E6EAF0" stroke-width="2"/>
+  <circle cx="275" cy="108" r="7" fill="none" stroke="#C4CBD6" stroke-width="3"/>
+  <rect x="298" y="104" width="62" height="8" rx="4" fill="#D3DAE5"/>
+
+  <!-- search box -->
+  <rect x="156" y="140" width="308" height="50" rx="25" fill="#FFFFFF" stroke="#DADCE0" stroke-width="2"/>
+  <circle cx="182" cy="163" r="8" fill="none" stroke="#1A73E8" stroke-width="3"/>
+  <line x1="188" y1="169" x2="195" y2="176" stroke="#1A73E8" stroke-width="3" stroke-linecap="round"/>
+  <text x="206" y="171" font-size="15" fill="#3C4043">digital marketing expert</text>
+
+  <!-- tabs -->
+  <rect x="160" y="208" width="44" height="7" rx="3.5" fill="#1A73E8"/>
+  <rect x="216" y="208" width="52" height="7" rx="3.5" fill="#DDE2EA"/>
+  <rect x="280" y="208" width="52" height="7" rx="3.5" fill="#DDE2EA"/>
+  <rect x="344" y="208" width="52" height="7" rx="3.5" fill="#DDE2EA"/>
+  <rect x="408" y="208" width="52" height="7" rx="3.5" fill="#DDE2EA"/>
+  <line x1="150" y1="226" x2="470" y2="226" stroke="#ECEFF3" stroke-width="2"/>
+
+  <!-- sponsored (paid) result -->
+  <rect x="152" y="240" width="316" height="138" rx="16" fill="#FFFFFF" stroke="#E3E8F0" stroke-width="2"/>
+  <text x="170" y="266" font-size="12" font-weight="700" fill="#202124">Sponsored</text>
+  <rect x="244" y="254" width="30" height="17" rx="4" fill="#E8F0FE"/>
+  <text x="259" y="267" font-size="11" font-weight="700" fill="#1A73E8" text-anchor="middle">Ad</text>
+  <text x="170" y="294" font-size="18" font-weight="600" fill="#1A0DAB">Get More Leads with Paid Ads</text>
+  <rect x="170" y="306" width="150" height="7" rx="3.5" fill="#B8E0C2"/>
+  <rect x="170" y="322" width="270" height="7" rx="3.5" fill="#E1E5EB"/>
+  <rect x="170" y="336" width="220" height="7" rx="3.5" fill="#E1E5EB"/>
+  <rect x="170" y="350" width="74" height="18" rx="9" fill="#1A73E8"/>
+  <text x="207" y="363" font-size="11" font-weight="600" fill="#FFFFFF" text-anchor="middle">Call now</text>
+  <rect x="252" y="350" width="74" height="18" rx="9" fill="none" stroke="#1A73E8" stroke-width="1.5"/>
+  <text x="289" y="363" font-size="11" font-weight="600" fill="#1A73E8" text-anchor="middle">Website</text>
+
+  <!-- organic (SEO) result -->
+  <rect x="152" y="392" width="316" height="132" rx="16" fill="#FFFFFF" stroke="#E3E8F0" stroke-width="2"/>
+  <rect x="170" y="408" width="44" height="17" rx="4" fill="#E6F4EA"/>
+  <text x="192" y="421" font-size="11" font-weight="700" fill="#188038" text-anchor="middle">#1</text>
+  <text x="222" y="421" font-size="12" font-weight="600" fill="#5F6368">Organic result</text>
+  <text x="170" y="448" font-size="18" font-weight="600" fill="#1A0DAB">Rank #1 on Search</text>
+  <g fill="#FBBC04">
+    <path d="M178 458 l3.5 7 7.7 1.1-5.6 5.4 1.3 7.6-6.9-3.6-6.9 3.6 1.3-7.6-5.6-5.4 7.7-1.1z"/>
+    <path d="M200 458 l3.5 7 7.7 1.1-5.6 5.4 1.3 7.6-6.9-3.6-6.9 3.6 1.3-7.6-5.6-5.4 7.7-1.1z"/>
+    <path d="M222 458 l3.5 7 7.7 1.1-5.6 5.4 1.3 7.6-6.9-3.6-6.9 3.6 1.3-7.6-5.6-5.4 7.7-1.1z"/>
+    <path d="M244 458 l3.5 7 7.7 1.1-5.6 5.4 1.3 7.6-6.9-3.6-6.9 3.6 1.3-7.6-5.6-5.4 7.7-1.1z"/>
+    <path d="M266 458 l3.5 7 7.7 1.1-5.6 5.4 1.3 7.6-6.9-3.6-6.9 3.6 1.3-7.6-5.6-5.4 7.7-1.1z"/>
+  </g>
+  <text x="282" y="477" font-size="12" fill="#5F6368">5.0</text>
+  <rect x="170" y="490" width="200" height="7" rx="3.5" fill="#E1E5EB"/>
+  <rect x="170" y="504" width="150" height="7" rx="3.5" fill="#E1E5EB"/>
+  <!-- storefront icon -->
+  <g transform="translate(398 470)">
+    <rect x="-24" y="-6" width="48" height="40" rx="4" fill="#E8F0FE"/>
+    <path d="M-30 -6 l6 -18 h48 l6 18 z" fill="#1A73E8"/>
+    <path d="M-18 -24 l-3 18 M-6 -24 l-1 18 M6 -24 l1 18 M18 -24 l3 18" stroke="#FFFFFF" stroke-width="2"/>
+    <rect x="-8" y="10" width="16" height="24" rx="2" fill="#1A73E8"/>
+  </g>
+
+  <!-- map row (hidden mostly under card) -->
+  <path d="M176 548 c-9 0-15 6.5-15 14.5 0 10.5 15 25 15 25 s15-14.5 15-25 c0-8-6-14.5-15-14.5z" fill="none" stroke="#9AA0A6" stroke-width="3"/>
+  <circle cx="176" cy="563" r="5" fill="#9AA0A6"/>
+  <rect x="204" y="556" width="150" height="8" rx="4" fill="#E1E5EB"/>
+
+  <!-- ================= FLOATING CARD ================= -->
+  <g filter="url(#sh)">
+    <rect x="86" y="590" width="448" height="214" rx="24" fill="#FFFFFF" stroke="#1A73E8" stroke-width="2.5"/>
+  </g>
+  <rect x="116" y="620" width="150" height="10" rx="5" fill="#D9DEE6"/>
+  <!-- trend icon -->
+  <g transform="translate(492 625)" fill="none" stroke="#1A73E8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-16 10 l10 -10 7 7 13 -14"/>
+    <path d="M6 -7 h8 v8"/>
+  </g>
+
+  <!-- tile 1: paid ads megaphone -->
+  <rect x="112" y="652" width="120" height="104" rx="12" fill="#F6F8FB" stroke="#E3E8F0" stroke-width="2"/>
+  <g transform="translate(168 700)">
+    <path d="M-26 -9 h10 l26 -16 v50 l-26 -16 h-10 z" fill="#1A73E8"/>
+    <rect x="-28" y="-11" width="14" height="24" rx="4" fill="#1A73E8"/>
+    <rect x="-22" y="9" width="9" height="18" rx="3" fill="#4285F4"/>
+    <path d="M18 -12 q9 12 0 24" stroke="#FBBC04" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M25 -20 q16 20 0 40" stroke="#FBBC04" stroke-width="4" fill="none" stroke-linecap="round"/>
+  </g>
+  <text x="172" y="747" font-size="14" font-weight="700" fill="#3C4043" text-anchor="middle">Paid Ads</text>
+
+  <!-- tile 2: SEO magnifier -->
+  <rect x="250" y="652" width="120" height="104" rx="12" fill="#F6F8FB" stroke="#E3E8F0" stroke-width="2"/>
+  <g transform="translate(304 698)">
+    <rect x="-14" y="2" width="6" height="10" rx="1.5" fill="#34A853"/>
+    <rect x="-4" y="-5" width="6" height="17" rx="1.5" fill="#34A853"/>
+    <rect x="6" y="-13" width="6" height="25" rx="1.5" fill="#34A853"/>
+    <circle cx="-1" cy="-1" r="23" fill="none" stroke="#188038" stroke-width="6"/>
+    <line x1="16" y1="16" x2="30" y2="30" stroke="#188038" stroke-width="9" stroke-linecap="round"/>
+  </g>
+  <text x="310" y="747" font-size="14" font-weight="700" fill="#3C4043" text-anchor="middle">SEO</text>
+
+  <!-- tile 3: leads target -->
+  <rect x="388" y="652" width="120" height="104" rx="12" fill="#F6F8FB" stroke="#E3E8F0" stroke-width="2"/>
+  <g transform="translate(446 700)">
+    <circle r="26" fill="#EA4335"/>
+    <circle r="18" fill="#FFFFFF"/>
+    <circle r="10" fill="#EA4335"/>
+    <circle r="3.5" fill="#FFFFFF"/>
+    <line x1="2" y1="-2" x2="26" y2="-26" stroke="#3C4043" stroke-width="4" stroke-linecap="round"/>
+    <path d="M22 -32 l10 -2 -2 10 -10 2 z" fill="#FBBC04"/>
+  </g>
+  <text x="448" y="747" font-size="14" font-weight="700" fill="#3C4043" text-anchor="middle">Leads</text>
+
+  <rect x="116" y="772" width="220" height="8" rx="4" fill="#E8ECF2"/>
+
+  <!-- ================= RIGHT SIDE ================= -->
+  <rect x="610" y="150" width="236" height="36" rx="18" fill="#E8F0FE"/>
+  <text x="728" y="174" font-size="14" font-weight="700" fill="#1A73E8" text-anchor="middle" letter-spacing="2">DIGITAL MARKETING</text>
+
+  <text x="608" y="262" font-size="66" font-weight="700" fill="#202124">Paid Ads <tspan fill="#1A73E8">+</tspan> SEO</text>
+  <text x="610" y="314" font-size="26" fill="#5F6368">Be seen first in search.</text>
+  <text x="610" y="350" font-size="26" fill="#5F6368">Turn clicks into customers.</text>
+
+  <!-- stat card: organic traffic -->
+  <g filter="url(#shs)">
+    <rect x="610" y="400" width="250" height="170" rx="20" fill="#FFFFFF"/>
+  </g>
+  <text x="634" y="446" font-size="38" font-weight="700" fill="#188038">+215%</text>
+  <text x="634" y="472" font-size="15" fill="#5F6368">Organic traffic</text>
+  <path d="M634 548 L668 536 L700 540 L732 518 L764 522 L800 496 L836 486 L836 552 L634 552 Z" fill="url(#area)"/>
+  <path d="M634 548 L668 536 L700 540 L732 518 L764 522 L800 496 L836 486" fill="none" stroke="#34A853" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="836" cy="486" r="5.5" fill="#FFFFFF" stroke="#34A853" stroke-width="3"/>
+
+  <!-- stat card: ROAS -->
+  <g filter="url(#shs)">
+    <rect x="884" y="400" width="250" height="170" rx="20" fill="#FFFFFF"/>
+  </g>
+  <text x="908" y="446" font-size="38" font-weight="700" fill="#1A73E8">4.8x</text>
+  <text x="908" y="472" font-size="15" fill="#5F6368">Return on ad spend</text>
+  <rect x="910" y="526" width="22" height="26" rx="4" fill="url(#bar)"/>
+  <rect x="944" y="514" width="22" height="38" rx="4" fill="url(#bar)"/>
+  <rect x="978" y="520" width="22" height="32" rx="4" fill="url(#bar)"/>
+  <rect x="1012" y="502" width="22" height="50" rx="4" fill="url(#bar)"/>
+  <rect x="1046" y="492" width="22" height="60" rx="4" fill="url(#bar)"/>
+  <rect x="1080" y="484" width="22" height="68" rx="4" fill="#FBBC04"/>
+
+  <!-- feature list -->
+  <g font-size="21" fill="#3C4043">
+    <circle cx="624" cy="626" r="13" fill="#1A73E8"/>
+    <path d="M617 626 l5 5 9 -10" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="648" y="633">Search &amp; social ad campaigns</text>
+
+    <circle cx="624" cy="676" r="13" fill="#34A853"/>
+    <path d="M617 676 l5 5 9 -10" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="648" y="683">Local SEO &amp; map rankings</text>
+
+    <circle cx="624" cy="726" r="13" fill="#FBBC04"/>
+    <path d="M617 726 l5 5 9 -10" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="648" y="733">Keyword research &amp; content</text>
+
+    <circle cx="624" cy="776" r="13" fill="#EA4335"/>
+    <path d="M617 776 l5 5 9 -10" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="648" y="783">Conversion tracking &amp; reports</text>
+  </g>
+</svg>
