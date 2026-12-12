@@ -11,7 +11,7 @@ Order matters: smallest first.
 
 import os
 
-ENABLE_NANO_TIER = os.getenv("ENABLE_NANO_TIER", "false").strip().lower() in {"1", "true", "yes", "on"}
+ENABLE_NANO_TIER = os.getenv("ENABLE_NANO_TIER", "true").strip().lower() in {"1", "true", "yes", "on"}
 
 TIER_CONFIG = {
     "ENABLE_NANO": ENABLE_NANO_TIER,

@@ -19,10 +19,10 @@ export const CATEGORIES = [
 
 /**
  * One-click niche buttons above the influencer table. `param` is the filter they
- * set: UGC is a flag on the creator (size filter), the rest are categories.
+ * set: UGC is a flag on the creator, the rest are categories.
  */
 export const NICHES = [
-  { param: 'size', value: 'ugc', label: 'UGC' },
+  { param: 'ugc', value: '1', label: 'UGC' },
   { param: 'category', value: 'travel', label: 'Travel' },
   { param: 'category', value: 'actor', label: 'Actors' },
   { param: 'category', value: 'lifestyle', label: 'Lifestyle' },
@@ -39,6 +39,7 @@ export const categoryLabel = (value) => CATEGORIES.find((c) => c.value === value
 
 /** Fallback tiers; the real list (incl. Nano when enabled) comes from /influencers/meta/. */
 export const DEFAULT_TIERS = [
+  { value: 'nano', label: 'Nano', min: 0, max: 10000 },
   { value: 'micro', label: 'Micro', min: 10000, max: 100000 },
   { value: 'macro', label: 'Macro', min: 100000, max: 1000000 },
   { value: 'mega', label: 'Mega', min: 1000000, max: null },

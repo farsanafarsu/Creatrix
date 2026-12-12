@@ -12,6 +12,7 @@ from apps.core.workspace import WorkspaceScopedMixin
 
 from . import csv_io
 from .filters import PRICED, apply_filters, has_contact_q
+from .locations import location_options
 from .models import CATEGORY_CHOICES, Influencer, SyncStatus, Tag
 from .serializers import (
     BulkActionSerializer,
@@ -28,7 +29,7 @@ class InfluencerViewSet(WorkspaceScopedMixin, viewsets.ModelViewSet):
     /api/influencers/             list (filter, search, sort, paginate) + create
     /api/influencers/{id}/        retrieve (full profile) / update / delete
     /api/influencers/stats/       the 4 dashboard stat cards
-    /api/influencers/meta/        categories + active tiers for dropdowns
+    /api/influencers/meta/        categories, active tiers, locations and tags for dropdowns
     /api/influencers/bulk/        bulk actions on selected rows
     /api/influencers/export/      CSV export (same filters as list, or ?ids=)
     /api/influencers/import/preview/  CSV headers, sample rows, suggested mapping
@@ -82,6 +83,7 @@ class InfluencerViewSet(WorkspaceScopedMixin, viewsets.ModelViewSet):
                     {"value": key, "label": label, "min": low, "max": high}
                     for key, label, low, high in active_tiers()
                 ],
+                "locations": location_options(Influencer.objects.filter(workspace=self.workspace)),
                 "tags": TagSerializer(Tag.objects.filter(workspace=self.workspace), many=True).data,
             }
         )

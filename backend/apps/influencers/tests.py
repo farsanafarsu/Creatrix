@@ -8,15 +8,17 @@ from config.tiers import TIER_CONFIG
 
 from .csv_io import parse_count, suggest_mapping
 from .models import Influencer
+from .locations import places_in
 from .tiers import calculate_tier
 
 NANO_ON = {**TIER_CONFIG, "ENABLE_NANO": True}
+NANO_OFF = {**TIER_CONFIG, "ENABLE_NANO": False}
 
 
 class TierCalculationTests(SimpleTestCase):
     def test_boundaries(self):
         self.assertIsNone(calculate_tier(None))
-        self.assertIsNone(calculate_tier(9_999))  # nano is off by default
+        self.assertEqual(calculate_tier(9_999), "nano")
         self.assertEqual(calculate_tier(10_000), "micro")
         self.assertEqual(calculate_tier(99_999), "micro")
         self.assertEqual(calculate_tier(100_000), "macro")
@@ -25,6 +27,7 @@ class TierCalculationTests(SimpleTestCase):
         self.assertEqual(calculate_tier(250_000_000), "mega")
 
     def test_nano_behind_setting(self):
+        self.assertIsNone(calculate_tier(4_000, NANO_OFF))
         self.assertEqual(calculate_tier(4_000, NANO_ON), "nano")
         self.assertEqual(calculate_tier(0, NANO_ON), "nano")
         self.assertEqual(calculate_tier(10_000, NANO_ON), "micro")
@@ -131,6 +134,31 @@ class WorkspaceScopingTests(APITestCase):
         self.assertEqual(self.client.get("/api/influencers/?size=ugc").data["count"], 1)
         self.assertEqual(self.client.get("/api/influencers/?category=travel").data["count"], 1)
         self.assertEqual(self.client.get("/api/influencers/?search=big").data["count"], 1)
+
+    def test_ugc_combines_with_size(self):
+        Influencer.objects.create(workspace=self.ws_a, handle="smallugc", followers=3_000, is_ugc=True)
+        Influencer.objects.create(workspace=self.ws_a, handle="bigugc", followers=30_000, is_ugc=True)
+        self.assertEqual(self.client.get("/api/influencers/?ugc=1").data["count"], 2)
+        res = self.client.get("/api/influencers/?ugc=1&size=nano")
+        self.assertEqual([r["handle"] for r in res.data["results"]], ["smallugc"])
+
+    def test_location_filter_groups_spellings_and_stays_in_workspace(self):
+        for handle, location in [("one", "BANGALORE"), ("two", "Bengaluru , Kochi"), ("three", "Chennai Kochi"), ("four", "")]:
+            Influencer.objects.create(workspace=self.ws_a, handle=handle, followers=20_000, location=location)
+        Influencer.objects.create(workspace=self.ws_b, handle="other", followers=20_000, location="Kochi")
+        options = {o["value"]: o["count"] for o in self.client.get("/api/influencers/meta/").data["locations"]}
+        self.assertEqual(options, {"Bangalore": 2, "Kochi": 2, "Chennai": 1})
+        res = self.client.get("/api/influencers/?location=Bangalore")
+        self.assertEqual({r["handle"] for r in res.data["results"]}, {"one", "two"})
+        self.assertEqual(self.client.get("/api/influencers/?location=Paris").data["count"], 0)
+
+    def test_places_in_messy_text(self):
+        self.assertEqual(places_in("Thrissur,Kochi, Banglore"), ["Thrissur", "Kochi", "Bangalore"])
+        self.assertEqual(places_in("ᴄᴏᴏʀɢ , ᴋᴏᴄʜɪ"), ["Coorg", "Kochi"])
+        self.assertEqual(places_in("del | blr"), ["Delhi", "Bangalore"])
+        self.assertEqual(places_in("Pune 📍, India"), ["Pune"])
+        self.assertEqual(places_in("someone@mail.com"), [])
+        self.assertEqual(places_in("ottapalam"), ["Ottapalam"])
 
     def test_csv_import_upserts_into_own_workspace(self):
         csv_text = "Handle,Name,Followers,Category,Reel Rate,Email\n@bravo,Bravo A,1.2M,fashion,50000,b@x.com\nalpha,,15k,,,\n,missing,10,,,\n"

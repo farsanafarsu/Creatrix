@@ -1,7 +1,7 @@
 """
 Tier calculation. Thresholds live in config/tiers.py (TIER_CONFIG).
 
-    Nano   under 10K      (only when ENABLE_NANO is on)
+    Nano   under 10K      (can be switched off: ENABLE_NANO_TIER=false)
     Micro  10K to 100K
     Macro  100K to 1M
     Mega   1M+

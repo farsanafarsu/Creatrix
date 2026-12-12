@@ -718,8 +718,8 @@ const FAQS = [
     a: 'No. You connect your agency’s own Instagram Business account once, and CREATRIX reads public profile data for the handles in your database. Nothing is posted and creators don’t have to do anything.',
   },
   {
-    q: 'How are Micro, Macro and Mega tiers decided?',
-    a: 'Automatically, from follower count: Micro is 10K to 100K, Macro is 100K to 1M and Mega is 1M and above. Tiers are recalculated every time a creator is saved or synced. UGC is a separate label you set yourself, because UGC creators can be any size.',
+    q: 'How are Nano, Micro, Macro and Mega tiers decided?',
+    a: 'Automatically, from follower count: Nano is under 10K, Micro is 10K to 100K, Macro is 100K to 1M and Mega is 1M and above. Tiers are recalculated every time a creator is saved or synced. UGC is a separate label you set yourself, because UGC creators can be any size.',
   },
   {
     q: 'Can I bring my existing spreadsheet?',

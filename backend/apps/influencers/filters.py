@@ -4,6 +4,8 @@ Query-string filtering for the influencer table.
     ?search=   handle, name, city or tag
     ?category= fashion | fitness | ...
     ?size=     nano | micro | macro | mega | ugc | untiered
+    ?ugc=      1 (UGC creators only; combines with any size)
+    ?location= place name; matches every spelling (see locations.py)
     ?status=   synced | attention | failed | never | has_prices | has_contact
     ?tag=      exact tag
     ?sort=     followers | engagement | synced | name | newest
@@ -14,6 +16,7 @@ from django.db.models import Q
 
 from apps.core.serializers import is_valid_object_id
 
+from .locations import filter_by_place
 from .models import SyncStatus
 
 SORTS = {
@@ -53,6 +56,9 @@ def apply_filters(queryset, params):
     elif size:
         queryset = queryset.filter(tier=size)
 
+    if params.get("ugc") == "1":
+        queryset = queryset.filter(is_ugc=True)
+
     status = params.get("status")
     if status == "synced":
         queryset = queryset.filter(sync_status=SyncStatus.SUCCESS)
@@ -70,6 +76,10 @@ def apply_filters(queryset, params):
     tag = params.get("tag")
     if tag:
         queryset = queryset.filter(tags__contains=[tag.lower()])
+
+    location = params.get("location")
+    if location:
+        queryset = filter_by_place(queryset, location)
 
     ids = [i for i in (params.get("ids") or "").split(",") if is_valid_object_id(i)]
     if ids:

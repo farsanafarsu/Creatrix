@@ -120,7 +120,7 @@ Calculated on the backend from `followers` on **every save and every sync** (`In
 
 | Tier  | Followers |
 |-------|-----------|
-| Nano  | under 10K (off by default: `ENABLE_NANO_TIER=true`) |
+| Nano  | under 10K (turn off with `ENABLE_NANO_TIER=false`) |
 | Micro | 10K – 100K |
 | Macro | 100K – 1M |
 | Mega  | 1M+ |

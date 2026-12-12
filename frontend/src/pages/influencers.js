@@ -2,7 +2,7 @@
  * Influencers: stat cards, Instagram sync bar, filters, the creator table,
  * bulk actions, profile drawer, add/edit and CSV import.
  *
- * Filters live in the URL (?search=&category=&size=&status=&sort=&page=)
+ * Filters live in the URL (?search=&category=&size=&ugc=&location=&status=&sort=&page=)
  * so views are shareable and the global search works.
  */
 import { CircleCheck, Download, FileUp, IndianRupee, Plus, Search, SearchX, TriangleAlert, Users, X } from 'lucide'
@@ -28,6 +28,8 @@ function readFilters(q) {
     search: q.get('search') || '',
     category: q.get('category') || '',
     size: q.get('size') || '',
+    ugc: q.get('ugc') || '',
+    location: q.get('location') || '',
     status: q.get('status') || '',
     sort: q.get('sort') || 'followers',
     page: Number(q.get('page') || 1),
@@ -152,7 +154,7 @@ export default function InfluencersPage(root, { onCleanup }) {
     cards.total.set({
       loading,
       value: fullNumber(s.total ?? 0),
-      sub: s.by_tier ? `${s.by_tier.micro ?? 0} micro · ${s.by_tier.macro ?? 0} macro · ${s.by_tier.mega ?? 0} mega · ${s.ugc ?? 0} UGC` : '',
+      sub: s.by_tier ? `${s.by_tier.nano ? `${s.by_tier.nano} nano · ` : ''}${s.by_tier.micro ?? 0} micro · ${s.by_tier.macro ?? 0} macro · ${s.by_tier.mega ?? 0} mega · ${s.ugc ?? 0} UGC` : '',
     })
     cards.synced.set({ loading, value: fullNumber(s.synced ?? 0), sub: s.last_synced_at ? `Last synced ${timeAgo(s.last_synced_at)}` : 'Not synced yet', active: filters.status === 'synced' })
     cards.attention.set({
@@ -176,33 +178,55 @@ export default function InfluencersPage(root, { onCleanup }) {
   const categorySel = select({ 'aria-label': 'Category', placeholder: 'All categories', options: CATEGORIES, class: 'w-40' })
   const statusSel = select({ 'aria-label': 'Status', placeholder: 'Any status', options: STATUS_FILTERS, class: 'w-40' })
   const sortSel = select({ 'aria-label': 'Sort', options: SORTS, class: 'w-44' })
-  const sizeSlot = h('div', { class: 'w-44' })
-  let sizeSel = null
-  function buildSizeSelect() {
-    const options = [...tiers().map((t) => ({ value: t.value, label: `${t.label} (${rangeLabel(t)})` })), { value: 'ugc', label: 'UGC creators' }, { value: 'untiered', label: 'Untiered' }]
-    sizeSel = select({ 'aria-label': 'Size', placeholder: 'All sizes', options, value: filters.size })
-    inputOf(sizeSel).addEventListener('change', (e) => setQuery({ size: e.target.value }))
-    sizeSlot.replaceChildren(sizeSel)
-  }
-  buildSizeSelect()
+  const locationSel = select({ 'aria-label': 'Location', placeholder: 'All locations', options: [], class: 'w-44' })
+  inputOf(locationSel).addEventListener('change', (e) => setQuery({ location: e.target.value }))
   inputOf(categorySel).addEventListener('change', (e) => setQuery({ category: e.target.value }))
   inputOf(statusSel).addEventListener('change', (e) => setQuery({ status: e.target.value }))
   inputOf(sortSel).addEventListener('change', (e) => setQuery({ sort: e.target.value }))
 
-  // Niche buttons: click to filter, click again to undo. UGC combines with a category (UGC + Travel).
-  const nicheAll = h('button', { type: 'button', class: 'toggle-chip', onClick: () => setQuery({ category: '', size: filters.size === 'ugc' ? '' : filters.size }) }, 'All')
-  const nicheChips = NICHES.map((n) => ({
-    ...n,
-    el: h('button', { type: 'button', class: 'toggle-chip', onClick: () => setQuery({ [n.param]: filters[n.param] === n.value ? '' : n.value }) }, n.label),
-  }))
-  const nicheBar = h('div', { class: 'niche-bar', role: 'group', 'aria-label': 'Filter by niche' }, nicheAll, nicheChips.map((n) => n.el))
-  const setChip = (el, on) => {
-    el.classList.toggle('is-active', on)
-    el.setAttribute('aria-pressed', String(on))
+  // Quick filters: click to filter, click again to undo. One size and one category
+  // at a time; UGC is its own switch, so it combines with both.
+  const chip = (label, isOn, changes, title) => {
+    const el = h('button', { type: 'button', class: 'toggle-chip', title, onClick: () => setQuery(changes(isOn())) }, label)
+    return {
+      el,
+      paint() {
+        el.classList.toggle('is-active', isOn())
+        el.setAttribute('aria-pressed', String(isOn()))
+      },
+    }
+  }
+  const valueChip = (param, value, label, title) => chip(label, () => filters[param] === value, (on) => ({ [param]: on ? '' : value }), title)
+  const nicheChips = [
+    chip('All', () => !filters.category && !filters.ugc, () => ({ category: '', ugc: '' })),
+    ...NICHES.map((n) => valueChip(n.param, n.value, n.label)),
+  ]
+  let sizeChips = []
+  const sizeBox = h('div', { class: 'chip-group', role: 'group', 'aria-label': 'Filter by size' })
+  function buildSizeChips() {
+    sizeChips = [chip('All', () => !filters.size, () => ({ size: '' })), ...tiers().map((t) => valueChip('size', t.value, t.label, `${rangeLabel(t)} followers`))]
+    sizeBox.replaceChildren(h('span', { class: 'chip-label' }, 'Size'), ...sizeChips.map((c) => c.el))
+  }
+  buildSizeChips()
+  const chipBar = h(
+    'div',
+    { class: 'chip-bar' },
+    h('div', { class: 'chip-group', role: 'group', 'aria-label': 'Filter by niche' }, h('span', { class: 'chip-label' }, 'Niche'), nicheChips.map((c) => c.el)),
+    sizeBox,
+  )
+
+  /** Fill the location list from the creators in this workspace. */
+  function fillLocations() {
+    const el = inputOf(locationSel)
+    const options = [...(meta.data?.locations || [])]
+    // Keep a location from a shared link selectable even if nobody is listed there.
+    if (filters.location && !options.some((o) => o.value === filters.location)) options.unshift({ value: filters.location, label: filters.location })
+    el.replaceChildren(h('option', { value: '' }, 'All locations'), ...options.map((o) => h('option', { value: o.value }, o.count ? `${o.label} (${o.count})` : o.label)))
+    el.value = filters.location
   }
 
   const clearSlot = h('div')
-  const clearFilters = () => setQuery({ search: '', category: '', size: '', status: '' })
+  const clearFilters = () => setQuery({ search: '', category: '', size: '', ugc: '', location: '', status: '' })
 
   const exportBtn = button({ variant: 'secondary', icon: Download }, h('span', { class: 'label-sm' }, 'Export CSV'))
   exportBtn.addEventListener('click', () => exportCsv(null, exportBtn))
@@ -214,7 +238,7 @@ export default function InfluencersPage(root, { onCleanup }) {
       'div',
       { class: 'filters-left' },
       h('div', { class: 'w-64' }, searchBox),
-      h('div', { class: 'filters-selects' }, categorySel, sizeSlot, statusSel, sortSel),
+      h('div', { class: 'filters-selects' }, categorySel, locationSel, statusSel, sortSel),
       clearSlot,
     ),
     h(
@@ -229,12 +253,11 @@ export default function InfluencersPage(root, { onCleanup }) {
   function syncFilterControls() {
     if (document.activeElement !== searchEl) searchEl.value = filters.search
     inputOf(categorySel).value = filters.category
-    inputOf(sizeSel).value = filters.size
+    fillLocations()
     inputOf(statusSel).value = filters.status
     inputOf(sortSel).value = filters.sort
-    nicheChips.forEach((n) => setChip(n.el, filters[n.param] === n.value))
-    setChip(nicheAll, !filters.category && filters.size !== 'ugc')
-    const active = ['category', 'size', 'status'].filter((k) => filters[k]).length + (filters.search ? 1 : 0)
+    ;[...nicheChips, ...sizeChips].forEach((c) => c.paint())
+    const active = ['category', 'size', 'ugc', 'location', 'status'].filter((k) => filters[k]).length + (filters.search ? 1 : 0)
     clearSlot.replaceChildren(active ? button({ variant: 'ghost', size: 'sm', icon: X, style: { height: '40px' }, onClick: clearFilters }, `Clear (${active})`) : '')
   }
 
@@ -352,7 +375,7 @@ export default function InfluencersPage(root, { onCleanup }) {
 
   function paintList() {
     syncFilterControls()
-    const hasFilters = ['search', 'category', 'size', 'status'].some((k) => filters[k])
+    const hasFilters = ['search', 'category', 'size', 'ugc', 'location', 'status'].some((k) => filters[k])
     if (list.error) {
       listBox.replaceChildren(emptyState({ icon: SearchX, title: "Couldn't load influencers", description: list.error, actions: [button({ onClick: () => list.load() }, 'Try again')] }))
       return
@@ -395,7 +418,8 @@ export default function InfluencersPage(root, { onCleanup }) {
   }
 
   function paintMeta() {
-    buildSizeSelect()
+    buildSizeChips()
+    syncFilterControls()
   }
 
   /* ---------------- actions ---------------- */
@@ -506,7 +530,7 @@ export default function InfluencersPage(root, { onCleanup }) {
       h('div', { class: 'page-head' }, h('div', null, h('h1', null, 'Influencers'), h('p', null, 'Every creator your agency works with, with metrics that stay fresh.'))),
       h('div', { class: 'stats-4' }, Object.values(cards).map((c) => c.el)),
       banner.el,
-      h('div', { class: 'card overflow-hidden' }, nicheBar, filterBar, listBox),
+      h('div', { class: 'card overflow-hidden' }, chipBar, filterBar, listBox),
     ),
     bar.el,
   )
