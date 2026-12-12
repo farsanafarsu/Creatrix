@@ -12,7 +12,7 @@ import { openInfluencerForm } from '../components/influencers/form-modal.js'
 import { openImportModal } from '../components/influencers/import-modal.js'
 import { syncBanner } from '../components/influencers/sync-banner.js'
 import api, { downloadFile, errorMessage } from '../lib/api.js'
-import { CATEGORIES, DEFAULT_TIERS, SORTS, STATUS_FILTERS, categoryLabel } from '../lib/constants.js'
+import { CATEGORIES, DEFAULT_TIERS, NICHES, SORTS, STATUS_FILTERS, categoryLabel } from '../lib/constants.js'
 import { cx, debounce, h, icon } from '../lib/dom.js'
 import { compactMoney, compactNumber, fullNumber, percent, timeAgo } from '../lib/format.js'
 import { resource } from '../lib/resource.js'
@@ -180,6 +180,18 @@ export default function InfluencersPage(root, { onCleanup }) {
   inputOf(statusSel).addEventListener('change', (e) => setQuery({ status: e.target.value }))
   inputOf(sortSel).addEventListener('change', (e) => setQuery({ sort: e.target.value }))
 
+  // Niche buttons: click to filter, click again to undo. UGC combines with a category (UGC + Travel).
+  const nicheAll = h('button', { type: 'button', class: 'toggle-chip', onClick: () => setQuery({ category: '', size: filters.size === 'ugc' ? '' : filters.size }) }, 'All')
+  const nicheChips = NICHES.map((n) => ({
+    ...n,
+    el: h('button', { type: 'button', class: 'toggle-chip', onClick: () => setQuery({ [n.param]: filters[n.param] === n.value ? '' : n.value }) }, n.label),
+  }))
+  const nicheBar = h('div', { class: 'niche-bar', role: 'group', 'aria-label': 'Filter by niche' }, nicheAll, nicheChips.map((n) => n.el))
+  const setChip = (el, on) => {
+    el.classList.toggle('is-active', on)
+    el.setAttribute('aria-pressed', String(on))
+  }
+
   const clearSlot = h('div')
   const clearFilters = () => setQuery({ search: '', category: '', size: '', status: '' })
 
@@ -211,6 +223,8 @@ export default function InfluencersPage(root, { onCleanup }) {
     inputOf(sizeSel).value = filters.size
     inputOf(statusSel).value = filters.status
     inputOf(sortSel).value = filters.sort
+    nicheChips.forEach((n) => setChip(n.el, filters[n.param] === n.value))
+    setChip(nicheAll, !filters.category && filters.size !== 'ugc')
     const active = ['category', 'size', 'status'].filter((k) => filters[k]).length + (filters.search ? 1 : 0)
     clearSlot.replaceChildren(active ? button({ variant: 'ghost', size: 'sm', icon: X, style: { height: '40px' }, onClick: clearFilters }, `Clear (${active})`) : '')
   }
@@ -481,7 +495,7 @@ export default function InfluencersPage(root, { onCleanup }) {
       h('div', { class: 'page-head' }, h('div', null, h('h1', null, 'Influencers'), h('p', null, 'Every creator your agency works with, with metrics that stay fresh.'))),
       h('div', { class: 'stats-4' }, Object.values(cards).map((c) => c.el)),
       banner.el,
-      h('div', { class: 'card overflow-hidden' }, filterBar, listBox),
+      h('div', { class: 'card overflow-hidden' }, nicheBar, filterBar, listBox),
     ),
     bar.el,
   )
