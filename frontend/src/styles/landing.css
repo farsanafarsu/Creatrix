@@ -102,7 +102,9 @@
 @media (min-width: 640px) { .hero-ctas { flex-direction: row; } }
 /* Ribbon hero: centred headline, looping yellow ribbon, floating creator cards */
 .hero.is-pop .hero-grid { opacity: 0.8; }
-.pop-ribbon { position: absolute; top: 40px; left: 0; width: 100%; height: 980px; pointer-events: none; }
+/* Copy and cards share the first screen, so nothing is cut at the fold */
+.pop-screen { position: relative; display: flex; flex-direction: column; }
+.pop-ribbon { position: absolute; bottom: 0; left: 0; width: 100%; height: max(29.2vw, 380px); pointer-events: none; }
 .pop-ribbon path {
   fill: none;
   stroke: var(--yellow);
@@ -114,7 +116,7 @@
 }
 @keyframes ribbon-draw { to { stroke-dashoffset: 0; } }
 
-.pop-copy { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; padding-top: 72px; text-align: center; }
+.pop-copy { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; padding-top: 48px; text-align: center; }
 /* Intro: the ribbon draws its loop alone first (about 0.8s), then each text line rises out of a mask,
    the button and cards follow and the navbar fades in last. */
 .mask { display: block; overflow: hidden; padding-bottom: 0.1em; margin-bottom: -0.1em; }
@@ -128,15 +130,15 @@
 .pop-pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border: 1px solid var(--border); border-radius: 9999px; background: var(--card); box-shadow: var(--shadow-panel); font-size: 13px; font-weight: 500; color: var(--body); }
 .pop-pill .icon { color: #ef4444; fill: #ef4444; }
 .hero.is-pop h1 { margin-top: 24px; font-size: 38px; font-weight: 800; line-height: 1.06; letter-spacing: -0.04em; }
-@media (min-width: 640px) { .hero.is-pop h1 { font-size: 56px; } }
-@media (min-width: 1024px) { .hero.is-pop h1 { font-size: 72px; } }
+@media (min-width: 640px) { .hero.is-pop h1 { font-size: 5.5vw; } }
+@media (min-width: 1024px) { .hero.is-pop h1 { margin-top: 18px; font-size: clamp(46px, min(5.2vw, 9.6vh), 76px); } }
 .pop-green { color: var(--green); }
-.hero.is-pop .hero-lead { max-width: 560px; margin: 20px auto 0; font-size: 16px; }
-.hero.is-pop .hero-ctas { justify-content: center; margin-top: 28px; }
+.hero.is-pop .hero-lead { max-width: 700px; margin: 16px auto 0; font-size: 17px; line-height: 1.6; text-wrap: balance; }
+.hero.is-pop .hero-ctas { justify-content: center; margin-top: 24px; }
 
-.pop-stage { position: relative; z-index: 2; height: 400px; margin-top: 40px; margin-bottom: 40px; }
+.pop-stage { position: relative; z-index: 2; display: flex; flex-wrap: wrap; justify-content: center; gap: 44px 16px; width: 100%; padding-top: 64px; padding-bottom: 40px; }
 .pop-card {
-  position: absolute;
+  position: relative;
   width: 210px;
   padding: 32px 16px 14px;
   border: 1px solid var(--border);
@@ -172,25 +174,29 @@
 .pop-text { font-size: 13px; font-weight: 500; line-height: 1.45; color: var(--body); }
 .pop-meta { display: flex; align-items: center; gap: 6px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 12px; color: var(--subtle); }
 .pop-meta .icon { color: var(--lime); }
-.c1 { top: 40px; left: 0; --r: -6deg; }
-.c2 { top: 190px; left: 16%; --r: 4deg; }
-.c3 { top: 30px; left: 31%; --r: -3deg; }
-.c4 { top: 210px; left: 46%; --r: 5deg; }
-.c5 { top: 50px; left: 61%; --r: -5deg; }
-.c6 { top: 190px; left: 76%; --r: 3deg; }
-.c7 { top: 20px; right: 0; --r: 6deg; }
+.c1 { --r: -5deg; }
+.c2 { --r: 3deg; }
+.c3 { --r: -3deg; }
+.c4 { --r: 4deg; }
+.c5 { --r: -4deg; }
 @keyframes pop-float { 50% { translate: 0 -8px; } }
-@media (max-width: 1023px) {
-  .pop-ribbon { top: 120px; height: 760px; }
-  .pop-stage { display: flex; flex-wrap: wrap; justify-content: center; gap: 44px 16px; height: auto; padding-top: 32px; }
-  .pop-card { position: relative; inset: auto; }
-  .c6, .c7 { display: none; }
+@media (min-width: 1024px) {
+  .pop-screen { justify-content: space-between; min-height: min(calc(100svh - 72px), 860px); }
+  .pop-copy { padding-top: clamp(12px, 4vh, 56px); }
+  .pop-stage { flex-wrap: nowrap; align-items: flex-start; justify-content: space-between; padding-top: 44px; padding-bottom: 28px; }
+  .pop-card { flex: 0 1 224px; }
+  .c2, .c4 { margin-top: 22px; }
+}
+@media (min-width: 1024px) and (max-width: 1199px) { .c5 { display: none; } }
+@media (min-width: 1024px) and (max-height: 650px) {
+  .pop-copy > .pop-pill { display: none; }
+  .hero.is-pop h1 { margin-top: 0; }
 }
 @media (max-width: 639px) {
   .pop-card { width: 100%; max-width: 320px; }
   .c4, .c5 { display: none; }
 }
-.hero-stats-wrap { position: relative; z-index: 2; }
+.hero-stats-wrap { position: relative; z-index: 2; padding-top: 32px; }
 @media (prefers-reduced-motion: reduce) {
   .pop-ribbon path { animation: none; stroke-dashoffset: 0; }
   .pop-card, .pop-copy > *, .mask-in, .home > .nav { animation: none; transform: none; }

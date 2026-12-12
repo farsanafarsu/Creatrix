@@ -128,13 +128,11 @@ const HERO_FACTS = [
  * cards floating around it. The creators and numbers are sample data.
  */
 const POP_CARDS = [
-  { initials: 'KM', tone: 'a', text: 'Fashion & beauty creator from Mumbai, 5.8% engagement.', meta: '84.2K followers', pos: 'c1', speed: '0.10' },
-  { initials: 'RI', tone: 'b', text: 'Travel reels across Goa and Kerala, rate card on file.', meta: '412K followers', pos: 'c2', speed: '0.18' },
-  { initials: 'DN', tone: 'c', text: 'Fitness coach with the best ER in the micro tier.', meta: '56.9K followers', pos: 'c3', speed: '0.06' },
-  { initials: 'AK', tone: 'd', text: 'Mega creator, booked for three brand launches.', meta: '2.4M followers', pos: 'c4', speed: '0.22' },
-  { initials: 'MS', tone: 'e', text: 'UGC skincare reels, confirmed for the Diwali campaign.', meta: '188K followers', pos: 'c5', speed: '0.08' },
-  { initials: 'TP', tone: 'b', text: 'Food creator, metrics synced from Instagram 2h ago.', meta: '97.3K followers', pos: 'c6', speed: '0.16' },
-  { initials: 'SR', tone: 'c', text: 'Tech reviews, moved from Micro to Macro this week.', meta: '103K followers', pos: 'c7', speed: '0.12' },
+  { initials: 'KM', tone: 'a', text: 'Fashion & beauty creator from Mumbai, 5.8% engagement.', meta: '84.2K followers', pos: 'c1', speed: '0.05' },
+  { initials: 'RI', tone: 'b', text: 'Travel reels across Goa and Kerala, rate card on file.', meta: '412K followers', pos: 'c2', speed: '0.09' },
+  { initials: 'DN', tone: 'c', text: 'Fitness coach with the best ER in the micro tier.', meta: '56.9K followers', pos: 'c3', speed: '0.03' },
+  { initials: 'AK', tone: 'd', text: 'Mega creator, booked for three brand launches.', meta: '2.4M followers', pos: 'c4', speed: '0.10' },
+  { initials: 'MS', tone: 'e', text: 'UGC skincare reels, confirmed for the Diwali campaign.', meta: '188K followers', pos: 'c5', speed: '0.06' },
 ]
 
 function popCard(c, i) {
@@ -149,13 +147,13 @@ function popCard(c, i) {
 
 /** The looping yellow ribbon behind the hero. */
 function ribbon() {
-  // Starts at the headline on the left, curls into a loop under it, sweeps
-  // right through the cards and loops once more before leaving the page.
+  // Stays low so the copy above it is easy to read: drops in from the left,
+  // loops behind the cards twice and climbs out on the right.
   return s(
     'svg',
-    { class: 'pop-ribbon', viewBox: '0 0 1440 900', preserveAspectRatio: 'xMidYMin slice', 'aria-hidden': 'true' },
+    { class: 'pop-ribbon', viewBox: '0 0 1440 420', preserveAspectRatio: 'xMidYMax slice', 'aria-hidden': 'true' },
     s('path', {
-      d: 'M-60 250 C 180 200 440 210 540 340 C 620 450 560 610 420 630 C 280 650 205 545 260 470 C 320 390 520 400 700 430 C 900 465 1080 520 1140 620 C 1190 710 1100 790 1000 770 C 900 750 880 650 960 590 C 1060 515 1260 470 1520 420',
+      d: 'M-60 30 C 90 30 170 130 250 240 C 330 350 470 400 530 320 C 580 250 500 170 420 215 C 330 265 400 375 560 375 C 720 375 800 250 920 235 C 1050 220 1110 320 1040 365 C 970 405 900 330 960 265 C 1040 180 1230 190 1310 120 C 1370 70 1420 30 1500 20',
       pathLength: 1,
     }),
   )
@@ -169,30 +167,34 @@ function hero() {
     'section',
     { class: 'hero is-pop' },
     h('div', { class: 'grid-bg hero-grid' }),
-    ribbon(),
     h(
       'div',
-      { class: 'container pop-copy' },
-      h('p', { class: 'pop-pill' }, icon(Heart, 'icon-xs'), 'Instagram metrics, refreshed every day'),
-      h(
-        'h1',
-        null,
-        maskLine(900, 'Build the ', h('span', { class: 'gradient-text' }, 'influencer'), ' database,'),
-        maskLine(1050, 'the one your agency ', h('span', { class: 'pop-green' }, 'actually owns.')),
-      ),
-      h(
-        'p',
-        { class: 'hero-lead' },
-        maskLine(1200, "Every creator you've ever worked with, in one table: follower counts that update themselves, tiers that sort themselves, rate cards and campaign history."),
-      ),
+      { class: 'pop-screen' },
+      ribbon(),
       h(
         'div',
-        { class: 'hero-ctas' },
-        button({ href: '/register', size: 'lg', iconRight: ArrowRight }, 'Start free for 14 days'),
-        button({ href: '#product', size: 'lg', variant: 'secondary', icon: Play }, 'See it in action'),
+        { class: 'container pop-copy' },
+        h('p', { class: 'pop-pill' }, icon(Heart, 'icon-xs'), 'Instagram metrics, refreshed every day'),
+        h(
+          'h1',
+          null,
+          maskLine(900, 'Build the ', h('span', { class: 'gradient-text' }, 'influencer'), ' database,'),
+          maskLine(1050, 'the one your agency ', h('span', { class: 'pop-green' }, 'actually owns.')),
+        ),
+        h(
+          'p',
+          { class: 'hero-lead' },
+          maskLine(1200, "Every creator you've ever worked with, in one table: follower counts that update themselves, tiers that sort themselves, rate cards and campaign history."),
+        ),
+        h(
+          'div',
+          { class: 'hero-ctas' },
+          button({ href: '/register', size: 'lg', iconRight: ArrowRight }, 'Start free for 14 days'),
+          button({ href: '#product', size: 'lg', variant: 'secondary', icon: Play }, 'See it in action'),
+        ),
       ),
+      h('div', { class: 'container pop-stage', 'aria-hidden': 'true' }, POP_CARDS.map(popCard)),
     ),
-    h('div', { class: 'container pop-stage', 'aria-hidden': 'true' }, POP_CARDS.map(popCard)),
     h(
       'div',
       { class: 'container hero-stats-wrap' },
@@ -496,6 +498,11 @@ function scrollMotion(root, onCleanup) {
     raf = 0
     const vh = window.innerHeight
     for (const el of movers) {
+      // Hero cards rest exactly where the layout puts them until the page scrolls.
+      if (el.classList.contains('pop-card')) {
+        el.style.setProperty('--py', `${(-window.scrollY * Number(el.dataset.speed)).toFixed(1)}px`)
+        continue
+      }
       const r = el.getBoundingClientRect()
       if (r.bottom < -200 || r.top > vh + 200) continue
       const offset = (r.top + r.height / 2 - vh / 2) * Number(el.dataset.speed)
