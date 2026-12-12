@@ -17,17 +17,8 @@ export const CATEGORIES = [
   { value: 'singer', label: 'Singer' },
 ]
 
-/**
- * One-click niche buttons above the influencer table. `param` is the filter they
- * set: UGC is a flag on the creator, the rest are categories.
- */
-export const NICHES = [
-  { param: 'ugc', value: '1', label: 'UGC' },
-  { param: 'category', value: 'travel', label: 'Travel' },
-  { param: 'category', value: 'actor', label: 'Actors' },
-  { param: 'category', value: 'lifestyle', label: 'Lifestyle' },
-  { param: 'category', value: 'vlogger', label: 'Vloggers' },
-]
+/** Niche filter: UGC is a flag on the creator (?ugc=1), the rest are categories. */
+export const NICHES = [{ value: 'ugc', label: 'UGC' }, ...CATEGORIES]
 
 export const GENDERS = [
   { value: 'Female', label: 'Female' },
