@@ -4,13 +4,16 @@
  */
 import {
   ArrowRight,
+  ArrowUp,
   BadgeCheck,
   Check,
   CircleCheck,
   Heart,
   Layers,
+  Mail,
   Menu,
   MessageCircle,
+  Phone,
   Play,
   Plus,
   RefreshCw,
@@ -717,42 +720,101 @@ function finalCta() {
   )
 }
 
+/** Contact details in the footer. Anything left empty is simply not shown. */
+const CONTACT = {
+  email: 'support@creatrix.app',
+  phone: '', // '+91 98000 00000'
+  whatsapp: '', // digits only, with country code: '919800000000'
+  address: '',
+  directions: '', // Google Maps link
+}
+
 function footer() {
-  const cols = [
-    ['Product', ['Features', 'Pricing', 'Changelog', 'Roadmap']],
-    ['Company', ['About', 'Careers', 'Contact']],
-    ['Legal', ['Privacy', 'Terms', 'Data processing']],
-  ]
+  const loggedIn = Boolean(auth.user)
+  const group = (title, links) =>
+    h(
+      'div',
+      { class: 'footer-group' },
+      h('p', { class: 'footer-title' }, title),
+      h('ul', null, links.map(([label, href, ic]) => h('li', null, h('a', { href }, ic ? icon(ic, 'icon-md') : null, label)))),
+    )
+  const orbButton = (href, label, outline) =>
+    h('a', { href, class: cx('orb-btn', outline && 'is-outline') }, label, h('span', { class: 'orb-dot' }, icon(ArrowRight, 'icon-md')))
+  const infoRow = (title, text, href, linkLabel) =>
+    h(
+      'div',
+      { class: 'footer-info' },
+      h('p', { class: 'footer-title' }, title),
+      h('p', null, text),
+      href ? h('a', { href, class: 'footer-more', target: href.startsWith('http') ? '_blank' : null, rel: 'noopener noreferrer' }, linkLabel, icon(ArrowRight)) : null,
+    )
+
+  const connect = [
+    CONTACT.phone && [CONTACT.phone, `tel:${CONTACT.phone.replace(/\s/g, '')}`, Phone],
+    CONTACT.whatsapp && ['WhatsApp', `https://wa.me/${CONTACT.whatsapp}`, MessageCircle],
+    CONTACT.email && [CONTACT.email, `mailto:${CONTACT.email}`, Mail],
+  ].filter(Boolean)
+
   return h(
     'footer',
     { class: 'footer' },
     h(
       'div',
-      { class: 'container footer-grid' },
-      h('div', null, logo(), h('p', { class: 'mt-4 text-sm muted', style: { maxWidth: '320px' } }, 'The influencer database for marketing agencies. Made in India for teams everywhere.')),
-      cols.map(([title, links]) =>
+      { class: 'footer-panels' },
+      h(
+        'div',
+        { class: 'footer-card footer-main' },
+        h(
+          'nav',
+          { class: 'footer-cols', 'aria-label': 'Footer' },
+          h(
+            'div',
+            { class: 'footer-col' },
+            group('Product', [['Features', '#features'], ['How it works', '#how-it-works'], ['Pricing', '#pricing'], ['FAQ', '#faq']]),
+            group('Account', loggedIn ? [['Open dashboard', '/app/influencers'], ['Settings', '/app/settings']] : [['Log in', '/login'], ['Sign up', '/register']]),
+          ),
+          group('Workspace', [
+            ['Product tour', '#product'],
+            ['Influencer database', '/app/influencers'],
+            ['Campaigns', '/app/campaigns'],
+            ['Reports', '/app/reports'],
+            ['Sync history', '/app/sync-history'],
+          ]),
+          group('Connect', connect),
+        ),
         h(
           'div',
-          null,
-          h('p', { class: 'text-sm semibold heading' }, title),
-          h('ul', null, links.map((l) => h('li', null, h('a', { href: l === 'Features' ? '#features' : l === 'Pricing' ? '#pricing' : '#' }, l)))),
+          { class: 'footer-infos' },
+          CONTACT.address ? infoRow('Address', CONTACT.address, CONTACT.directions, 'Get directions') : null,
+          infoRow('Instagram', 'Metrics come from the official Instagram Graph API. Instagram is a trademark of Meta Platforms, Inc.', '#how-it-works', 'How syncing works'),
+        ),
+      ),
+      h(
+        'div',
+        { class: 'footer-side' },
+        h('div', { class: 'footer-brand' }, logo()),
+        h(
+          'div',
+          { class: 'footer-pitch' },
+          h('p', null, "The influencer database for marketing agencies. Every creator, rate card and campaign, in a workspace that's yours."),
+          h(
+            'div',
+            { class: 'footer-actions' },
+            loggedIn ? orbButton('/app/influencers', 'Open dashboard') : [orbButton('/register', 'Get started'), orbButton('/login', 'See the demo', true)],
+          ),
         ),
       ),
     ),
-    h('div', { class: 'container' }, h('p', { class: 'footer-word', 'aria-hidden': 'true' }, 'CREATRIX')),
     h(
       'div',
-      { class: 'footer-base' },
+      { class: 'footer-card footer-base' },
+      h('p', null, `© ${new Date().getFullYear()} CREATRIX.`),
+      h('div', { class: 'footer-legal' }, ['Privacy', 'Terms', 'Data processing'].map((l) => h('a', { href: '#' }, l))),
       h(
         'div',
-        { class: 'container footer-base-inner' },
-        h('p', null, `© ${new Date().getFullYear()} CREATRIX. Instagram is a trademark of Meta Platforms, Inc.`),
-        h(
-          'p',
-          null,
-          'Designed by ',
-          h('a', { href: 'https://farsanaa.in', target: '_blank', rel: 'noopener noreferrer', class: 'footer-credit' }, 'Farsana'),
-        ),
+        { class: 'footer-end' },
+        h('p', null, 'Designed by ', h('a', { href: 'https://farsanaa.in', target: '_blank', rel: 'noopener noreferrer', class: 'footer-credit' }, 'Farsana')),
+        h('button', { type: 'button', class: 'footer-top', onClick: () => window.scrollTo({ top: 0 }) }, 'Back to top', icon(ArrowUp, 'icon-sm')),
       ),
     ),
   )
