@@ -20,7 +20,7 @@ import { query, setQuery } from '../lib/router.js'
 import { avatar, button, checkbox, emptyState, input, inputOf, select, setLoading, skeleton, syncPill, tierBadges, tilt } from '../ui/core.js'
 import { confirmDialog, pagination, toast } from '../ui/overlays.js'
 
-const COLUMNS = ['Influencer', 'Followers', 'Following', 'Posts', 'Engagement', 'Tier', 'Category', 'Location', 'Prices', 'Synced']
+const COLUMNS = ['Influencer', 'Phone', 'Followers', 'Following', 'Posts', 'Engagement', 'Tier', 'Category', 'Location', 'Prices', 'Synced']
 const NUMERIC = ['Followers', 'Following', 'Posts', 'Engagement']
 
 function readFilters(q) {
@@ -54,6 +54,15 @@ function priceCell(rates) {
     { class: 'text-xs' },
     parts.slice(0, 2).map(([label, v]) => h('p', { class: 'nowrap' }, h('span', { class: 'subtle' }, label), ' ', h('span', { class: 'heading' }, compactMoney(v, rates.currency)))),
   )
+}
+
+/** Click-to-call numbers; a creator can have more than one, separated by commas. */
+function phoneLinks(phone) {
+  return (phone || '')
+    .split(',')
+    .map((n) => n.trim())
+    .filter(Boolean)
+    .map((n) => h('a', { href: `tel:${n.replace(/[^+\d]/g, '')}`, class: 'phone-link', onClick: (e) => e.stopPropagation() }, n))
 }
 
 function engagementCell(value) {
@@ -280,6 +289,7 @@ export default function InfluencersPage(root, { onCleanup }) {
             { class: 'is-clickable', onClick: () => openDrawer(row.id) },
             h('td', { style: { width: '48px' } }, box),
             h('td', { style: { maxWidth: '256px' } }, influencerCell(row)),
+            h('td', null, row.phone ? phoneLinks(row.phone) : h('span', { class: 'subtle' }, '—')),
             h('td', { class: 'num medium heading', title: fullNumber(row.followers) }, compactNumber(row.followers)),
             h('td', { class: 'num muted' }, compactNumber(row.following)),
             h('td', { class: 'num muted' }, compactNumber(row.posts_count)),
@@ -315,6 +325,7 @@ export default function InfluencersPage(root, { onCleanup }) {
                 h('span', null, engagementCell(row.engagement_rate), ' ER'),
                 tierBadges(row.tier, row.is_ugc),
                 syncPill(row.sync_status, row.last_synced_at),
+                phoneLinks(row.phone),
               ),
             ),
           )
